@@ -306,7 +306,8 @@ async function updateHeroWeather(){
   el.title='Previsão para Ponte de Lima. Temperatura atual e máxima/mínima previstas para hoje. Fonte: Open-Meteo.';
  }catch(e){el.textContent='☁ Meteorologia · indisponível';el.title='Não foi possível obter a previsão meteorológica.';}
 }
-\nfunction getMoonData(month){
+
+function getMoonData(month){
  if(calendarYear===2027)return moonData[month];
  const epoch=Date.UTC(2000,0,6,18,14), quarter=29.530588853/4, start=Date.UTC(calendarYear,month,1), end=Date.UTC(calendarYear,month+1,1);
  const phases=[['🌑','Lua nova'],['🌓','Quarto crescente'],['🌕','Lua cheia'],['🌗','Quarto minguante']];
