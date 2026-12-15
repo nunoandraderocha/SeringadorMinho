@@ -139,3 +139,10 @@ Tradições e datas:
 - A distinção é entre tipos/cultivares de *Diospyros kaki*, não duas espécies botânicas distintas. Referências consultadas: Agrogarante, Continente e Dorca Plantas.
 - As duas entradas ainda usam uma fotografia genérica de dióspiro; substituir por fotografias próprias e identificadas de cada tipo quando possível.
 - As macieiras Golden Delicious e Porta da Loja e a expressão “Maçã Rocha” aguardam clarificação da designação “Maçã Rocha”: nas fontes portuguesas consultadas, Rocha é a variedade de pera (“Pêra Rocha”), enquanto Porta da Loja é uma variedade regional de maçã com expressão no Minho. Não presumir que “Maçã Rocha” significa Pêra Rocha ou Riscadinha.
+
+
+## Marés na secção Meteorologia (15-12-2026)
+- O bloco de previsão de marés foi retirado da página “Hoje” e integrado na secção “Meteorologia”, junto das previsões IPMA.
+- Título atualizado para “Marés em Viana do Castelo”, sem ano fixo; descrição explica consulta de preia-mares/baixa-mares, horas locais e alturas previstas.
+- Mantido o iframe da Tábua de Marés e o botão “Ver mais marés” (expansão da área do iframe), além da ligação de referência FCUL.
+- Reforçada a nota de rigor: previsão astronómica costeira, não equivale ao nível observado do rio Lima e não inclui efeitos meteorológicos/fluviais.
