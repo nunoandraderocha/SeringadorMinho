@@ -154,3 +154,10 @@ Tradições e datas:
 - Os trabalhos agrícolas e notas sazonais são comuns aos dois anos, pois representam tarefas típicas do mês para o Alto Minho.
 - As fases lunares de 2027 mantêm os dados horários existentes. Para 2026 são apresentadas datas aproximadas calculadas pelo mês sinódico médio e identificadas explicitamente como aproximadas; não as tratar como efemérides oficiais.
 - Ao abrir a página em 2026 ou 2027, o calendário seleciona automaticamente o ano e mês atuais.
+
+
+## Cabeçalho editorial dinâmico (15-12-2026)
+- No cabeçalho, o eyebrow passa a apresentar “Seringador do Minho”; o título principal apresenta a data corrente, atualizada no carregamento.
+- A introdução foi reorganizada em três parágrafos orientadores: Semear, Plantar e Cuidar.
+- Os três indicadores do cabeçalho mostram previsão meteorológica diária de Ponte de Lima (Open-Meteo, via API pública), estação do ano e fase lunar corrente. Meteorologia fica com fallback explícito se a API estiver indisponível.
+- A fase lunar e a estação são calculadas no navegador para a data corrente; são indicadores de orientação e não efemérides astronómicas de precisão horária.
