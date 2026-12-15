@@ -262,7 +262,7 @@ function eventsFor(m,d){
  if(vaca.getMonth()===m&&vaca.getDate()===d)tr.push([String(d),'Vaca das Cordas · Ponte de Lima','Tradição limiana']);
  return [...bd,...hm,...tr];
 }
-function monthMarks(m){return [...data[m].events.map(e=>parseInt(e[0])).filter(n=>!isNaN(n)),...moonData[m].map(e=>parseInt(e[2]))];}
+function monthMarks(m){const days=Array.from({length:new Date(calendarYear,m+1,0).getDate()},(_,i)=>eventsFor(m,i+1).length?i+1:null).filter(Boolean);return [...days,...getMoonData(m).map(e=>parseInt(e[2]))];}
 function easterSunday(year){
  const a=year%19,b=Math.floor(year/100),c=year%100,d0=Math.floor(b/4),e=b%4,f0=Math.floor((b+8)/25),g=Math.floor((b-f0+1)/3),hh=(19*a+b-d0-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-hh-k)%7,mm=Math.floor((a+11*hh+22*l)/451),month=Math.floor((hh+l-7*mm+114)/31),day=((hh+l-7*mm+114)%31)+1;
  return new Date(year,month-1,day);
