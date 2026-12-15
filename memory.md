@@ -124,3 +124,11 @@ Tradições e datas:
 - Culturas ilustradas: batata-doce ‘Beauregard’, batata-doce roxa, ervilhas, feijão-verde de trepar, grão-de-bico e alho-francês de inverno.
 - As imagens são servidas a partir do Wikimedia Commons via Special:FilePath; manter os créditos e ligações às páginas dos ficheiros/categorias e respeitar a licença individual.
 - As fotografias são referências visuais, não identificação garantida de uma variedade comercial. A disponibilidade e adaptação das culturas devem ser confirmadas localmente.
+
+
+## Galeria do pomar (15-12-2026)
+- A secção “O pomar da família” passou a apresentar cartões visuais para cada árvore/fruteira já listada: macieiras, pereiras, cerejeiras, figueiras, pessegueiros, ameixeiras, kiwis, dióspireiros, citrinos, castanheiros, kumquat, romãzeira, ameixeira ‘Maribel’, abacateiro e bananeira.
+- Cada cartão inclui imagem carregada do Wikimedia Commons, link para o artigo correspondente da Wikipédia em português e ligação à página do ficheiro no Commons para consultar autor/licença.
+- As fotografias são ilustrativas da espécie/fruto, não uma identificação da variedade plantada. Preservar os créditos e confirmar a página/licença individual antes de reutilizar fora do site.
+- Layout responsivo: três colunas em desktop, duas em tablet e uma em ecrãs estreitos.
+- A nota sobre ‘Maribel’ foi corrigida: o utilizador confirmou que é uma variedade de ameixeira; não pedir nova confirmação da espécie.
