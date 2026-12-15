@@ -108,3 +108,12 @@ Tradições e datas:
 - Adicionadas notas mensais inspiradas em almanaques tradicionais.
 - Adicionada referência à tabela de marés de Viana do Castelo e esclarecida a conversão UTC/hora legal.
 - Atualização visual editorial e secção Meteorologia acrescentadas em 15-12-2026.
+
+
+## Fotografia de fundo e créditos
+- O hero principal usa fotografia real da Ponte Romana/medieval e Rio Lima em Ponte de Lima.
+- Ficheiro: `Ponte_de_Lima_Bridge.jpg`, autor Alejandro Piñero Amerio (Wikimedia Commons).
+- Licença: Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0); crédito e ligação à licença devem permanecer visíveis.
+- Página da imagem e atribuição: https://commons.wikimedia.org/wiki/File:Ponte_de_Lima_Bridge.jpg
+- Miniatura utilizada no CSS: https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Ponte_de_Lima_Bridge.jpg/1920px-Ponte_de_Lima_Bridge.jpg
+- Preferir imagens com licença identificada (Wikimedia Commons/CC ou autorização explícita) para as próximas secções; não reutilizar fotografias encontradas sem confirmar direitos.
