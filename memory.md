@@ -4,7 +4,7 @@
 
 ## Identidade e objetivo
 - Nome: **Seringador do Minho**.
-- Formato: almanaque agrícola e familiar digital, estático, para o ano de 2027.
+- Formato: almanaque agrícola e familiar digital, estático, com calendários navegáveis para 2026 e 2027 (2027 mantém o conteúdo editorial principal).
 - Região de referência: Ponte de Lima e Alto Minho.
 - Objetivo editorial: acompanhar o ano ao ritmo da terra, das estações, da Lua e das tradições locais; ajudar a cuidar do quintal, pomar e culturas e recordar datas da família.
 - Idioma da interface e do conteúdo: português europeu (pt-PT).
@@ -146,3 +146,11 @@ Tradições e datas:
 - Título atualizado para “Marés em Viana do Castelo”, sem ano fixo; descrição explica consulta de preia-mares/baixa-mares, horas locais e alturas previstas.
 - Mantido o iframe da Tábua de Marés e o botão “Ver mais marés” (expansão da área do iframe), além da ligação de referência FCUL.
 - Reforçada a nota de rigor: previsão astronómica costeira, não equivale ao nível observado do rio Lima e não inclui efeitos meteorológicos/fluviais.
+
+
+## Calendário multi-ano (15-12-2026)
+- O calendário mensal permite alternar entre 2026 (ano corrente) e 2027, mantendo os 12 meses e a navegação mês a mês.
+- Em 2026, aniversários da família, feriados nacionais/móveis e feriado municipal são calculados para o próprio ano. A Vaca das Cordas é posicionada na véspera de Corpo de Deus como referência tradicional; confirmar a data/programa municipal.
+- Os trabalhos agrícolas e notas sazonais são comuns aos dois anos, pois representam tarefas típicas do mês para o Alto Minho.
+- As fases lunares de 2027 mantêm os dados horários existentes. Para 2026 são apresentadas datas aproximadas calculadas pelo mês sinódico médio e identificadas explicitamente como aproximadas; não as tratar como efemérides oficiais.
+- Ao abrir a página em 2026 ou 2027, o calendário seleciona automaticamente o ano e mês atuais.
