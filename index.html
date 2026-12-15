@@ -268,7 +268,7 @@ function holidaysOn(year,month,day){
 function switchTab(id){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id))}
 function renderToday(){
  const now=new Date(), y=now.getFullYear(),m=now.getMonth(),d=now.getDate(), dateText=new Intl.DateTimeFormat('pt-PT',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now);
- current=m; document.getElementById('todaydate').textContent=dateText+' · Ponte de Lima';
+ if(y===2027) current=m; document.getElementById('todaydate').textContent=dateText+' · Ponte de Lima';
  document.getElementById('todaytitle').textContent=(y===2027?'O que fazer hoje no quintal?':'O quintal em '+months[m].toLowerCase()+' · cuidar e preparar');
  document.getElementById('todayintro').textContent=y===2027?'O calendário de hoje, os cuidados da estação e os momentos da família.':'Consulta os trabalhos próprios desta altura do ano, adaptados ao calendário do quintal em Ponte de Lima.';
  const birthdayMatches=birthdays.filter(b=>{const parts=b[0].split(' ');const mm=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'].indexOf(parts[1]);return mm===m&&parseInt(parts[0])===d});
@@ -319,6 +319,6 @@ function renderWeatherWeek(){
 const tideMore=document.getElementById("tideMore");if(tideMore){tideMore.addEventListener("click",()=>{const box=document.getElementById("tideEmbed"),expanded=box.classList.toggle("expanded");tideMore.setAttribute("aria-expanded",String(expanded));tideMore.textContent=expanded?"Ver menos ↑":"Ver mais marés ↓";});}
 
 renderWeatherWeek();
-renderMonth();
 renderToday();
+renderMonth();
 </script></body></html>
