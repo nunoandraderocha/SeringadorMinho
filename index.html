@@ -135,13 +135,13 @@ body{background:#f7f5ef;color:var(--ink);font-family:'DM Sans',sans-serif}
 <p class="weather-note">Nota: o IPMA disponibiliza a previsão por distrito/localidade através dos seletores do próprio portal. Os links abrem diretamente a ferramenta oficial; seleciona Viana do Castelo ou Braga para consultar os valores locais. A previsão descritiva e os avisos complementam a previsão automática.</p>
 </section>
 <section id="almanaque" class="section">
-<div class="monthstrip" id="monthstrip"></div>
+<div class="monthstrip" id="yearstrip"><button class="monthbtn" data-year="2026">2026</button><button class="monthbtn active" data-year="2027">2027</button></div><div class="monthstrip" id="monthstrip"></div>
 <div class="grid">
 <div class="panel"><div class="monthhead"><h2 id="monthtitle">Janeiro 2027</h2><div class="arrows"><button id="prev" aria-label="Mês anterior">‹</button><button id="next" aria-label="Mês seguinte">›</button></div></div><div class="calendar" id="calendar"></div><div class="key"><span><i class="dot"></i>Dia com apontamentos</span><span>Contorno dourado: hoje</span></div></div>
 <div class="panel"><h2>O que marca o mês</h2><div id="agenda" class="agenda"></div></div>
 </div>
 <div class="two">
-<div class="panel"><h3>Fases da Lua</h3><div class="moonrow" id="moons"></div><p class="muted" style="font-size:10px;margin:10px 0 0">Horas indicadas para Portugal continental. A lua é uma referência tradicional; o estado do solo e o tempo devem mandar nas decisões.</p></div>
+<div class="panel"><h3>Fases da Lua</h3><div class="moonrow" id="moons"></div><p class="muted" style="font-size:10px;margin:10px 0 0">Em 2027 são apresentadas as horas da tabela anual; em 2026 as datas das fases são aproximadas. A lua é uma referência tradicional; o estado do solo e o tempo devem mandar nas decisões.</p></div>
 <div class="panel"><h3>Trabalhos do quintal</h3><ul class="tasklist" id="tasks"></ul></div>
 </div>
 <div class="panel" style="margin-top:18px"><h3>O mês à moda dos antigos almanaques</h3><div id="monthlywisdom" class="monthlywisdom"></div><p class="muted" style="font-size:10px;margin:12px 0 0">Conselhos sazonais adaptados ao Alto Minho. A tradição lunar é apresentada como referência cultural, não como regra científica: clima, solo e estado das plantas têm prioridade.</p></div>
@@ -250,9 +250,18 @@ const trees=[
 const birthdays=[['14 jan','Sara'],['31 jan','Carlos (neto)'],['14 mar','Madalena'],['24 jun','Diana'],['11 ago','Carlos'],['26 dez','Luís (neto)']];
 const holidays=[['1 jan','Ano Novo'],['26 mar','Sexta-feira Santa'],['25 abr','Dia da Liberdade'],['1 mai','Dia do Trabalhador'],['27 mai','Corpo de Deus'],['10 jun','Dia de Portugal'],['15 ago','Assunção de Nossa Senhora'],['5 out','Implantação da República'],['1 nov','Todos os Santos'],['1 dez','Restauração da Independência'],['8 dez','Imaculada Conceição'],['25 dez','Natal'],['4 mar','Dia do Foral — feriado municipal de Ponte de Lima']];
 const traditions=[['6 jan','Dia de Reis'],['3 fev','São Brás'],['19 mar','São José'],['26 mai','Vaca das Cordas · Ponte de Lima'],['13 jun','Santo António'],['24 jun','São João'],['29 jun','São Pedro'],['11 nov','São Martinho'],['setembro','Feiras Novas · datas a confirmar']];
-let current=0, selectedDay=null;
+let current=0, selectedDay=null, calendarYear=2027;
 const pad=n=>String(n).padStart(2,'0');
-function eventsFor(m,d){return (data[m].events||[]).filter(e=>parseInt(e[0])===d || e[0]==='Feiras Novas');}
+function eventsFor(m,d){
+ if(calendarYear===2027)return (data[m].events||[]).filter(e=>parseInt(e[0])===d || e[0]==='Feiras Novas');
+ const bd=birthdays.filter(b=>{const p=b[0].split(' '),mi=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'].indexOf(p[1]);return mi===m&&+p[0]===d}).map(b=>[String(d),'Aniversário de '+b[1],'Família']);
+ const hm=holidaysOn(calendarYear,m,d).map(h=>[String(d),h.name,h.type==='municipal'?'Feriado municipal':'Feriado nacional']);
+ const fixed=[['6 jan','Dia de Reis'],['3 fev','São Brás'],['19 mar','São José'],['13 jun','Santo António'],['24 jun','São João'],['29 jun','São Pedro'],['11 nov','São Martinho']];
+ const tr=fixed.filter(t=>{const p=t[0].split(' '),mi=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'].indexOf(p[1]);return mi===m&&+p[0]===d}).map(t=>[String(d),t[1],'Tradição']);
+ const corpus=new Date(easterSunday(calendarYear));corpus.setDate(corpus.getDate()+60);const vaca=new Date(corpus);vaca.setDate(corpus.getDate()-1);
+ if(vaca.getMonth()===m&&vaca.getDate()===d)tr.push([String(d),'Vaca das Cordas · Ponte de Lima','Tradição limiana']);
+ return [...bd,...hm,...tr];
+}
 function monthMarks(m){return [...data[m].events.map(e=>parseInt(e[0])).filter(n=>!isNaN(n)),...moonData[m].map(e=>parseInt(e[2]))];}
 function easterSunday(year){
  const a=year%19,b=Math.floor(year/100),c=year%100,d0=Math.floor(b/4),e=b%4,f0=Math.floor((b+8)/25),g=Math.floor((b-f0+1)/3),hh=(19*a+b-d0-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-hh-k)%7,mm=Math.floor((a+11*hh+22*l)/451),month=Math.floor((hh+l-7*mm+114)/31),day=((hh+l-7*mm+114)%31)+1;
@@ -266,10 +275,18 @@ function holidaysOn(year,month,day){
  [[goodFriday,'Sexta-feira Santa'],[corpus,'Corpo de Deus']].forEach(x=>{if(x[0].getMonth()===month&&x[0].getDate()===day)matches.push({name:x[1],type:'nacional'})});
  return matches;
 }
+function getMoonData(month){
+ if(calendarYear===2027)return moonData[month];
+ const epoch=Date.UTC(2000,0,6,18,14), quarter=29.530588853/4, start=Date.UTC(calendarYear,month,1), end=Date.UTC(calendarYear,month+1,1);
+ const phases=[['🌑','Lua nova'],['🌓','Quarto crescente'],['🌕','Lua cheia'],['🌗','Quarto minguante']];
+ const out=[], n=Math.floor((start-epoch)/(quarter*86400000))-2;
+ for(let k=n;k<n+10;k++){const t=epoch+k*quarter*86400000;if(t>=start&&t<end){const d=new Date(t), p=phases[((k%4)+4)%4];out.push([p[0],p[1],d.getUTCDate()+' · data aprox.']);}}
+ return out;
+}
 function switchTab(id){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id))}
 function renderToday(){
  const now=new Date(), y=now.getFullYear(),m=now.getMonth(),d=now.getDate(), dateText=new Intl.DateTimeFormat('pt-PT',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now);
- if(y===2027) current=m; document.getElementById('todaydate').textContent=dateText+' · Ponte de Lima';
+ if(y===2026||y===2027){calendarYear=y;current=m;} document.getElementById('todaydate').textContent=dateText+' · Ponte de Lima';
  document.getElementById('todaytitle').textContent=(y===2027?'O que fazer hoje no quintal?':'O quintal em '+months[m].toLowerCase()+' · cuidar e preparar');
  document.getElementById('todayintro').textContent=y===2027?'O calendário de hoje, os cuidados da estação e os momentos da família.':'Consulta os trabalhos próprios desta altura do ano, adaptados ao calendário do quintal em Ponte de Lima.';
  const birthdayMatches=birthdays.filter(b=>{const parts=b[0].split(' ');const mm=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'].indexOf(parts[1]);return mm===m&&parseInt(parts[0])===d});
@@ -286,22 +303,22 @@ function renderToday(){
  const crop=m<2?['Preparar estacas de batata-doce','Planear um canteiro quente e bem drenado para a variedade Beauregard na primavera.']:m<4?['Semear ervilhas de variedades antigas','Experimentar uma linha de ervilhas de trepar; pertencem às Fabaceae e são boas numa rotação antes de culturas exigentes.']:m<6?['Plantar batata-doce Beauregard','Usar ramas enraizadas após o solo aquecer; plantar em camalhão soalheiro.']:m<8?['Testar feijão-de-trepador','Escolher uma variedade tradicional e instalar rede/estacas; colher tenro regularmente.']:m<10?['Experimentar nabiças ou grelos de variedade local','Semear em pequenas linhas no outono; pertencem às Brassicaceae, como as couves.']:['Preparar o canteiro de batata-doce do próximo ano','Registar produção e guardar notas; não guardar raízes para semente sem confirmar sanidade e variedade.'];
  document.getElementById('todaycrop').innerHTML='<div class="culturekicker">Ideia sazonal</div><div class="cropname">'+crop[0]+'</div><p class="cropdetails">'+crop[1]+'</p>';
 }
-function renderMonth(){document.getElementById('monthtitle').textContent=months[current]+' 2027';document.getElementById('monthstrip').innerHTML=months.map((m,i)=>'<button class="monthbtn '+(i===current?'active':'')+'" data-month="'+i+'">'+m.slice(0,3)+'</button>').join('');
+function renderMonth(){document.getElementById('monthtitle').textContent=months[current]+' '+calendarYear;document.querySelectorAll('#yearstrip [data-year]').forEach(b=>b.classList.toggle('active',+b.dataset.year===calendarYear));document.getElementById('monthstrip').innerHTML=months.map((m,i)=>'<button class="monthbtn '+(i===current?'active':'')+'" data-month="'+i+'">'+m.slice(0,3)+'</button>').join('');
 document.querySelectorAll('.monthbtn').forEach(b=>b.onclick=()=>{current=+b.dataset.month;selectedDay=null;renderMonth()});
-const first=new Date(2027,current,1).getDay(), offset=(first+6)%7, count=new Date(2027,current+1,0).getDate(), marks=monthMarks(current);let cells='';
+const first=new Date(calendarYear,current,1).getDay(), offset=(first+6)%7, count=new Date(calendarYear,current+1,0).getDate(), marks=monthMarks(current);let cells='';
 ['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].forEach(x=>cells+='<div class="dow">'+x+'</div>');
 for(let i=0;i<offset;i++)cells+='<div class="day blank"></div>';
 for(let d=1;d<=count;d++){const ev=eventsFor(current,d);const mark=marks.includes(d);cells+='<button class="day '+(mark?'marked ':'')+(selectedDay===d?'selected':'')+'" data-day="'+d+'"><strong>'+d+'</strong>'+(ev.length?'<small>'+ev[0][1].split('—')[0].slice(0,17)+'</small>':'')+'</button>'}
 document.getElementById('calendar').innerHTML=cells;
 document.querySelectorAll('.day[data-day]').forEach(b=>b.onclick=()=>{selectedDay=+b.dataset.day;renderMonth();renderAgenda(selectedDay)});
-document.getElementById('moons').innerHTML=moonData[current].map(m=>'<div class="moon"><div class="symbol">'+m[0]+'</div><b>'+m[1]+'</b><small>'+m[2]+'</small></div>').join('');
+document.getElementById('moons').innerHTML=getMoonData(current).map(m=>'<div class="moon"><div class="symbol">'+m[0]+'</div><b>'+m[1]+'</b><small>'+m[2]+'</small></div>').join('');
 document.getElementById('tasks').innerHTML=data[current].tasks.map(t=>'<li>'+t+'</li>').join('');
 const mn=monthNotes[current];document.getElementById('monthlywisdom').innerHTML='<article><b>Na horta</b><p>'+mn.horta+'</p></article><article><b>No pomar</b><p>'+mn.pomar+'</p></article><article><b>No jardim</b><p>'+mn.jardim+'</p></article><article><b>Outros cuidados</b><p>'+mn.extra+'</p></article><div class="proverb">“'+mn.ditado+'” <span style="font:500 10px sans-serif;display:block;margin-top:5px">Ditado popular associado à estação</span></div>';
 renderAgenda(selectedDay);
 }
-function renderAgenda(day){let ev=data[current].events.map(e=>({date:e[0],name:e[1],type:e[2]}));if(day){const found=ev.filter(e=>+e.date===day);document.querySelector('#agenda').innerHTML='<div style="font-size:12px;color:var(--muted);margin-bottom:5px">Apontamentos para '+day+' de '+months[current].toLowerCase()+'</div>'+(found.length?found.map(e=>'<div class="event"><div class="date">'+e.date+'</div><div><b>'+e.name+'</b><p>'+e.type+'</p></div></div>').join(''):'<p class="muted" style="font-size:13px">Sem apontamentos específicos. Consulta os trabalhos do mês.</p>')+'<button class="tab" style="margin-top:10px" onclick="selectedDay=null;renderMonth()">Ver mês completo</button>';return}
+function renderAgenda(day){let ev=(calendarYear===2027?data[current].events:Array.from({length:new Date(calendarYear,current+1,0).getDate()},(_,i)=>eventsFor(current,i+1)).flat()).map(e=>({date:e[0],name:e[1],type:e[2]}));if(day){const found=ev.filter(e=>+e.date===day);document.querySelector('#agenda').innerHTML='<div style="font-size:12px;color:var(--muted);margin-bottom:5px">Apontamentos para '+day+' de '+months[current].toLowerCase()+'</div>'+(found.length?found.map(e=>'<div class="event"><div class="date">'+e.date+'</div><div><b>'+e.name+'</b><p>'+e.type+'</p></div></div>').join(''):'<p class="muted" style="font-size:13px">Sem apontamentos específicos. Consulta os trabalhos do mês.</p>')+'<button class="tab" style="margin-top:10px" onclick="selectedDay=null;renderMonth()">Ver mês completo</button>';return}
 document.querySelector('#agenda').innerHTML=ev.map(e=>'<div class="event"><div class="date">'+e.date+'</div><div><b>'+e.name+'</b><p>'+e.type+'</p></div></div>').join('')||'<p class="muted">Sem datas especiais registadas.</p>'}
-document.getElementById('prev').onclick=()=>{current=(current+11)%12;selectedDay=null;renderMonth()};document.getElementById('next').onclick=()=>{current=(current+1)%12;selectedDay=null;renderMonth()};
+document.getElementById('prev').onclick=()=>{current=(current+11)%12;selectedDay=null;renderMonth()};document.getElementById('next').onclick=()=>{current=(current+1)%12;selectedDay=null;renderMonth()};document.querySelectorAll('#yearstrip [data-year]').forEach(b=>b.onclick=()=>{calendarYear=+b.dataset.year;selectedDay=null;renderMonth()});
 document.querySelectorAll('.tab[data-tab]').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
 const treeVisuals={
 'Macieiras':['Tree_with_red_apples_in_Barkedal_4.jpg','Macieira','https://pt.wikipedia.org/wiki/Macieira'],
