@@ -117,3 +117,10 @@ Tradições e datas:
 - Página da imagem e atribuição: https://commons.wikimedia.org/wiki/File:Ponte_de_Lima_Bridge.jpg
 - Miniatura utilizada no CSS: https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Ponte_de_Lima_Bridge.jpg/1920px-Ponte_de_Lima_Bridge.jpg
 - Preferir imagens com licença identificada (Wikimedia Commons/CC ou autorização explícita) para as próximas secções; não reutilizar fotografias encontradas sem confirmar direitos.
+
+
+## Galeria visual de culturas
+- A secção “Culturas & enxertias” inclui cartões com fotografias, notas curtas e ligações para artigos da Wikipédia em português.
+- Culturas ilustradas: batata-doce ‘Beauregard’, batata-doce roxa, ervilhas, feijão-verde de trepar, grão-de-bico e alho-francês de inverno.
+- As imagens são servidas a partir do Wikimedia Commons via Special:FilePath; manter os créditos e ligações às páginas dos ficheiros/categorias e respeitar a licença individual.
+- As fotografias são referências visuais, não identificação garantida de uma variedade comercial. A disponibilidade e adaptação das culturas devem ser confirmadas localmente.
