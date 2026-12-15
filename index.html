@@ -421,6 +421,8 @@ function renderWeatherWeek(){
 
 const tideMore=document.getElementById("tideMore");if(tideMore){tideMore.addEventListener("click",()=>{const box=document.getElementById("tideEmbed"),expanded=box.classList.toggle("expanded");tideMore.setAttribute("aria-expanded",String(expanded));tideMore.textContent=expanded?"Ver menos ↑":"Ver mais marés ↓";});}
 
+updateHeroDateSeasonMoon();
+updateHeroWeather();
 renderWeatherWeek();
 renderToday();
 renderMonth();
