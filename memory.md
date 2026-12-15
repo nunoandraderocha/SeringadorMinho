@@ -132,3 +132,10 @@ Tradições e datas:
 - As fotografias são ilustrativas da espécie/fruto, não uma identificação da variedade plantada. Preservar os créditos e confirmar a página/licença individual antes de reutilizar fora do site.
 - Layout responsivo: três colunas em desktop, duas em tablet e uma em ecrãs estreitos.
 - A nota sobre ‘Maribel’ foi corrigida: o utilizador confirmou que é uma variedade de ameixeira; não pedir nova confirmação da espécie.
+
+
+## Distinção de dióspiros (15-12-2026)
+- A secção do pomar separa agora o diospireiro tradicional/de abrir (fruto consumido muito maduro e macio, à colher) do diospireiro de roer/tipo maçã (fruto firme e crocante, não adstringente; exemplos de cultivares: Fuyu, Hana Fuyu e Jiro).
+- A distinção é entre tipos/cultivares de *Diospyros kaki*, não duas espécies botânicas distintas. Referências consultadas: Agrogarante, Continente e Dorca Plantas.
+- As duas entradas ainda usam uma fotografia genérica de dióspiro; substituir por fotografias próprias e identificadas de cada tipo quando possível.
+- As macieiras Golden Delicious e Porta da Loja e a expressão “Maçã Rocha” aguardam clarificação da designação “Maçã Rocha”: nas fontes portuguesas consultadas, Rocha é a variedade de pera (“Pêra Rocha”), enquanto Porta da Loja é uma variedade regional de maçã com expressão no Minho. Não presumir que “Maçã Rocha” significa Pêra Rocha ou Riscadinha.
