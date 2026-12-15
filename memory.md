@@ -25,8 +25,8 @@ Navegação principal:
 - Recomendações agrícolas são orientativas para o clima húmido do Alto Minho; adaptar ao estado do solo, variedade, microclima e meteorologia real.
 - A Lua é apresentada como referência tradicional/cultural, não como regra científica. O estado do solo e do tempo prevalecem.
 - Há conselhos mensais para horta, pomar, jardim e outros trabalhos, com ditados populares sazonais.
-- O pomar inclui macieiras, pereiras, cerejeiras, figueiras, pessegueiros, ameixeiras, kiwis, dióspireiros, citrinos, castanheiros, kumquat, romãzeira, abacateiro, bananeira e a entrada “Maribel”.
-- **Maribel**: espécie/variedade por confirmar; não inventar instruções específicas até identificação.
+- O pomar inclui macieiras, pereiras, cerejeiras, figueiras, pessegueiros, ameixeiras (incluindo a variedade **‘Maribel’**), kiwis, dióspireiros, citrinos, castanheiros, kumquat, romãzeira, abacateiro e bananeira.
+- **Ameixeira ‘Maribel’**: identificada pelo utilizador como uma ameixa/variedade de ameixeira. Aplicar cuidados gerais de ameixeira e evitar atribuir época de maturação específica sem confirmação da variedade e das condições locais.
 - Cultura em destaque: batata-doce ‘Beauregard’, com polpa laranja; explicar que não é batata comum e pertence às Convolvulaceae.
 - Outras experiências sazonais referidas incluem ervilhas, feijão-de-trepador e nabiças/grelos.
 
