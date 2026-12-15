@@ -30,12 +30,51 @@
 @media(max-width:800px){.grid{grid-template-columns:1fr}.two{grid-template-columns:1fr}.treegrid{grid-template-columns:repeat(2,1fr)}.day{min-height:55px;padding:5px}.day small{font-size:8px}.hero{padding-top:27px}}
 @media(max-width:480px){.wrap{padding:18px 12px 40px}.panel{padding:15px}.treegrid{grid-template-columns:1fr 1fr}.moonrow{gap:5px}.moon{padding:8px 3px}.moon .symbol{font-size:21px}.moon b{font-size:10px}.calendar{gap:3px}.day{min-height:48px}.day strong{font-size:12px}.day small{font-size:7px}.hero h1{font-size:39px}}
 @media print{body{background:white}.hero{padding:20px;background:#315b45!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.wrap{padding:12px}.topbar,.arrows,.monthstrip,.tabs,.action{display:none!important}.section{display:block!important;page-break-after:always}.panel{box-shadow:none;break-inside:avoid}.grid{grid-template-columns:1fr 1fr}.footer{display:none}.printonly{display:block}}
+
+/* Redesign editorial — inspiração nos layouts Nicepage Food & Nutrition */
+:root{--green:#466b4d;--deep:#263d2d;--sage:#e5eadf;--cream:#f6f4ec;--paper:#fffefa;--ink:#29352c;--muted:#777d70;--gold:#b98a4b;--line:#e7e2d6}
+body{background:#f7f5ef;color:var(--ink);font-family:'DM Sans',sans-serif}
+.hero{min-height:390px;padding:62px max(24px,calc((100vw - 1180px)/2)) 52px;background:linear-gradient(90deg,rgba(28,48,34,.92),rgba(40,64,43,.72)),url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2000&q=85') center 54%/cover;color:#fff}
+.hero:after{content:none}
+.hero .eyebrow{color:#e4d7b9;letter-spacing:.22em}
+.hero h1{font-size:clamp(48px,7vw,82px);max-width:760px;line-height:.98;margin:18px 0}
+.hero p{font-size:17px;max-width:650px;color:#f0f0e8}
+.hero-meta{margin-top:28px}.pill{border-color:#ffffff65;background:#ffffff12;backdrop-filter:blur(4px)}
+.wrap{max-width:1180px;padding-top:30px}
+.topbar{position:sticky;top:0;z-index:20;background:#f7f5efed;padding:12px 0;border-bottom:1px solid #e7e2d6;backdrop-filter:blur(12px)}
+.tab,.monthbtn{border-radius:2px;background:transparent;border:0;border-bottom:2px solid transparent;padding:12px 13px;color:#596b56}
+.tab.active,.monthbtn.active{background:transparent;color:var(--deep);border-color:var(--gold)}
+.action{border-radius:2px;background:var(--green);border-color:var(--green);padding:12px 18px}
+.panel{border:0;border-radius:3px;box-shadow:0 12px 35px #283a2810;padding:clamp(18px,3vw,30px)}
+.panel h2,.panel h3{letter-spacing:-.02em}
+.dailyhero{border:0;border-radius:3px}
+.dailyart{background:#e8eadf}
+.fact{border:0;border-top:3px solid var(--gold);border-radius:2px;box-shadow:0 8px 24px #283a280b}
+.tree{border-radius:2px;background:#faf9f4}
+.event{border-radius:2px;background:#f6f5ee}
+.weather-intro{padding:clamp(26px,5vw,58px);background:#e8ecdf;margin-bottom:18px}
+.weather-intro h2{font:700 clamp(30px,4.4vw,48px)/1.08 'Playfair Display',serif;color:var(--deep);max-width:760px;margin:10px 0}
+.weather-intro>p{max-width:690px;color:#687267;line-height:1.7}
+.weather-week{display:flex;flex-direction:column;gap:5px;margin-top:22px;padding-top:18px;border-top:1px solid #cbd4c5}
+.weather-week span,.weather-week small{font-size:11px;color:#697466}.weather-week strong{font:700 20px 'Playfair Display',serif;color:var(--green)}
+.weather-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.weather-card{background:#fffefa;padding:28px;border-top:3px solid var(--green);box-shadow:0 10px 30px #283a280c}
+.weather-symbol{font-size:34px;margin-bottom:14px}.weather-card h3{font:700 27px 'Playfair Display',serif;color:var(--deep);margin:7px 0}
+.weather-card p,.weather-note{font-size:13px;line-height:1.65;color:var(--muted)}
+.weather-card a,.weather-action{display:inline-block;margin-top:12px;color:var(--green);font-size:12px;font-weight:700;text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:5px}
+.weather-actions{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
+.weather-action{padding:12px 15px;border:1px solid #dcded2;margin:0}
+.weather-action.primary{background:var(--green);color:white;border-color:var(--green)}
+.weather-note{max-width:850px;padding:14px 0;border-top:1px solid var(--line)}
+.footer{padding:24px 0}
+@media(max-width:700px){.hero{min-height:340px;padding-top:45px}.weather-grid{grid-template-columns:1fr}.topbar{position:relative}.tabs{gap:2px}.tab{padding:9px 8px;font-size:12px}}
+
 </style>
 </head>
 <body>
 <header class="hero"><div class="eyebrow">Almanaque agrícola · Alto Minho</div><h1>Seringador<br>do Minho</h1><p>Um ano inteiro ao ritmo da terra, das estações e das tradições de Ponte de Lima. Um guia para cuidar do quintal, das árvores e da família.</p><div class="hero-meta"><span class="pill">✦ Ano 2027</span><span class="pill">⌂ Ponte de Lima</span><span class="pill">☾ Lua e trabalhos do campo</span></div></header>
 <main class="wrap">
-<div class="topbar"><div class="tabs"><button class="tab active" data-tab="hoje">Hoje</button><button class="tab" data-tab="almanaque">Calendário</button><button class="tab" data-tab="pomar">O pomar</button><button class="tab" data-tab="familia">Família & tradições</button><button class="tab" data-tab="culturas">Culturas & enxertias</button></div><button class="action" onclick="window.print()">Imprimir / Guardar PDF</button></div>
+<div class="topbar"><div class="tabs"><button class="tab active" data-tab="hoje">Hoje</button><button class="tab" data-tab="almanaque">Calendário</button><button class="tab" data-tab="pomar">O pomar</button><button class="tab" data-tab="familia">Família & tradições</button><button class="tab" data-tab="culturas">Culturas & enxertias</button><button class="tab" data-tab="meteorologia">Meteorologia</button></div><button class="action" onclick="window.print()">Imprimir / Guardar PDF</button></div>
 <section id="hoje" class="section active">
 <div class="panel dailyhero">
  <div class="dailycopy"><div class="dailydate" id="todaydate">Hoje · Ponte de Lima</div><h2 id="todaytitle">O que pede o quintal hoje?</h2><p id="todayintro">O ritmo do dia, as tarefas da estação e os pequenos acontecimentos da família.</p><div id="todaytasks"></div></div>
@@ -51,6 +90,32 @@
  <div class="panel"><h3>Três coisas para fazer hoje</h3><ul class="tasklist" id="todaychecklist"></ul></div>
  <div class="panel"><h3>Uma ideia nova para experimentar</h3><div id="todaycrop"></div><button class="tab" style="margin-top:10px" onclick="switchTab('culturas')">Explorar culturas e enxertias →</button></div>
 </div>
+</section>
+<section id="meteorologia" class="section">
+<div class="weather-intro">
+ <div class="culturekicker">Acompanhar o tempo · Alto Minho</div>
+ <h2>O tempo também manda no calendário do campo.</h2>
+ <p>Consulta as previsões oficiais e os avisos do IPMA antes de planear podas, sementeiras, tratamentos ou trabalhos ao ar livre.</p>
+ <div class="weather-week"><span>Semana em consulta</span><strong id="weatherWeekLabel">A carregar semana atual…</strong><small>As datas são atualizadas automaticamente. O IPMA publica previsões continuamente; confirma sempre a última atualização.</small></div>
+</div>
+<div class="weather-grid">
+ <article class="weather-card">
+  <div class="weather-symbol">🌦️</div><div class="culturekicker">Distrito de Viana do Castelo</div><h3>Viana do Castelo</h3>
+  <p>Previsão diária e horária, com seleção da localidade no portal oficial.</p>
+  <a href="https://www.ipma.pt/pt/otempo/prev.localidade.hora/" target="_blank" rel="noopener">Abrir previsão IPMA ↗</a>
+ </article>
+ <article class="weather-card">
+  <div class="weather-symbol">🌤️</div><div class="culturekicker">Distrito de Braga</div><h3>Braga</h3>
+  <p>Previsão diária e horária, com seleção da localidade no portal oficial.</p>
+  <a href="https://www.ipma.pt/pt/otempo/prev.localidade.hora/" target="_blank" rel="noopener">Abrir previsão IPMA ↗</a>
+ </article>
+</div>
+<div class="weather-actions">
+ <a class="weather-action primary" href="https://www.ipma.pt/pt/otempo/prev.descritiva/" target="_blank" rel="noopener">Previsão descritiva nacional ↗</a>
+ <a class="weather-action" href="https://www.ipma.pt/pt/otempo/prev.localidade.hora/" target="_blank" rel="noopener">Previsão 10 dias e horária ↗</a>
+ <a class="weather-action" href="https://www.ipma.pt/pt/otempo/prev-sam/" target="_blank" rel="noopener">Avisos meteorológicos ↗</a>
+</div>
+<p class="weather-note">Nota: o IPMA disponibiliza a previsão por distrito/localidade através dos seletores do próprio portal. Os links abrem diretamente a ferramenta oficial; seleciona Viana do Castelo ou Braga para consultar os valores locais. A previsão descritiva e os avisos complementam a previsão automática.</p>
 </section>
 <section id="almanaque" class="section">
 <div class="monthstrip" id="monthstrip"></div>
@@ -209,6 +274,17 @@ document.getElementById('trees').innerHTML=trees.map(t=>'<article class="tree"><
 document.getElementById('birthdays').innerHTML=birthdays.map(b=>'<div class="birthday"><span>'+b[1]+'</span><b>'+b[0]+'</b></div>').join('');
 document.getElementById('holidays').innerHTML=holidays.map(h=>'<div class="event"><div class="date">'+h[0]+'</div><div><b>'+h[1]+'</b><p>'+(h[1].includes('Foral')?'Feriado municipal':'Feriado nacional')+'</p></div></div>').join('');
 document.getElementById('traditions').innerHTML=traditions.map(t=>'<div class="event"><div class="date">'+t[0]+'</div><div><b>'+t[1]+'</b><p>Calendário tradicional</p></div></div>').join('');
+
+function renderWeatherWeek(){
+ const now=new Date(),start=new Date(now),day=(now.getDay()+6)%7;
+ start.setDate(now.getDate()-day);
+ const end=new Date(start);end.setDate(start.getDate()+6);
+ const fmt=d=>new Intl.DateTimeFormat('pt-PT',{day:'numeric',month:'long'}).format(d);
+ const label=document.getElementById('weatherWeekLabel');
+ if(label) label.textContent=fmt(start)+' – '+fmt(end)+' · '+start.getFullYear();
+}
+
+renderWeatherWeek();
 renderMonth();
 renderToday();
 </script></body></html>
