@@ -3,7 +3,7 @@
 Almanaque familiar e agrícola para o quintal em Ponte de Lima.
 
 ## Conteúdo
-- Calendário mensal interativo de 2027
+- Calendário mensal interativo de 2026 e 2027
 - Fases da Lua com horas de Portugal continental
 - Trabalhos sazonais no quintal e pomar
 - Notas para as árvores e plantas da família
