@@ -287,8 +287,8 @@ function switchTab(id){document.querySelectorAll('.tab').forEach(x=>x.classList.
 function renderToday(){
  const now=new Date(), y=now.getFullYear(),m=now.getMonth(),d=now.getDate(), dateText=new Intl.DateTimeFormat('pt-PT',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now);
  if(y===2026||y===2027){calendarYear=y;current=m;} document.getElementById('todaydate').textContent=dateText+' · Ponte de Lima';
- document.getElementById('todaytitle').textContent=(y===2027?'O que fazer hoje no quintal?':'O quintal em '+months[m].toLowerCase()+' · cuidar e preparar');
- document.getElementById('todayintro').textContent=y===2027?'O calendário de hoje, os cuidados da estação e os momentos da família.':'Consulta os trabalhos próprios desta altura do ano, adaptados ao calendário do quintal em Ponte de Lima.';
+ document.getElementById('todaytitle').textContent=((y===2026||y===2027)?'O que fazer hoje no quintal?':'O quintal em '+months[m].toLowerCase()+' · cuidar e preparar');
+ document.getElementById('todayintro').textContent=(y===2026||y===2027)?'O calendário de hoje, os cuidados da estação e os momentos da família.':'Consulta os trabalhos próprios desta altura do ano, adaptados ao calendário do quintal em Ponte de Lima.';
  const birthdayMatches=birthdays.filter(b=>{const parts=b[0].split(' ');const mm=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'].indexOf(parts[1]);return mm===m&&parseInt(parts[0])===d});
  const bd=document.getElementById('todaybirthday'), bh=document.getElementById('birthdayhint');
  if(birthdayMatches.length){bd.textContent=birthdayMatches.map(b=>b[1]).join(' e ');bh.textContent='Hoje é dia de festa na família!'}else{bd.textContent='Sem aniversários hoje';let future=birthdays.map(b=>{let p=b[0].split(' '),mm=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'].indexOf(p[1]),dt=new Date(y,mm,+p[0]);if(dt<new Date(y,m,d))dt.setFullYear(y+1);return {name:b[1],date:dt}}).sort((a,b)=>a.date-b.date)[0];bh.textContent=future?'Próximo: '+future.name+' · '+new Intl.DateTimeFormat('pt-PT',{day:'numeric',month:'long'}).format(future.date):''}
