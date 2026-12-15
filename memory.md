@@ -48,11 +48,11 @@ Tradições e datas:
 
 ## Lua e marés
 - Fases da Lua com horas de Portugal continental.
-- Referência de marés de Viana do Castelo: tabela anual 2027 da FCUL:
-  https://webpages.ciencias.ulisboa.pt/~cmantunes/hidrografia/VianaFCUL2027.TXT
+- Referência de marés de Viana do Castelo: previsão corrente da Tábua de Marés, incorporada na página Hoje. A vista inicial foi dimensionada para mostrar o dia atual e o seguinte; o botão «Ver mais marés» expande a área incorporada para consultar os dias seguintes. Link direto: https://tabuademares.com/pt/viana-do-castelo/viana-do-castelo/previsao/mares
+- Página FCUL com tabelas anuais e gráficos: https://webpages.ciencias.ulisboa.pt/~cmantunes/hidrografia/hidro_mares.html
 - Página geral de marés e gráficos:
   https://webpages.ciencias.ulisboa.pt/~cmantunes/hidrografia/hidro_mares.html
-- A tabela FCUL está em hora TU/UTC: coincide com a hora legal de Portugal continental no inverno; no verão acrescentar uma hora.
+- As previsões apresentadas pela Tábua de Marés usam hora local. As tabelas anuais FCUL usam hora TU/UTC: coincide com a hora legal de Portugal continental no inverno; no verão acrescentar uma hora.
 - Marés são previsões astronómicas para Viana do Castelo; não representam o nível observado do rio Lima nem incluem sobrelevação meteorológica.
 
 ## Meteorologia (IPMA)
