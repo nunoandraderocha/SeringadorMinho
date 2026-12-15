@@ -133,25 +133,36 @@ const trees=[
 ['Bananeira','Proteger do frio; cortar folhas danificadas e manter cobertura no pé.','Frutificação incerta em exterior no Alto Minho; depende do microclima.']
 ];
 const birthdays=[['14 jan','Sara'],['31 jan','Carlos (neto)'],['14 mar','Madalena'],['24 jun','Diana'],['11 ago','Carlos'],['26 dez','Luís (neto)']];
-const holidays=[['1 jan','Ano Novo'],['26 mar','Sexta-feira Santa'],['28 mar','Domingo de Páscoa'],['25 abr','Dia da Liberdade'],['1 mai','Dia do Trabalhador'],['27 mai','Corpo de Deus'],['10 jun','Dia de Portugal'],['15 ago','Assunção de Nossa Senhora'],['5 out','Implantação da República'],['1 nov','Todos os Santos'],['1 dez','Restauração da Independência'],['8 dez','Imaculada Conceição'],['25 dez','Natal'],['4 mar','Dia do Foral — feriado municipal de Ponte de Lima']];
+const holidays=[['1 jan','Ano Novo'],['26 mar','Sexta-feira Santa'],['25 abr','Dia da Liberdade'],['1 mai','Dia do Trabalhador'],['27 mai','Corpo de Deus'],['10 jun','Dia de Portugal'],['15 ago','Assunção de Nossa Senhora'],['5 out','Implantação da República'],['1 nov','Todos os Santos'],['1 dez','Restauração da Independência'],['8 dez','Imaculada Conceição'],['25 dez','Natal'],['4 mar','Dia do Foral — feriado municipal de Ponte de Lima']];
 const traditions=[['6 jan','Dia de Reis'],['3 fev','São Brás'],['19 mar','São José'],['26 mai','Vaca das Cordas · Ponte de Lima'],['13 jun','Santo António'],['24 jun','São João'],['29 jun','São Pedro'],['11 nov','São Martinho'],['setembro','Feiras Novas · datas a confirmar']];
 let current=0, selectedDay=null;
 const pad=n=>String(n).padStart(2,'0');
 function eventsFor(m,d){return (data[m].events||[]).filter(e=>parseInt(e[0])===d || e[0]==='Feiras Novas');}
 function monthMarks(m){return [...data[m].events.map(e=>parseInt(e[0])).filter(n=>!isNaN(n)),...moonData[m].map(e=>parseInt(e[2]))];}
+function easterSunday(year){
+ const a=year%19,b=Math.floor(year/100),c=year%100,d0=Math.floor(b/4),e=b%4,f0=Math.floor((b+8)/25),g=Math.floor((b-f0+1)/3),hh=(19*a+b-d0-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-hh-k)%7,mm=Math.floor((a+11*hh+22*l)/451),month=Math.floor((hh+l-7*mm+114)/31),day=((hh+l-7*mm+114)%31)+1;
+ return new Date(year,month-1,day);
+}
+function holidaysOn(year,month,day){
+ const fixed=[[0,1,'Ano Novo'],[3,25,'Dia da Liberdade'],[4,1,'Dia do Trabalhador'],[5,10,'Dia de Portugal'],[7,15,'Assunção de Nossa Senhora'],[9,5,'Implantação da República'],[10,1,'Todos os Santos'],[11,1,'Restauração da Independência'],[11,8,'Imaculada Conceição'],[11,25,'Natal'],[2,4,'Dia do Foral — feriado municipal de Ponte de Lima']];
+ const matches=fixed.filter(x=>x[0]===month&&x[1]===day).map(x=>({name:x[2],type:x[2].includes('Foral')?'municipal':'nacional'}));
+ const easter=easterSunday(year), goodFriday=new Date(easter);goodFriday.setDate(easter.getDate()-2);
+ const corpus=new Date(easter);corpus.setDate(easter.getDate()+60);
+ [[goodFriday,'Sexta-feira Santa'],[corpus,'Corpo de Deus']].forEach(x=>{if(x[0].getMonth()===month&&x[0].getDate()===day)matches.push({name:x[1],type:'nacional'})});
+ return matches;
+}
 function switchTab(id){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id))}
 function renderToday(){
  const now=new Date(), y=now.getFullYear(),m=now.getMonth(),d=now.getDate(), dateText=new Intl.DateTimeFormat('pt-PT',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now);
  current=m; document.getElementById('todaydate').textContent=dateText+' · Ponte de Lima';
- document.getElementById('todaytitle').textContent=(y===2027?'O que fazer hoje no quintal?':'O quintal em dezembro · preparar o novo ano');
- document.getElementById('todayintro').textContent=y===2027?'O calendário de hoje, os cuidados da estação e os momentos da família.':'O almanaque de 2027 está pronto. Até lá, dezembro é tempo de proteger, limpar e preparar o pomar para o repouso de inverno.';
+ document.getElementById('todaytitle').textContent=(y===2027?'O que fazer hoje no quintal?':'O quintal em '+months[m].toLowerCase()+' · cuidar e preparar');
+ document.getElementById('todayintro').textContent=y===2027?'O calendário de hoje, os cuidados da estação e os momentos da família.':'Consulta os trabalhos próprios desta altura do ano, adaptados ao calendário do quintal em Ponte de Lima.';
  const birthdayMatches=birthdays.filter(b=>{const parts=b[0].split(' ');const mm=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'].indexOf(parts[1]);return mm===m&&parseInt(parts[0])===d});
  const bd=document.getElementById('todaybirthday'), bh=document.getElementById('birthdayhint');
  if(birthdayMatches.length){bd.textContent=birthdayMatches.map(b=>b[1]).join(' e ');bh.textContent='Hoje é dia de festa na família!'}else{bd.textContent='Sem aniversários hoje';let future=birthdays.map(b=>{let p=b[0].split(' '),mm=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'].indexOf(p[1]),dt=new Date(y,mm,+p[0]);if(dt<new Date(y,m,d))dt.setFullYear(y+1);return {name:b[1],date:dt}}).sort((a,b)=>a.date-b.date)[0];bh.textContent=future?'Próximo: '+future.name+' · '+new Intl.DateTimeFormat('pt-PT',{day:'numeric',month:'long'}).format(future.date):''}
- const hlist=y===2027?holidays:holidays.filter(h=>h[0]==='4 mar');
- const hm=hlist.filter(h=>{let p=h[0].split(' '),mm=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'].indexOf(p[1]);return mm===m&&parseInt(p[0])===d});
- document.getElementById('todayholiday').textContent=hm.length?'Sim — '+hm[0][1]:'Não é feriado';
- document.getElementById('holidayhint').textContent=hm.length?'Feriado '+(hm[0][1].includes('Foral')?'municipal':'nacional'):'Sem feriado nacional ou municipal nesta data.';
+ const hm=holidaysOn(y,m,d);
+ document.getElementById('todayholiday').textContent=hm.length?'Sim — '+hm[0].name:'Não é feriado';
+ document.getElementById('holidayhint').textContent=hm.length?'Feriado '+hm[0].type:'Sem feriado nacional ou municipal nesta data.';
  const ev=eventsFor(m,d);const tr=traditions.find(t=>{let p=t[0].split(' '),mm=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'].indexOf(p[1]);return mm===m&&parseInt(p[0])===d});
  document.getElementById('todaytradition').textContent=tr?tr[1]:(ev.length?ev[0][1]:'Dia de trabalho no quintal');
  document.getElementById('traditionhint').textContent=tr?'Data assinalada no calendário tradicional.':'Sem festa ou santo destacado para hoje.';
