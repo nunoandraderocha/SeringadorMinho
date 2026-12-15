@@ -1,0 +1,110 @@
+# Seringador do Minho — memória do projeto
+
+> Documento de contexto para futuras sessões de desenvolvimento. Atualizar quando forem tomadas decisões ou adicionadas funcionalidades.
+
+## Identidade e objetivo
+- Nome: **Seringador do Minho**.
+- Formato: almanaque agrícola e familiar digital, estático, para o ano de 2027.
+- Região de referência: Ponte de Lima e Alto Minho.
+- Objetivo editorial: acompanhar o ano ao ritmo da terra, das estações, da Lua e das tradições locais; ajudar a cuidar do quintal, pomar e culturas e recordar datas da família.
+- Idioma da interface e do conteúdo: português europeu (pt-PT).
+- URL publicado: https://nunoandraderocha.github.io/SeringadorMinho/
+- Repositório: https://github.com/nunoandraderocha/SeringadorMinho
+- Publicação: GitHub Pages; workflow em `.github/workflows/pages.yml`. Site estático, sem backend conhecido.
+
+## Estrutura atual da experiência
+Navegação principal:
+1. **Hoje** — painel diário para Ponte de Lima: data atual, tarefas sazonais, aniversários, feriados, tradição/santo, ideia de cultura e resumo do que fazer.
+2. **Calendário** — calendário mensal interativo de 2027, navegação entre meses, apontamentos e agenda, fases da Lua e trabalhos do mês.
+3. **O pomar** — fichas de árvores e cuidados sazonais.
+4. **Família & tradições** — aniversários, feriados nacionais e municipal, tradições e festas de Ponte de Lima.
+5. **Culturas & enxertias** — experiências de culturas novas e conteúdos práticos sobre propagação/enxertia.
+6. **Meteorologia** — área acrescentada para consultar fontes oficiais do IPMA para o Alto Minho.
+
+## Conteúdo agrícola e editorial
+- Recomendações agrícolas são orientativas para o clima húmido do Alto Minho; adaptar ao estado do solo, variedade, microclima e meteorologia real.
+- A Lua é apresentada como referência tradicional/cultural, não como regra científica. O estado do solo e do tempo prevalecem.
+- Há conselhos mensais para horta, pomar, jardim e outros trabalhos, com ditados populares sazonais.
+- O pomar inclui macieiras, pereiras, cerejeiras, figueiras, pessegueiros, ameixeiras, kiwis, dióspireiros, citrinos, castanheiros, kumquat, romãzeira, abacateiro, bananeira e a entrada “Maribel”.
+- **Maribel**: espécie/variedade por confirmar; não inventar instruções específicas até identificação.
+- Cultura em destaque: batata-doce ‘Beauregard’, com polpa laranja; explicar que não é batata comum e pertence às Convolvulaceae.
+- Outras experiências sazonais referidas incluem ervilhas, feijão-de-trepador e nabiças/grelos.
+
+## Família e datas já integradas
+Aniversários:
+- 14 janeiro — Sara
+- 31 janeiro — Carlos (neto)
+- 14 março — Madalena
+- 24 junho — Diana
+- 11 agosto — Carlos
+- 26 dezembro — Luís (neto)
+
+Tradições e datas:
+- Vaca das Cordas, Ponte de Lima (data indicada no calendário: 26 de maio; confirmar sempre com fontes municipais antes de tratar como data oficial definitiva).
+- Feiras Novas em setembro — datas de 2027 por confirmar pelo Município.
+- São Brás, Dia de Reis, São José, Santo António, São João, São Pedro, São Martinho.
+- Feriado municipal: Dia do Foral de Ponte de Lima, 4 de março.
+- Feriados nacionais de Portugal e feriados móveis calculados para 2027.
+
+## Lua e marés
+- Fases da Lua com horas de Portugal continental.
+- Referência de marés de Viana do Castelo: tabela anual 2027 da FCUL:
+  https://webpages.ciencias.ulisboa.pt/~cmantunes/hidrografia/VianaFCUL2027.TXT
+- Página geral de marés e gráficos:
+  https://webpages.ciencias.ulisboa.pt/~cmantunes/hidrografia/hidro_mares.html
+- A tabela FCUL está em hora TU/UTC: coincide com a hora legal de Portugal continental no inverno; no verão acrescentar uma hora.
+- Marés são previsões astronómicas para Viana do Castelo; não representam o nível observado do rio Lima nem incluem sobrelevação meteorológica.
+
+## Meteorologia (IPMA)
+- Fonte oficial: Instituto Português do Mar e da Atmosfera.
+- Previsão 10 dias e horária por localidade:
+  https://www.ipma.pt/pt/otempo/prev.localidade.hora/
+- Previsão descritiva:
+  https://www.ipma.pt/pt/otempo/prev.descritiva/
+- Avisos meteorológicos:
+  https://www.ipma.pt/pt/otempo/prev-sam/
+- Avisos filtrados por distrito:
+  - Braga: https://www.ipma.pt/pt/otempo/prev-sam/?p=BRG
+  - Viana do Castelo: https://www.ipma.pt/pt/otempo/prev-sam/?p=VCT
+- A página Meteorologia mostra automaticamente o intervalo da semana corrente (segunda a domingo), mas os links de previsão localidade abrem o seletor do IPMA; selecionar a localidade pretendida. Os links de avisos abrem diretamente o distrito.
+- Não afirmar que os links de previsão por localidade já ficam pré-selecionados: a página IPMA usa seletores. Os avisos por distrito têm URLs específicas confirmadas.
+- A previsão automática do IPMA é atualizada regularmente e pode divergir da previsão descritiva; consultar também avisos meteorológicos. Horários nas páginas IPMA podem estar em UTC.
+
+## Direção visual atualizada
+- Referências fornecidas:
+  - https://nicepage.com/html-templates/preview/food-and-nutrition-service-6456619
+  - https://nicepage.com/html-templates/preview/nutrition-consultations-6435258
+- Intenção: linguagem visual editorial inspirada em sites de alimentação/nutrição, adaptada a um almanaque rural minhoto (não copiar literalmente os templates).
+- Direção implementada no CSS:
+  - hero fotográfico de paisagem agrícola com sobreposição verde escura;
+  - tipografia Playfair Display nos títulos e DM Sans no texto;
+  - paleta verde natural, creme, sálvia e dourado discreto;
+  - navegação mais leve, secções com mais espaço, cartões planos e grelha editorial;
+  - área Meteorologia com cartões por distrito.
+- Manter acessibilidade, boa legibilidade e adaptação mobile. A interface tem de continuar funcional em ecrãs pequenos e imprimir/guardar em PDF.
+
+## Implementação técnica
+- Aplicação concentrada em `index.html`, com CSS e JavaScript inline.
+- Sem framework ou build step identificado.
+- Fontes externas Google Fonts: DM Sans e Playfair Display.
+- O JavaScript calcula datas atuais para o painel Hoje; calendário e conteúdo agrícola são dados locais.
+- A impressão usa `window.print()` e regras CSS de impressão.
+- Workflow GitHub Pages: `.github/workflows/pages.yml`.
+- Evitar reescrever dados de calendário/fases da Lua sem validar as fontes e datas.
+- Quando alterar a aplicação, verificar:
+  1. navegação de todas as tabs;
+  2. calendário de 12 meses e seleção de dia;
+  3. painel Hoje fora do ano 2027;
+  4. aniversários e feriados móveis;
+  5. impressão/PDF;
+  6. layout responsivo;
+  7. links externos e avisos IPMA.
+
+## Histórico recente de implementação
+- Criado o site estático Seringador do Minho 2027 e documentação README.
+- Configurado workflow de deploy GitHub Pages.
+- Adicionado painel diário e ilustração SVG do quintal.
+- Corrigida lógica de feriados móveis e data sazonal.
+- Adicionadas notas mensais inspiradas em almanaques tradicionais.
+- Adicionada referência à tabela de marés de Viana do Castelo e esclarecida a conversão UTC/hora legal.
+- Atualização visual editorial e secção Meteorologia acrescentadas em 15-12-2026.
