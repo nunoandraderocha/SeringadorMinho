@@ -38,13 +38,14 @@ test('Elementos essenciais do painel diário, calendário e marés existem', () 
   }
 });
 
-test('A meteorologia e as marés mantêm os respetivos carregamentos dinâmicos', () => {
-  assert.ok(script.includes('https://api.ipma.pt/open-data'));
+test('A meteorologia e as marés são carregadas dos JSON publicados no repositório', () => {
+  assert.ok(script.includes("fetch('data/meteorologia.json'"));
   assert.ok(script.includes('async function updateHeroWeather'));
   assert.ok(script.includes('async function updateTides'));
-  assert.ok(script.includes('VianaFCUL'));
-  assert.ok(script.includes('api.allorigins.win/raw'));
-  assert.ok(script.includes('corsproxy.io/?url='));
+  assert.ok(script.includes("fetch('data/mares.json'"));
+  assert.ok(script.includes('async function updateFooterDataTimestamp'));
+  assert.ok(script.includes('footerDataUpdated'));
+  assert.ok(script.includes('updateTides();'));
   assert.ok(script.includes('fetch('));
 });
 
