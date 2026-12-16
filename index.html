@@ -358,12 +358,26 @@ async function updateTides(){
  const container=document.getElementById('tideTableContainer');
  if(!container)return;
  const year=new Intl.DateTimeFormat('en',{timeZone:'Europe/Lisbon',year:'numeric'}).format(new Date());
- const url='https://webpages.ciencias.ulisboa.pt/~cmantunes/hidrografia/VianaFCUL'+year+'.TXT';
+ const sourceUrl='https://webpages.ciencias.ulisboa.pt/~cmantunes/hidrografia/VianaFCUL'+year+'.TXT';
+ // A FCUL publica as previsões anuais em TXT, não numa API JSON. Obtemos o ficheiro através de um proxy CORS para permitir o fetch no browser do GitHub Pages.
+ const urls=[
+  'https://api.allorigins.win/raw?url='+encodeURIComponent(sourceUrl),
+  'https://corsproxy.io/?url='+encodeURIComponent(sourceUrl)
+ ];
  const months={JAN:0,JANUARY:0,JANEIRO:0,FEV:1,FEB:1,FEVEREIRO:1,MAR:2,MARCH:2,MARCO:2,MARÇO:2,ABR:3,APR:3,ABRIL:3,MAI:4,MAY:4,MAIO:4,JUN:5,JUNE:5,JUNHO:5,JUL:6,JULY:6,JULHO:6,AGO:7,AUG:7,AGOSTO:7,SET:8,SEP:8,SEPTEMBER:8,SETEMBRO:8,OUT:9,OCT:9,OUTUBRO:9,NOV:10,NOVEMBER:10,NOVEMBRO:10,DEZ:11,DEC:11,DECEMBER:11,DEZEMBRO:11};
  try{
-  const response=await fetch(url,{cache:'no-store'});
-  if(!response.ok)throw new Error('Fonte de marés indisponível');
-  const raw=await response.text();
+  let raw=null,lastError=null;
+  for(const url of urls){
+   try{
+    const response=await fetch(url,{cache:'no-store'});
+    if(!response.ok)throw new Error('HTTP '+response.status);
+    const body=await response.text();
+    if(!body||body.length<100)throw new Error('Resposta vazia ou incompleta');
+    raw=body;
+    break;
+   }catch(error){lastError=error;}
+  }
+  if(!raw)throw lastError||new Error('Não foi possível obter a tabela FCUL');
   const events=[];
   let currentMonth=-1;
   const lines=raw.replace(/\r/g,'').split('\n');
@@ -416,6 +430,7 @@ async function updateTides(){
   });
   container.innerHTML='<table class="tide-table" aria-label="Previsão dinâmica das marés de hoje e amanhã"><thead><tr><th>Dia</th><th>Hora</th><th>Maré</th><th>Altura</th></tr></thead><tbody>'+rows+'</tbody></table>';
  }catch(error){
+  console.error('Erro ao carregar a tabela de marés:',error);
   container.innerHTML='<p class="weather-note">Não foi possível carregar as previsões de maré. Consulta a <a href="https://viana.apdl.pt/tabela-de-mares/" target="_blank" rel="noopener">tabela oficial do Porto de Viana</a>.</p>';
  }
 }
