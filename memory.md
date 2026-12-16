@@ -35,7 +35,7 @@ Aniversários:
 - 14 janeiro — Sara
 - 31 janeiro — Carlos (neto)
 - 14 março — Madalena
-- 24 junho — Diana
+- 23 junho — Diana
 - 11 agosto — Carlos
 - 26 dezembro — Luís (neto)
 
