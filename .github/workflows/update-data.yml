@@ -1,0 +1,45 @@
+name: Atualizar dados do Seringador
+on:
+  schedule:
+    - cron: '15 6 * * *'
+    - cron: '30 6 2 1 *'
+  workflow_dispatch:
+    inputs:
+      refresh_tides:
+        description: 'Forçar atualização da tabela anual de marés'
+        required: false
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: update-seringador-data
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Atualizar previsão meteorológica IPMA
+        run: node scripts/update-weather.cjs
+      - name: Atualizar tabela anual de marés FCUL
+        if: github.event.schedule == '30 6 2 1 *' || inputs.refresh_tides == true
+        run: node scripts/update-tides.cjs
+      - name: Validar JSON e executar testes
+        run: npm test
+      - name: Publicar dados atualizados
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/*.json
+          if git diff --cached --quiet; then
+            echo "Sem alterações nos dados."
+          else
+            git commit -m "chore(data): atualizar meteorologia e marés"
+            git push
+          fi
