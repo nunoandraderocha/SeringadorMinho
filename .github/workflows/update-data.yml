@@ -52,6 +52,7 @@ jobs:
           else
             git commit -m "chore(data): atualizar meteorologia e marés"
             git push
+          fi
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
@@ -63,4 +64,3 @@ jobs:
       - name: Deploy updated site
         id: deployment
         uses: actions/deploy-pages@v4
-          fi
