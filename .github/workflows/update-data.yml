@@ -17,11 +17,16 @@ on:
         default: false
 permissions:
   contents: write
+  pages: write
+  id-token: write
 concurrency:
   group: update-seringador-data
   cancel-in-progress: false
 jobs:
   update:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -47,4 +52,15 @@ jobs:
           else
             git commit -m "chore(data): atualizar meteorologia e marés"
             git push
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Upload updated site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - name: Deploy updated site
+        id: deployment
+        uses: actions/deploy-pages@v4
           fi
