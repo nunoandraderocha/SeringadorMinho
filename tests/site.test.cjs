@@ -42,6 +42,9 @@ test('A meteorologia e as marés mantêm os respetivos carregamentos dinâmicos'
   assert.ok(script.includes('https://api.ipma.pt/open-data'));
   assert.ok(script.includes('async function updateHeroWeather'));
   assert.ok(script.includes('async function updateTides'));
+  assert.ok(script.includes('VianaFCUL'));
+  assert.ok(script.includes('api.allorigins.win/raw'));
+  assert.ok(script.includes('corsproxy.io/?url='));
   assert.ok(script.includes('fetch('));
 });
 
