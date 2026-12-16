@@ -1,4 +1,5 @@
-// Daily IPMA forecast snapshot generator; validated before each publish.\nconst fs = require('node:fs/promises');
+// Daily IPMA forecast snapshot generator; validated before each publish.
+const fs = require('node:fs/promises');
 const path = require('node:path');
 
 const BASE = 'https://api.ipma.pt/open-data';
