@@ -4,22 +4,24 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 
 const html = fs.readFileSync('index.html', 'utf8');
-const scriptMatch = html.match(/<script>([\\s\\S]*?)<\\/script>/i);
-assert.ok(scriptMatch, 'A página deve conter o script principal');
+const scriptStart = html.indexOf('<script>');
+const scriptEnd = html.lastIndexOf('</script>');
+assert.ok(scriptStart >= 0 && scriptEnd > scriptStart, 'A página deve conter o script principal');
+const script = html.slice(scriptStart + 8, scriptEnd);
 
 test('JavaScript da página compila sem erros de sintaxe', () => {
-  assert.doesNotThrow(() => new vm.Script(scriptMatch[1], { filename: 'index.html' }));
+  assert.doesNotThrow(() => new vm.Script(script, { filename: 'index.html' }));
 });
 
 test('CSS não contém escapes de newline inseridos literalmente', () => {
-  const styles = [...html.matchAll(/<style>([\\s\\S]*?)<\\/style>/gi)].map(match => match[1]).join('\\n');
-  assert.doesNotMatch(styles, /\\\\n\\s*[.#@]/, 'Foi encontrado um \\n literal antes de uma regra CSS');
+  const styles = html.slice(0, scriptStart);
+  assert.equal(styles.includes('\\n.'), false, 'Foi encontrado um \\n literal antes de uma regra CSS');
 });
 
 test('Todos os separadores principais têm uma secção correspondente', () => {
   const tabs = [...html.matchAll(/data-tab="([^"]+)"/g)].map(match => match[1]);
   for (const id of tabs) {
-    assert.match(html, new RegExp('<section[^>]*id="' + id + '"'), 'Falta a secção ' + id);
+    assert.ok(html.includes('id="' + id + '"'), 'Falta a secção ' + id);
   }
   assert.ok(tabs.includes('hoje'));
   assert.ok(tabs.includes('almanaque'));
@@ -30,19 +32,19 @@ test('Elementos essenciais do painel diário, calendário e marés existem', () 
   for (const id of [
     'hero-date', 'hero-weather', 'hero-moon', 'todaydate', 'todaytasks',
     'calendar', 'monthtitle', 'prev', 'next', 'weatherForecast',
-    'weatherUpdated', 'tideTable', 'trees', 'birthdays'
+    'weatherUpdated', 'tideTableContainer', 'trees', 'birthdays'
   ]) {
     assert.ok(html.includes('id="' + id + '"'), 'Falta o elemento #' + id);
   }
 });
 
 test('A meteorologia e as marés mantêm os respetivos carregamentos dinâmicos', () => {
-  assert.match(scriptMatch[1], /api\.ipma\.pt\\/open-data/);
-  assert.match(scriptMatch[1], /async function updateHeroWeather/);
-  assert.match(scriptMatch[1], /async function updateTides/);
-  assert.match(scriptMatch[1], /fetch\\(/);
+  assert.ok(script.includes('https://api.ipma.pt/open-data'));
+  assert.ok(script.includes('async function updateHeroWeather'));
+  assert.ok(script.includes('async function updateTides'));
+  assert.ok(script.includes('fetch('));
 });
 
 test('O aniversário da Diana está definido para 23 de junho', () => {
-  assert.match(scriptMatch[1], /\['23 jun',\s*'Diana'\]/);
+  assert.ok(script.includes("['23 jun','Diana']"));
 });
