@@ -198,7 +198,7 @@ body{overflow-x:hidden}
 </section>
 <p class="footer">Seringador do Minho · Edição familiar 2027 · Feito para acompanhar o quintal, mês a mês.</p>
 </main>
-<footer class="footer">Inspirado na tradição dos almanaques rurais e adaptado ao quintal do Alto Minho. Leituras: <a href="https://seringador.com/" target="_blank" rel="noopener">O Seringador</a> · <a href="https://agriculturabiologica.pmvs.pt/blog/2025/07/10/almanaque-borda-de-agua-mes-agosto-2025/" target="_blank" rel="noopener">Borda d’Água — agosto de 2025</a>. Os conselhos foram reescritos e ajustados; confirmar sempre as condições locais.<p class="photo-credit">Fotografia de fundo: Alejandro Piñero Amerio / Wikimedia Commons — <a href="https://commons.wikimedia.org/wiki/File:Ponte_de_Lima_Bridge.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p>
+<footer class="footer"><p id="footerDataUpdated" aria-live="polite">A consultar data de atualização dos dados…</p>Inspirado na tradição dos almanaques rurais e adaptado ao quintal do Alto Minho. Leituras: <a href="https://seringador.com/" target="_blank" rel="noopener">O Seringador</a> · <a href="https://agriculturabiologica.pmvs.pt/blog/2025/07/10/almanaque-borda-de-agua-mes-agosto-2025/" target="_blank" rel="noopener">Borda d’Água — agosto de 2025</a>. Os conselhos foram reescritos e ajustados; confirmar sempre as condições locais.<p class="photo-credit">Fotografia de fundo: Alejandro Piñero Amerio / Wikimedia Commons — <a href="https://commons.wikimedia.org/wiki/File:Ponte_de_Lima_Bridge.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p>
 </footer>
 <script>
 const months=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
@@ -312,129 +312,82 @@ async function updateHeroWeather(){
  const el=document.getElementById('hero-weather');
  const forecastBox=document.getElementById('weatherForecast');
  const updatedEl=document.getElementById('weatherUpdated');
- const base='https://api.ipma.pt/open-data';
- // A API do IPMA não tem Ponte de Lima na lista de localidades; Viana do Castelo é a referência disponível mais próxima.
- const forecastUrl=base+'/forecast/meteorology/cities/daily/1160900.json';
  try{
-  el.textContent='☁ Meteorologia · a consultar';
-  const [forecastResponse,typesResponse]=await Promise.all([
-   fetch(forecastUrl,{cache:'no-store'}),
-   fetch(base+'/weather-type-classe.json',{cache:'no-store'})
-  ]);
-  if(!forecastResponse.ok||!typesResponse.ok)throw new Error('IPMA indisponível');
-  const [forecast,typesData]=await Promise.all([forecastResponse.json(),typesResponse.json()]);
-  if(!Array.isArray(forecast.data)||!forecast.data.length)throw new Error('Sem previsão disponível');
-  const typeLabels=Object.fromEntries((typesData.data||[]).map(x=>[Number(x.idWeatherType),x.descWeatherTypePT]));
+  const response=await fetch('data/meteorologia.json',{cache:'no-store'});
+  if(!response.ok)throw new Error('JSON meteorológico indisponível');
+  const forecast=await response.json();
+  if(!Array.isArray(forecast.days)||!forecast.days.length)throw new Error('Sem previsões guardadas');
   const icons={1:'☀️',2:'🌤️',3:'⛅',4:'☁️',5:'☁️',6:'🌧️',7:'🌦️',8:'⛈️',9:'🌧️',10:'🌦️',11:'⛈️',12:'🌧️',13:'🌦️',14:'⛈️',15:'🌦️',16:'🌫️',17:'🌫️',18:'🌨️',19:'⛈️',20:'⛈️',21:'🌨️',22:'❄️',23:'⛈️',24:'🌥️',25:'⛅',26:'🌫️',27:'☁️',28:'🌨️',29:'🌨️',30:'🌨️'};
-  const todayParts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Lisbon',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).reduce((o,p)=>(o[p.type]=p.value,o),{});
+  const todayParts=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Lisbon',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).reduce((o,p)=>(o[p.type]=p.value,o),{});
   const today=todayParts.year+'-'+todayParts.month+'-'+todayParts.day;
-  const todayForecast=forecast.data.find(x=>x.forecastDate>=today);
+  const todayForecast=forecast.days.find(x=>x.date>=today);
   if(!todayForecast)throw new Error('Sem previsão para hoje ou dias seguintes');
-  const description=typeLabels[Number(todayForecast.idWeatherType)]||'Previsão disponível';
-  el.textContent=(icons[Number(todayForecast.idWeatherType)]||'🌤️')+' '+description+' · '+Math.round(Number(todayForecast.tMin))+'° / '+Math.round(Number(todayForecast.tMax))+'°';
-  el.title='Previsão diária do IPMA para '+todayForecast.forecastDate+'. Referência geográfica: Viana do Castelo, a localidade disponível mais próxima de Ponte de Lima.';
-
+  el.textContent=(icons[todayForecast.weatherType]||'🌤️')+' '+todayForecast.description+' · '+Math.round(todayForecast.temperatureMin)+'° / '+Math.round(todayForecast.temperatureMax)+'°';
+  el.title='Previsão IPMA para '+todayForecast.date+'. Referência: '+forecast.location+'.';
   if(forecastBox){
-   forecastBox.innerHTML=forecast.data.map(day=>{
-    const date=new Date(day.forecastDate+'T12:00:00');
+   forecastBox.innerHTML=forecast.days.map(day=>{
+    const date=new Date(day.date+'T12:00:00');
     const dateLabel=new Intl.DateTimeFormat('pt-PT',{weekday:'short',day:'numeric',month:'short'}).format(date);
-    const code=Number(day.idWeatherType),label=typeLabels[code]||'Sem descrição';
-    const rain=day.precipitaProb==null?'—':Math.round(Number(day.precipitaProb))+'%';
-    return '<article class="forecast-day"><div class="forecast-date">'+dateLabel+'</div><div class="forecast-icon">'+(icons[code]||'🌤️')+'</div><div class="forecast-description">'+label+'</div><div class="forecast-temps"><strong>'+Math.round(Number(day.tMax))+'°</strong><span> / '+Math.round(Number(day.tMin))+'°</span></div><div class="forecast-rain">☂ '+rain+'</div></article>';
+    const rain=day.precipitationProbability==null?'—':Math.round(day.precipitationProbability)+'%';
+    return '<article class="forecast-day"><div class="forecast-date">'+dateLabel+'</div><div class="forecast-icon">'+(icons[day.weatherType]||'🌤️')+'</div><div class="forecast-description">'+day.description+'</div><div class="forecast-temps"><strong>'+Math.round(day.temperatureMax)+'°</strong><span> / '+Math.round(day.temperatureMin)+'°</span></div><div class="forecast-rain">☂ '+rain+'</div></article>';
    }).join('');
   }
   if(updatedEl){
-   const updated=forecast.dataUpdate?new Date(forecast.dataUpdate+'Z'):null;
-   updatedEl.textContent='Dados IPMA · '+(updated&&!isNaN(updated)?'atualizados em '+new Intl.DateTimeFormat('pt-PT',{dateStyle:'short',timeStyle:'short'}).format(updated):'atualização não indicada');
+   const updated=forecast.sourceUpdatedAt?new Date(forecast.sourceUpdatedAt+'Z'):new Date(forecast.updatedAt);
+   updatedEl.textContent='Dados IPMA · '+(!isNaN(updated)?'atualizados em '+new Intl.DateTimeFormat('pt-PT',{dateStyle:'short',timeStyle:'short'}).format(updated):'atualização não indicada');
   }
- }catch(e){
+ }catch(error){
+  console.error('Erro ao carregar meteorologia:',error);
   el.textContent='☁ Meteorologia · indisponível';
-  el.title='Não foi possível obter a previsão diária do IPMA.';
-  if(forecastBox)forecastBox.innerHTML='<p class="weather-note">Não foi possível carregar a previsão do IPMA. Tenta novamente mais tarde.</p>';
-  if(updatedEl)updatedEl.textContent='Sem ligação ao serviço do IPMA.';
+  el.title='Não foi possível carregar os dados meteorológicos guardados.';
+  if(forecastBox)forecastBox.innerHTML='<p class="weather-note">Ainda não existem previsões guardadas. A atualização automática será executada pela GitHub Action.</p>';
+  if(updatedEl)updatedEl.textContent='Sem dados meteorológicos guardados.';
  }
 }
 async function updateTides(){
  const container=document.getElementById('tideTableContainer');
  if(!container)return;
- const year=new Intl.DateTimeFormat('en',{timeZone:'Europe/Lisbon',year:'numeric'}).format(new Date());
- const sourceUrl='https://webpages.ciencias.ulisboa.pt/~cmantunes/hidrografia/VianaFCUL'+year+'.TXT';
- // A FCUL publica as previsões anuais em TXT, não numa API JSON. Obtemos o ficheiro através de um proxy CORS para permitir o fetch no browser do GitHub Pages.
- const urls=[
-  'https://api.allorigins.win/raw?url='+encodeURIComponent(sourceUrl),
-  'https://corsproxy.io/?url='+encodeURIComponent(sourceUrl)
- ];
- const months={JAN:0,JANUARY:0,JANEIRO:0,FEV:1,FEB:1,FEVEREIRO:1,MAR:2,MARCH:2,MARCO:2,MARÇO:2,ABR:3,APR:3,ABRIL:3,MAI:4,MAY:4,MAIO:4,JUN:5,JUNE:5,JUNHO:5,JUL:6,JULY:6,JULHO:6,AGO:7,AUG:7,AGOSTO:7,SET:8,SEP:8,SEPTEMBER:8,SETEMBRO:8,OUT:9,OCT:9,OUTUBRO:9,NOV:10,NOVEMBER:10,NOVEMBRO:10,DEZ:11,DEC:11,DECEMBER:11,DEZEMBRO:11};
  try{
-  let raw=null,lastError=null;
-  for(const url of urls){
-   try{
-    const response=await fetch(url,{cache:'no-store'});
-    if(!response.ok)throw new Error('HTTP '+response.status);
-    const body=await response.text();
-    if(!body||body.length<100)throw new Error('Resposta vazia ou incompleta');
-    raw=body;
-    break;
-   }catch(error){lastError=error;}
-  }
-  if(!raw)throw lastError||new Error('Não foi possível obter a tabela FCUL');
-  const events=[];
-  let currentMonth=-1;
-  const lines=raw.replace(/\r/g,'').split('\n');
-  for(const line of lines){
-   const upper=line.toUpperCase();
-   const monthMatch=upper.match(/\b(JANUARY|JAN|JANEIRO|FEBRUARY|FEB|FEVEREIRO|MAR|MARCH|MARÇO|MARCO|APRIL|APR|ABRIL|MAY|MAI|MAIO|JUNE|JUN|JUNHO|JULY|JUL|JULHO|AUGUST|AUG|AGOSTO|SEPTEMBER|SEP|SETEMBRO|OCTOBER|OCT|OUTUBRO|NOVEMBER|NOV|NOVEMBRO|DECEMBER|DEC|DEZEMBRO)\b/);
-   if(monthMatch&&months[monthMatch[1]]!==undefined)currentMonth=months[monthMatch[1]];
-   const times=[...line.matchAll(/\b([01]?\d|2[0-3]):([0-5]\d)\b/g)];
-   if(!times.length)continue;
-   let day=null,month=currentMonth;
-   const fullDate=line.match(/\b(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})\b|\b(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})\b/);
-   if(fullDate){
-    if(fullDate[1]){month=Number(fullDate[2])-1;day=Number(fullDate[3]);}
-    else{day=Number(fullDate[4]);month=Number(fullDate[5])-1;}
-   }else{
-    const leading=line.match(/^\s*(\d{1,2})(?:\s|\.|$)/);
-    if(leading)day=Number(leading[1]);
-   }
-   if(day===null||month<0||day<1||day>31)continue;
-   const tail=line.slice(times[times.length-1].index+times[times.length-1][0].length);
-   const nums=[...line.matchAll(/\b\d{1,2}:\d{2}\s*\(?\s*(\d{1,2}(?:[.,]\d+)?)\s*\)?/g)].map(m=>Number(m[1].replace(',','.')));
-   if(nums.length!==times.length)continue;
-   times.forEach((m,i)=>{
-    const utc=new Date(Date.UTC(Number(year),month,day,Number(m[1]),Number(m[2])));
-    events.push({utc,height:nums[i]});
-   });
-  }
-  events.sort((a,b)=>a.utc-b.utc);
-  if(events.length<4)throw new Error('Formato da tabela de marés não reconhecido');
-  const enriched=events.map((event,i)=>{
-   const prev=events[i-1],next=events[i+1];
-   const kind=prev&&next&&event.height>=prev.height&&event.height>=next.height?'high':prev&&next&&event.height<=prev.height&&event.height<=next.height?'low':null;
-   const localParts=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Lisbon',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(event.utc).reduce((o,p)=>(o[p.type]=p.value,o),{});
-   return {...event,kind,localDate:localParts.year+'-'+localParts.month+'-'+localParts.day,time:localParts.hour+':'+localParts.minute};
-  }).filter(x=>x.kind);
-  const todayParts=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Lisbon',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).reduce((o,p)=>(o[p.type]=p.value,o),{});
-  const today=todayParts.year+'-'+todayParts.month+'-'+todayParts.day;
-  const tomorrowDate=new Date(Date.UTC(Number(todayParts.year),Number(todayParts.month)-1,Number(todayParts.day)+1));
+  const response=await fetch('data/mares.json',{cache:'no-store'});
+  if(!response.ok)throw new Error('JSON de marés indisponível');
+  const tides=await response.json();
+  if(!Array.isArray(tides.events)||!tides.events.length)throw new Error('Sem eventos de maré guardados');
+  const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Lisbon',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).reduce((o,p)=>(o[p.type]=p.value,o),{});
+  const today=parts.year+'-'+parts.month+'-'+parts.day;
+  const tomorrowDate=new Date(Date.UTC(Number(parts.year),Number(parts.month)-1,Number(parts.day)+1));
   const tomorrow=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Lisbon',year:'numeric',month:'2-digit',day:'2-digit'}).format(tomorrowDate);
-  const wanted=[today,tomorrow];
   const fmtDate=iso=>new Intl.DateTimeFormat('pt-PT',{timeZone:'Europe/Lisbon',weekday:'long',day:'numeric',month:'long'}).format(new Date(iso+'T12:00:00Z'));
   let rows='';
-  wanted.forEach((date,index)=>{
-   const dayEvents=enriched.filter(x=>x.localDate===date);
+  [today,tomorrow].forEach((date,index)=>{
+   const dayEvents=tides.events.filter(x=>x.date===date);
    rows+='<tr class="tide-day"><th colspan="4">'+(index===0?'Hoje':'Amanhã')+' · '+fmtDate(date)+'</th></tr>';
    dayEvents.forEach(event=>{
-    rows+='<tr><td>'+new Intl.DateTimeFormat('pt-PT',{timeZone:'Europe/Lisbon',day:'numeric',month:'short'}).format(new Date(date+'T12:00:00Z'))+'</td><td>'+event.time+'</td><td><span class="'+(event.kind==='high'?'tide-high':'tide-low')+'">'+(event.kind==='high'?'Preia-mar':'Baixa-mar')+'</span></td><td>'+event.height.toFixed(1).replace('.',',')+' m</td></tr>';
+    rows+='<tr><td>'+new Intl.DateTimeFormat('pt-PT',{timeZone:'Europe/Lisbon',day:'numeric',month:'short'}).format(new Date(date+'T12:00:00Z'))+'</td><td>'+event.time+'</td><td><span class="'+(event.type==='high'?'tide-high':'tide-low')+'">'+(event.type==='high'?'Preia-mar':'Baixa-mar')+'</span></td><td>'+Number(event.height).toFixed(1).replace('.',',')+' m</td></tr>';
    });
    if(!dayEvents.length)rows+='<tr><td colspan="4">Sem dados disponíveis para esta data.</td></tr>';
   });
-  container.innerHTML='<table class="tide-table" aria-label="Previsão dinâmica das marés de hoje e amanhã"><thead><tr><th>Dia</th><th>Hora</th><th>Maré</th><th>Altura</th></tr></thead><tbody>'+rows+'</tbody></table>';
+  container.innerHTML='<table class="tide-table" aria-label="Previsão das marés de hoje e amanhã"><thead><tr><th>Dia</th><th>Hora</th><th>Maré</th><th>Altura</th></tr></thead><tbody>'+rows+'</tbody></table>';
  }catch(error){
   console.error('Erro ao carregar a tabela de marés:',error);
-  container.innerHTML='<p class="weather-note">Não foi possível carregar as previsões de maré. Consulta a <a href="https://viana.apdl.pt/tabela-de-mares/" target="_blank" rel="noopener">tabela oficial do Porto de Viana</a>.</p>';
+  container.innerHTML='<p class="weather-note">Não foi possível carregar os dados de maré guardados. Consulta a <a href="https://viana.apdl.pt/tabela-de-mares/" target="_blank" rel="noopener">tabela oficial do Porto de Viana</a>.</p>';
  }
 }
-
+async function updateFooterDataTimestamp(){
+ const el=document.getElementById('footerDataUpdated');
+ if(!el)return;
+ const format=value=>value?new Intl.DateTimeFormat('pt-PT',{dateStyle:'short',timeStyle:'short',timeZone:'Europe/Lisbon'}).format(new Date(value)):'por atualizar';
+ try{
+  const [weatherResponse,tideResponse]=await Promise.all([
+   fetch('data/meteorologia.json',{cache:'no-store'}),
+   fetch('data/mares.json',{cache:'no-store'})
+  ]);
+  const weather=weatherResponse.ok?await weatherResponse.json():null;
+  const tides=tideResponse.ok?await tideResponse.json():null;
+  el.textContent='Última atualização — Meteorologia: '+format(weather&&weather.updatedAt)+' · Marés: '+format(tides&&tides.updatedAt)+'.';
+ }catch(error){
+  el.textContent='Última atualização dos dados: informação indisponível.';
+ }
+}
 function getMoonData(month){
  if(calendarYear===2027)return moonData[month];
  const epoch=Date.UTC(2000,0,6,18,14), quarter=29.530588853/4, start=Date.UTC(calendarYear,month,1), end=Date.UTC(calendarYear,month+1,1);
@@ -516,6 +469,8 @@ const tideMore=document.getElementById("tideMore");if(tideMore){tideMore.addEven
 
 updateHeroDateSeasonMoon();
 updateHeroWeather();
+updateTides();
+updateFooterDataTimestamp();
 renderWeatherWeek();
 renderToday();
 renderMonth();
