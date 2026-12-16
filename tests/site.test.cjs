@@ -32,7 +32,7 @@ test('Elementos essenciais do painel diário, calendário e marés existem', () 
   for (const id of [
     'hero-date', 'hero-weather', 'hero-moon', 'todaydate', 'todaytasks',
     'calendar', 'monthtitle', 'prev', 'next', 'weatherForecast',
-    'weatherUpdated', 'tideTableContainer', 'trees', 'birthdays'
+    'weatherUpdated', 'tideTableContainer', 'footerDataUpdated', 'trees', 'birthdays'
   ]) {
     assert.ok(html.includes('id="' + id + '"'), 'Falta o elemento #' + id);
   }
