@@ -1,0 +1,12 @@
+{
+  "name": "seringador-minho",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Almanaque agrícola familiar de Ponte de Lima",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
