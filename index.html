@@ -99,7 +99,7 @@ body{overflow-x:hidden}
 @media(max-width:520px){.culture-gallery{grid-template-columns:1fr}.culture-card img{height:210px}}
 @media print{.culture-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.culture-card{break-inside:avoid}.culture-card img{height:130px}}
 
-</style>
+\n.forecast-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:22px 0 10px}.forecast-heading h3{margin:0}.forecast-heading span{font-size:11px;color:var(--muted)}.forecast-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}.forecast-day{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 12px;text-align:center;min-width:0}.forecast-date{font-size:12px;font-weight:700;text-transform:capitalize}.forecast-icon{font-size:27px;margin:8px 0}.forecast-description{font-size:12px;min-height:32px}.forecast-temps{margin-top:8px;font-size:17px}.forecast-temps span{color:var(--muted);font-size:14px}.forecast-rain{font-size:11px;color:var(--muted);margin-top:6px}\n</style>
 </head>
 <body>
 <header class="hero"><div class="eyebrow">Seringador do Minho</div><h1 id="hero-date">15 de dezembro de 2026</h1><div class="hero-intro"><p><strong>Semear</strong> no tempo certo, respeitando a estação, a lua e a terra — das hortícolas de inverno às culturas da primavera.</p><p><strong>Plantar</strong> árvores, arbustos e culturas que dão fruto, escolhendo dias favoráveis e preparando bem o solo para criarem raízes fortes.</p><p><strong>Cuidar</strong> do pomar e do quintal ao longo do ano: podar, enxertar, regar, proteger, colher e preservar as tradições do Minho.</p></div><div class="hero-meta"><span class="pill" id="hero-weather">☁ Meteorologia · a consultar</span><span class="pill" id="hero-season">🍂 Estação · inverno</span><span class="pill" id="hero-moon">☾ Lua · a calcular</span></div></header>
@@ -127,18 +127,8 @@ body{overflow-x:hidden}
  <p>Consulta as previsões oficiais e os avisos do IPMA antes de planear podas, sementeiras, tratamentos ou trabalhos ao ar livre.</p>
  <div class="weather-week"><span>Semana em consulta</span><strong id="weatherWeekLabel">A carregar semana atual…</strong><small>As datas são atualizadas automaticamente. O IPMA publica previsões continuamente; confirma sempre a última atualização.</small></div>
 </div>
-<div class="weather-grid">
- <article class="weather-card">
-  <div class="weather-symbol">🌦️</div><div class="culturekicker">Distrito de Viana do Castelo</div><h3>Viana do Castelo</h3>
-  <p>Previsão diária e horária, com seleção da localidade no portal oficial.</p>
-  <a href="https://www.ipma.pt/pt/otempo/prev.localidade.hora/" target="_blank" rel="noopener">Previsão por localidade ↗</a><br><a href="https://www.ipma.pt/pt/otempo/prev-sam/?p=VCT" target="_blank" rel="noopener">Avisos de Viana do Castelo ↗</a>
- </article>
- <article class="weather-card">
-  <div class="weather-symbol">🌤️</div><div class="culturekicker">Distrito de Braga</div><h3>Braga</h3>
-  <p>Previsão diária e horária, com seleção da localidade no portal oficial.</p>
-  <a href="https://www.ipma.pt/pt/otempo/prev.localidade.hora/" target="_blank" rel="noopener">Previsão por localidade ↗</a><br><a href="https://www.ipma.pt/pt/otempo/prev-sam/?p=BRG" target="_blank" rel="noopener">Avisos de Braga ↗</a>
- </article>
-</div>
+<div class="forecast-heading"><h3>Previsão diária · próximos dias</h3><span id="weatherUpdated">A consultar o IPMA…</span></div>
+<div id="weatherForecast" class="forecast-grid" aria-live="polite"><p class="weather-note">A carregar previsão diária do IPMA…</p></div>
 <div class="weather-actions">
  <a class="weather-action primary" href="https://www.ipma.pt/pt/otempo/prev.descritiva/" target="_blank" rel="noopener">Previsão descritiva nacional ↗</a>
  <a class="weather-action" href="https://www.ipma.pt/pt/otempo/prev.localidade.hora/" target="_blank" rel="noopener">Previsão 10 dias e horária ↗</a>
@@ -167,7 +157,7 @@ body{overflow-x:hidden}
  </div>
  <p class="muted tide-source">Fonte: <a href="https://loja.hidrografico.pt/ln/web/wp-content/uploads/2023/11/TabelaMare_I_2026_signed.pdf#page=32" target="_blank" rel="noopener">Instituto Hidrográfico · Tabela de Marés 2026, Porto de Viana do Castelo</a>. As previsões são astronómicas e não representam o nível observado do rio Lima nem incluem efeitos meteorológicos ou fluviais.</p>
 </div>
-<p class="weather-note">Nota: o IPMA disponibiliza a previsão por distrito/localidade através dos seletores do próprio portal. Os links abrem diretamente a ferramenta oficial; seleciona Viana do Castelo ou Braga para consultar os valores locais. A previsão descritiva e os avisos complementam a previsão automática.</p>
+<p class="weather-note">Fonte: <a href="https://api.ipma.pt/" target="_blank" rel="noopener">API pública do IPMA</a>. A previsão diária é descarregada diretamente pelo navegador em cada visita. A API não disponibiliza Ponte de Lima como localidade própria; os valores apresentados usam Viana do Castelo como referência próxima. Consulta também os <a href="https://www.ipma.pt/pt/otempo/prev-sam/?p=VCT" target="_blank" rel="noopener">avisos meteorológicos de Viana do Castelo</a>.</p>
 </section>
 <section id="almanaque" class="section">
 <div class="monthstrip" id="yearstrip"><button class="monthbtn" data-year="2026">2026</button><button class="monthbtn active" data-year="2027">2027</button></div><div class="monthstrip" id="monthstrip"></div>
@@ -330,18 +320,48 @@ function updateHeroDateSeasonMoon(){
 }
 async function updateHeroWeather(){
  const el=document.getElementById('hero-weather');
+ const forecastBox=document.getElementById('weatherForecast');
+ const updatedEl=document.getElementById('weatherUpdated');
+ const base='https://api.ipma.pt/open-data';
+ // A API do IPMA não tem Ponte de Lima na lista de localidades; Viana do Castelo é a referência disponível mais próxima.
+ const forecastUrl=base+'/forecast/meteorology/cities/daily/1160900.json';
  try{
-  const url='https://api.open-meteo.com/v1/forecast?latitude=41.767&longitude=-8.583&current=temperature_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=1&timezone=Europe%2FLisbon';
-  const response=await fetch(url); if(!response.ok)throw new Error('weather unavailable');
-  const data=await response.json(), c=data.current, d=data.daily;
-  const labels={0:'Céu limpo',1:'Pouco nublado',2:'Parcialmente nublado',3:'Encoberto',45:'Nevoeiro',48:'Nevoeiro gelado',51:'Chuvisco',53:'Chuvisco',55:'Chuvisco intenso',61:'Chuva fraca',63:'Chuva',65:'Chuva forte',71:'Neve fraca',73:'Neve',75:'Neve forte',80:'Aguaceiros',81:'Aguaceiros',82:'Aguaceiros fortes',95:'Trovoada',96:'Trovoada com granizo',99:'Trovoada forte'};
-  const icons={0:'☀',1:'🌤',2:'⛅',3:'☁',45:'🌫',48:'🌫',51:'🌦',53:'🌦',55:'🌧',61:'🌧',63:'🌧',65:'🌧',71:'🌨',73:'🌨',75:'🌨',80:'🌦',81:'🌧',82:'🌧',95:'⛈',96:'⛈',99:'⛈'};
-  const code=c.weather_code, label=labels[code]||'Condições variáveis';
-  el.textContent=(icons[code]||'🌤')+' '+label+' · '+Math.round(c.temperature_2m)+'°C · máx '+Math.round(d.temperature_2m_max[0])+'° / mín '+Math.round(d.temperature_2m_min[0])+'°';
-  el.title='Previsão para Ponte de Lima. Temperatura atual e máxima/mínima previstas para hoje. Fonte: Open-Meteo.';
- }catch(e){el.textContent='☁ Meteorologia · indisponível';el.title='Não foi possível obter a previsão meteorológica.';}
-}
+  el.textContent='☁ Meteorologia · a consultar';
+  const [forecastResponse,typesResponse]=await Promise.all([
+   fetch(forecastUrl,{cache:'no-store'}),
+   fetch(base+'/weather-type-classe.json',{cache:'no-store'})
+  ]);
+  if(!forecastResponse.ok||!typesResponse.ok)throw new Error('IPMA indisponível');
+  const [forecast,typesData]=await Promise.all([forecastResponse.json(),typesResponse.json()]);
+  if(!Array.isArray(forecast.data)||!forecast.data.length)throw new Error('Sem previsão disponível');
+  const typeLabels=Object.fromEntries((typesData.data||[]).map(x=>[Number(x.idWeatherType),x.descWeatherTypePT]));
+  const icons={1:'☀️',2:'🌤️',3:'⛅',4:'☁️',5:'☁️',6:'🌧️',7:'🌦️',8:'⛈️',9:'🌧️',10:'🌦️',11:'⛈️',12:'🌧️',13:'🌦️',14:'⛈️',15:'🌦️',16:'🌫️',17:'🌫️',18:'🌨️',19:'⛈️',20:'⛈️',21:'🌨️',22:'❄️',23:'⛈️',24:'🌥️',25:'⛅',26:'🌫️',27:'☁️',28:'🌨️',29:'🌨️',30:'🌨️'};
+  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Lisbon',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  const todayForecast=forecast.data.find(x=>x.forecastDate===today)||forecast.data[0];
+  const description=typeLabels[Number(todayForecast.idWeatherType)]||'Previsão disponível';
+  el.textContent=(icons[Number(todayForecast.idWeatherType)]||'🌤️')+' '+description+' · '+Math.round(Number(todayForecast.tMin))+'° / '+Math.round(Number(todayForecast.tMax))+'°';
+  el.title='Previsão diária do IPMA para '+todayForecast.forecastDate+'. Referência geográfica: Viana do Castelo, a localidade disponível mais próxima de Ponte de Lima.';
 
+  if(forecastBox){
+   forecastBox.innerHTML=forecast.data.map(day=>{
+    const date=new Date(day.forecastDate+'T12:00:00');
+    const dateLabel=new Intl.DateTimeFormat('pt-PT',{weekday:'short',day:'numeric',month:'short'}).format(date);
+    const code=Number(day.idWeatherType),label=typeLabels[code]||'Sem descrição';
+    const rain=day.precipitaProb==null?'—':Math.round(Number(day.precipitaProb))+'%';
+    return '<article class="forecast-day"><div class="forecast-date">'+dateLabel+'</div><div class="forecast-icon">'+(icons[code]||'🌤️')+'</div><div class="forecast-description">'+label+'</div><div class="forecast-temps"><strong>'+Math.round(Number(day.tMax))+'°</strong><span> / '+Math.round(Number(day.tMin))+'°</span></div><div class="forecast-rain">☂ '+rain+'</div></article>';
+   }).join('');
+  }
+  if(updatedEl){
+   const updated=forecast.dataUpdate?new Date(forecast.dataUpdate+'Z'):null;
+   updatedEl.textContent='Dados IPMA · '+(updated&&!isNaN(updated)?'atualizados em '+new Intl.DateTimeFormat('pt-PT',{dateStyle:'short',timeStyle:'short'}).format(updated):'atualização não indicada');
+  }
+ }catch(e){
+  el.textContent='☁ Meteorologia · indisponível';
+  el.title='Não foi possível obter a previsão diária do IPMA.';
+  if(forecastBox)forecastBox.innerHTML='<p class="weather-note">Não foi possível carregar a previsão do IPMA. Tenta novamente mais tarde.</p>';
+  if(updatedEl)updatedEl.textContent='Sem ligação ao serviço do IPMA.';
+ }
+}
 function getMoonData(month){
  if(calendarYear===2027)return moonData[month];
  const epoch=Date.UTC(2000,0,6,18,14), quarter=29.530588853/4, start=Date.UTC(calendarYear,month,1), end=Date.UTC(calendarYear,month+1,1);
