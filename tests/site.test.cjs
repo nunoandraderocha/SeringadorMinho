@@ -52,3 +52,18 @@ test('A meteorologia e as marés são carregadas dos JSON publicados no reposit�
 test('O aniversário da Diana está definido para 23 de junho', () => {
   assert.ok(script.includes("['23 jun','Diana']"));
 });
+
+test('O cabeçalho diário apresenta tarefas concretas de semear, plantar e cuidar', () => {
+  for (const id of ['hero-sow', 'hero-plant', 'hero-care']) assert.ok(html.includes('id="' + id + '"'));
+  assert.ok(script.includes('function getDailyWork(month,day)'));
+  assert.ok(script.includes('renderDailyWork(m,d)'));
+  assert.ok(script.includes("document.getElementById('hero-sow').innerHTML"));
+  assert.ok(script.includes("document.getElementById('hero-plant').innerHTML"));
+  assert.ok(script.includes("document.getElementById('hero-care').innerHTML"));
+});
+
+test('A meteorologia resolve o JSON a partir da localização da página e usa data ISO de Lisboa', () => {
+  assert.ok(script.includes("new URL('./data/meteorologia.json',document.baseURI)"));
+  assert.ok(script.includes("new Intl.DateTimeFormat('sv-SE'"));
+  assert.ok(script.includes('forecast.days.find(x=>x.date===today)'));
+});
