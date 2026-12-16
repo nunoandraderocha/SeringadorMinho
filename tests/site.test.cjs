@@ -67,3 +67,12 @@ test('A meteorologia resolve o JSON a partir da localização da página e usa d
   assert.ok(script.includes("new Intl.DateTimeFormat('sv-SE'"));
   assert.ok(script.includes('forecast.days.find(x=>x.date===today)'));
 });
+
+test('Todos os dias assinalados no calendário têm um apontamento na agenda', () => {
+  assert.ok(script.includes('function calendarEventsFor(m,d)'));
+  assert.ok(script.includes("'Fase da Lua'"), 'As fases lunares devem ter descrição');
+  assert.ok(script.includes('calendarEventsFor(m,i+1).length?i+1:null'));
+  assert.ok(script.includes('const ev=calendarEventsFor(current,d)'));
+  assert.ok(script.includes('calendarEventsFor(current,i+1)).flat()'));
+  assert.ok(!script.includes("|| e[0]==='Feiras Novas'"), 'Um evento sem dia definido não deve marcar todos os dias do mês');
+});
