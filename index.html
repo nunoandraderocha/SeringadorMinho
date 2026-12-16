@@ -336,8 +336,10 @@ async function updateHeroWeather(){
   if(!Array.isArray(forecast.data)||!forecast.data.length)throw new Error('Sem previsão disponível');
   const typeLabels=Object.fromEntries((typesData.data||[]).map(x=>[Number(x.idWeatherType),x.descWeatherTypePT]));
   const icons={1:'☀️',2:'🌤️',3:'⛅',4:'☁️',5:'☁️',6:'🌧️',7:'🌦️',8:'⛈️',9:'🌧️',10:'🌦️',11:'⛈️',12:'🌧️',13:'🌦️',14:'⛈️',15:'🌦️',16:'🌫️',17:'🌫️',18:'🌨️',19:'⛈️',20:'⛈️',21:'🌨️',22:'❄️',23:'⛈️',24:'🌥️',25:'⛅',26:'🌫️',27:'☁️',28:'🌨️',29:'🌨️',30:'🌨️'};
-  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Lisbon',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
-  const todayForecast=forecast.data.find(x=>x.forecastDate===today)||forecast.data[0];
+  const todayParts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Lisbon',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).reduce((o,p)=>(o[p.type]=p.value,o),{});
+  const today=todayParts.year+'-'+todayParts.month+'-'+todayParts.day;
+  const todayForecast=forecast.data.find(x=>x.forecastDate>=today);
+  if(!todayForecast)throw new Error('Sem previsão para hoje ou dias seguintes');
   const description=typeLabels[Number(todayForecast.idWeatherType)]||'Previsão disponível';
   el.textContent=(icons[Number(todayForecast.idWeatherType)]||'🌤️')+' '+description+' · '+Math.round(Number(todayForecast.tMin))+'° / '+Math.round(Number(todayForecast.tMax))+'°';
   el.title='Previsão diária do IPMA para '+todayForecast.forecastDate+'. Referência geográfica: Viana do Castelo, a localidade disponível mais próxima de Ponte de Lima.';
