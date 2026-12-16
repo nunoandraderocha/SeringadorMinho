@@ -1,5 +1,10 @@
 name: Atualizar dados do Seringador
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/**'
+      - '.github/workflows/update-data.yml'
   schedule:
     - cron: '15 6 * * *'
     - cron: '30 6 2 1 *'
@@ -28,7 +33,7 @@ jobs:
       - name: Atualizar previsão meteorológica IPMA
         run: node scripts/update-weather.cjs
       - name: Atualizar tabela anual de marés FCUL
-        if: github.event.schedule == '30 6 2 1 *' || inputs.refresh_tides == true
+        if: hashFiles('data/mares.json') == '' || github.event.schedule == '30 6 2 1 *' || inputs.refresh_tides == true
         run: node scripts/update-tides.cjs
       - name: Validar JSON e executar testes
         run: npm test
