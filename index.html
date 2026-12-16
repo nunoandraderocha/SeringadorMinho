@@ -138,24 +138,10 @@ body{overflow-x:hidden}
  <div class="culturekicker">Referência costeira · Viana do Castelo</div>
  <h3>🌊 Marés de hoje e amanhã</h3>
  <p class="cropdetails">Previsão de preia-mar e baixa-mar em Viana do Castelo. Horas locais de Portugal continental e alturas em metros.</p>
- <div class="tide-table-wrap">
-  <table class="tide-table" aria-label="Previsão das marés de 15 e 16 de dezembro de 2026">
-   <thead><tr><th>Dia</th><th>Hora</th><th>Maré</th><th>Altura</th></tr></thead>
-   <tbody>
-    <tr class="tide-day"><th colspan="4">Hoje · terça-feira, 15 de dezembro</th></tr>
-    <tr><td>15 dez.</td><td>00:07</td><td><span class="tide-low">Baixa-mar</span></td><td>1,2 m</td></tr>
-    <tr><td>15 dez.</td><td>06:28</td><td><span class="tide-high">Preia-mar</span></td><td>2,9 m</td></tr>
-    <tr><td>15 dez.</td><td>12:49</td><td><span class="tide-low">Baixa-mar</span></td><td>1,1 m</td></tr>
-    <tr><td>15 dez.</td><td>18:58</td><td><span class="tide-high">Preia-mar</span></td><td>2,6 m</td></tr>
-    <tr class="tide-day"><th colspan="4">Amanhã · quarta-feira, 16 de dezembro</th></tr>
-    <tr><td>16 dez.</td><td>00:58</td><td><span class="tide-low">Baixa-mar</span></td><td>1,3 m</td></tr>
-    <tr><td>16 dez.</td><td>07:19</td><td><span class="tide-high">Preia-mar</span></td><td>2,8 m</td></tr>
-    <tr><td>16 dez.</td><td>13:43</td><td><span class="tide-low">Baixa-mar</span></td><td>1,2 m</td></tr>
-    <tr><td>16 dez.</td><td>19:55</td><td><span class="tide-high">Preia-mar</span></td><td>2,5 m</td></tr>
-   </tbody>
-  </table>
+ <div class="tide-table-wrap" id="tideTableContainer" aria-live="polite">
+  <p class="weather-note">A consultar as previsões de maré…</p>
  </div>
- <p class="muted tide-source">Fonte: <a href="https://loja.hidrografico.pt/ln/web/wp-content/uploads/2023/11/TabelaMare_I_2026_signed.pdf#page=32" target="_blank" rel="noopener">Instituto Hidrográfico · Tabela de Marés 2026, Porto de Viana do Castelo</a>. As previsões são astronómicas e não representam o nível observado do rio Lima nem incluem efeitos meteorológicos ou fluviais.</p>
+ <p class="muted tide-source">Fonte: <a href="https://webpages.ciencias.ulisboa.pt/~cmantunes/hidrografia/hidro_mares.html" target="_blank" rel="noopener">FCUL · Previsão de Marés para Viana do Castelo</a>, modelo baseado em dados do Instituto Hidrográfico. Horas convertidas de UTC para a hora legal de Portugal continental. As previsões são astronómicas e não representam o nível observado do rio Lima nem incluem efeitos meteorológicos ou fluviais.</p>
 </div>
 <p class="weather-note">Fonte: <a href="https://api.ipma.pt/" target="_blank" rel="noopener">API pública do IPMA</a>. A previsão diária é descarregada diretamente pelo navegador em cada visita. A API não disponibiliza Ponte de Lima como localidade própria; os valores apresentados usam Viana do Castelo como referência próxima. Consulta também os <a href="https://www.ipma.pt/pt/otempo/prev-sam/?p=VCT" target="_blank" rel="noopener">avisos meteorológicos de Viana do Castelo</a>.</p>
 </section>
@@ -364,7 +350,71 @@ async function updateHeroWeather(){
   if(updatedEl)updatedEl.textContent='Sem ligação ao serviço do IPMA.';
  }
 }
-function getMoonData(month){
+async function updateTides(){
+ const container=document.getElementById('tideTableContainer');
+ if(!container)return;
+ const year=new Intl.DateTimeFormat('en',{timeZone:'Europe/Lisbon',year:'numeric'}).format(new Date());
+ const url='https://webpages.ciencias.ulisboa.pt/~cmantunes/hidrografia/VianaFCUL'+year+'.TXT';
+ const months={JAN:0,JANUARY:0,JANEIRO:0,FEV:1,FEB:1,FEVEREIRO:1,MAR:2,MARCH:2,MARCO:2,MARÇO:2,ABR:3,APR:3,ABRIL:3,MAI:4,MAY:4,MAIO:4,JUN:5,JUNE:5,JUNHO:5,JUL:6,JULY:6,JULHO:6,AGO:7,AUG:7,AGOSTO:7,SET:8,SEP:8,SEPTEMBER:8,SETEMBRO:8,OUT:9,OCT:9,OUTUBRO:9,NOV:10,NOVEMBER:10,NOVEMBRO:10,DEZ:11,DEC:11,DECEMBER:11,DEZEMBRO:11};
+ try{
+  const response=await fetch(url,{cache:'no-store'});
+  if(!response.ok)throw new Error('Fonte de marés indisponível');
+  const raw=await response.text();
+  const events=[];
+  let currentMonth=-1;
+  const lines=raw.replace(/\r/g,'').split('\n');
+  for(const line of lines){
+   const upper=line.toUpperCase();
+   const monthMatch=upper.match(/\b(JANUARY|JAN|JANEIRO|FEBRUARY|FEB|FEVEREIRO|MAR|MARCH|MARÇO|MARCO|APRIL|APR|ABRIL|MAY|MAI|MAIO|JUNE|JUN|JUNHO|JULY|JUL|JULHO|AUGUST|AUG|AGOSTO|SEPTEMBER|SEP|SETEMBRO|OCTOBER|OCT|OUTUBRO|NOVEMBER|NOV|NOVEMBRO|DECEMBER|DEC|DEZEMBRO)\b/);
+   if(monthMatch&&months[monthMatch[1]]!==undefined)currentMonth=months[monthMatch[1]];
+   const times=[...line.matchAll(/\b([01]?\d|2[0-3]):([0-5]\d)\b/g)];
+   if(!times.length)continue;
+   let day=null,month=currentMonth;
+   const fullDate=line.match(/\b(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})\b|\b(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})\b/);
+   if(fullDate){
+    if(fullDate[1]){month=Number(fullDate[2])-1;day=Number(fullDate[3]);}
+    else{day=Number(fullDate[4]);month=Number(fullDate[5])-1;}
+   }else{
+    const leading=line.match(/^\s*(\d{1,2})(?:\s|\.|$)/);
+    if(leading)day=Number(leading[1]);
+   }
+   if(day===null||month<0||day<1||day>31)continue;
+   const tail=line.slice(times[times.length-1].index+times[times.length-1][0].length);
+   const nums=[...line.matchAll(/\b\d{1,2}:\d{2}\s*\(?\s*(\d{1,2}(?:[.,]\d+)?)\s*\)?/g)].map(m=>Number(m[1].replace(',','.')));
+   if(nums.length!==times.length)continue;
+   times.forEach((m,i)=>{
+    const utc=new Date(Date.UTC(Number(year),month,day,Number(m[1]),Number(m[2])));
+    events.push({utc,height:nums[i]});
+   });
+  }
+  events.sort((a,b)=>a.utc-b.utc);
+  if(events.length<4)throw new Error('Formato da tabela de marés não reconhecido');
+  const enriched=events.map((event,i)=>{
+   const prev=events[i-1],next=events[i+1];
+   const kind=prev&&next&&event.height>=prev.height&&event.height>=next.height?'high':prev&&next&&event.height<=prev.height&&event.height<=next.height?'low':null;
+   const localParts=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Lisbon',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(event.utc).reduce((o,p)=>(o[p.type]=p.value,o),{});
+   return {...event,kind,localDate:localParts.year+'-'+localParts.month+'-'+localParts.day,time:localParts.hour+':'+localParts.minute};
+  }).filter(x=>x.kind);
+  const todayParts=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Lisbon',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).reduce((o,p)=>(o[p.type]=p.value,o),{});
+  const today=todayParts.year+'-'+todayParts.month+'-'+todayParts.day;
+  const tomorrowDate=new Date(Date.UTC(Number(todayParts.year),Number(todayParts.month)-1,Number(todayParts.day)+1));
+  const tomorrow=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Lisbon',year:'numeric',month:'2-digit',day:'2-digit'}).format(tomorrowDate);
+  const wanted=[today,tomorrow];
+  const fmtDate=iso=>new Intl.DateTimeFormat('pt-PT',{timeZone:'Europe/Lisbon',weekday:'long',day:'numeric',month:'long'}).format(new Date(iso+'T12:00:00Z'));
+  let rows='';
+  wanted.forEach((date,index)=>{
+   const dayEvents=enriched.filter(x=>x.localDate===date);
+   rows+='<tr class="tide-day"><th colspan="4">'+(index===0?'Hoje':'Amanhã')+' · '+fmtDate(date)+'</th></tr>';
+   dayEvents.forEach(event=>{
+    rows+='<tr><td>'+new Intl.DateTimeFormat('pt-PT',{timeZone:'Europe/Lisbon',day:'numeric',month:'short'}).format(new Date(date+'T12:00:00Z'))+'</td><td>'+event.time+'</td><td><span class="'+(event.kind==='high'?'tide-high':'tide-low')+'">'+(event.kind==='high'?'Preia-mar':'Baixa-mar')+'</span></td><td>'+event.height.toFixed(1).replace('.',',')+' m</td></tr>';
+   });
+   if(!dayEvents.length)rows+='<tr><td colspan="4">Sem dados disponíveis para esta data.</td></tr>';
+  });
+  container.innerHTML='<table class="tide-table" aria-label="Previsão dinâmica das marés de hoje e amanhã"><thead><tr><th>Dia</th><th>Hora</th><th>Maré</th><th>Altura</th></tr></thead><tbody>'+rows+'</tbody></table>';
+ }catch(error){
+  container.innerHTML='<p class="weather-note">Não foi possível carregar as previsões de maré. Consulta a <a href="https://viana.apdl.pt/tabela-de-mares/" target="_blank" rel="noopener">tabela oficial do Porto de Viana</a>.</p>';
+ }
+}\n\nfunction getMoonData(month){
  if(calendarYear===2027)return moonData[month];
  const epoch=Date.UTC(2000,0,6,18,14), quarter=29.530588853/4, start=Date.UTC(calendarYear,month,1), end=Date.UTC(calendarYear,month+1,1);
  const phases=[['🌑','Lua nova'],['🌓','Quarto crescente'],['🌕','Lua cheia'],['🌗','Quarto minguante']];
