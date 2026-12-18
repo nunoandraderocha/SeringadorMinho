@@ -76,3 +76,18 @@ test('Todos os dias assinalados no calendário têm um apontamento na agenda', (
   assert.ok(script.includes('calendarEventsFor(current,i+1)).flat()'));
   assert.ok(!script.includes("|| e[0]==='Feiras Novas'"), 'Um evento sem dia definido não deve marcar todos os dias do mês');
 });
+
+test('A navegação mensal atravessa corretamente a mudança de ano', () => {
+  assert.ok(script.includes('function shiftCalendarMonth(delta)'));
+  assert.ok(script.includes('new Date(calendarYear,current+delta,1)'));
+  assert.ok(script.includes("onclick=()=>shiftCalendarMonth(-1)"));
+  assert.ok(script.includes("onclick=()=>shiftCalendarMonth(1)"));
+  assert.ok(!script.includes('current=(current+1)%12'));
+  assert.ok(!script.includes('current=(current+11)%12'));
+});
+
+test('Os botões dos meses não substituem os controlos de seleção do ano', () => {
+  assert.ok(script.includes("document.querySelectorAll('#monthstrip .monthbtn')"));
+  assert.ok(script.includes("document.querySelectorAll('#yearstrip [data-year]').forEach(b=>b.onclick"));
+  assert.ok(!script.includes("document.querySelectorAll('.monthbtn').forEach"));
+});
