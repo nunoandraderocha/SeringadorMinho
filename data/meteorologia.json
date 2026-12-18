@@ -2,25 +2,15 @@
   "location": "Viana do Castelo (referência próxima de Ponte de Lima)",
   "globalIdLocal": 1160900,
   "source": "IPMA",
-  "sourceUpdatedAt": "2026-12-17T12:31:02",
-  "updatedAt": "2026-12-17T13:07:56.640Z",
+  "sourceUpdatedAt": "2026-12-18T12:31:03",
+  "updatedAt": "2026-12-18T12:47:30.909Z",
   "days": [
-    {
-      "date": "2026-12-17",
-      "weatherType": 9,
-      "description": "Chuva/aguaceiros",
-      "temperatureMin": 5.5,
-      "temperatureMax": 14.8,
-      "precipitationProbability": 100,
-      "windDirection": "SW",
-      "windSpeedClass": 2
-    },
     {
       "date": "2026-12-18",
       "weatherType": 10,
       "description": "Chuva fraca ou chuvisco",
-      "temperatureMin": 11.1,
-      "temperatureMax": 15.9,
+      "temperatureMin": 11.3,
+      "temperatureMax": 15.7,
       "precipitationProbability": 100,
       "windDirection": "SW",
       "windSpeedClass": 2
@@ -29,18 +19,18 @@
       "date": "2026-12-19",
       "weatherType": 6,
       "description": "Aguaceiros/chuva",
-      "temperatureMin": 8,
-      "temperatureMax": 15.6,
+      "temperatureMin": 8.3,
+      "temperatureMax": 15,
       "precipitationProbability": 100,
       "windDirection": "W",
       "windSpeedClass": 2
     },
     {
       "date": "2026-12-20",
-      "weatherType": 6,
-      "description": "Aguaceiros/chuva",
-      "temperatureMin": 7.6,
-      "temperatureMax": 13.6,
+      "weatherType": 7,
+      "description": "Aguaceiros/chuva fracos",
+      "temperatureMin": 7.2,
+      "temperatureMax": 13.5,
       "precipitationProbability": 100,
       "windDirection": "NW",
       "windSpeedClass": 2
@@ -49,11 +39,21 @@
       "date": "2026-12-21",
       "weatherType": 7,
       "description": "Aguaceiros/chuva fracos",
-      "temperatureMin": 10.1,
-      "temperatureMax": 14.2,
-      "precipitationProbability": 98,
-      "windDirection": "NW",
+      "temperatureMin": 9.6,
+      "temperatureMax": 14.3,
+      "precipitationProbability": 100,
+      "windDirection": "W",
       "windSpeedClass": 1
+    },
+    {
+      "date": "2026-12-22",
+      "weatherType": 6,
+      "description": "Aguaceiros/chuva",
+      "temperatureMin": 8.6,
+      "temperatureMax": 14.8,
+      "precipitationProbability": 80,
+      "windDirection": "NW",
+      "windSpeedClass": 2
     }
   ]
 }
