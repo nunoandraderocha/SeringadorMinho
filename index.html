@@ -445,7 +445,7 @@ function renderToday(){
  document.getElementById('todaycrop').innerHTML='<div class="culturekicker">Ideia sazonal</div><div class="cropname">'+crop[0]+'</div><p class="cropdetails">'+crop[1]+'</p>';
 }
 function renderMonth(){document.getElementById('monthtitle').textContent=months[current]+' '+calendarYear;document.querySelectorAll('#yearstrip [data-year]').forEach(b=>b.classList.toggle('active',+b.dataset.year===calendarYear));document.getElementById('monthstrip').innerHTML=months.map((m,i)=>'<button class="monthbtn '+(i===current?'active':'')+'" data-month="'+i+'">'+m.slice(0,3)+'</button>').join('');
-document.querySelectorAll('.monthbtn').forEach(b=>b.onclick=()=>{current=+b.dataset.month;selectedDay=null;renderMonth()});
+document.querySelectorAll('#monthstrip .monthbtn').forEach(b=>b.onclick=()=>{current=+b.dataset.month;selectedDay=null;renderMonth()});
 const first=new Date(calendarYear,current,1).getDay(), offset=(first+6)%7, count=new Date(calendarYear,current+1,0).getDate(), marks=monthMarks(current);let cells='';
 ['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].forEach(x=>cells+='<div class="dow">'+x+'</div>');
 for(let i=0;i<offset;i++)cells+='<div class="day blank"></div>';
@@ -459,7 +459,7 @@ renderAgenda(selectedDay);
 }
 function renderAgenda(day){let ev=Array.from({length:new Date(calendarYear,current+1,0).getDate()},(_,i)=>calendarEventsFor(current,i+1)).flat().map(e=>({date:e[0],name:e[1],type:e[2]}));if(day){const found=ev.filter(e=>+e.date===day);document.querySelector('#agenda').innerHTML='<div style="font-size:12px;color:var(--muted);margin-bottom:5px">Apontamentos para '+day+' de '+months[current].toLowerCase()+'</div>'+(found.length?found.map(e=>'<div class="event"><div class="date">'+e.date+'</div><div><b>'+e.name+'</b><p>'+e.type+'</p></div></div>').join(''):'<p class="muted" style="font-size:13px">Sem apontamentos específicos. Consulta os trabalhos do mês.</p>')+'<button class="tab" style="margin-top:10px" onclick="selectedDay=null;renderMonth()">Ver mês completo</button>';return}
 document.querySelector('#agenda').innerHTML=ev.map(e=>'<div class="event"><div class="date">'+e.date+'</div><div><b>'+e.name+'</b><p>'+e.type+'</p></div></div>').join('')||'<p class="muted">Sem datas especiais registadas.</p>'}
-document.getElementById('prev').onclick=()=>{current=(current+11)%12;selectedDay=null;renderMonth()};document.getElementById('next').onclick=()=>{current=(current+1)%12;selectedDay=null;renderMonth()};document.querySelectorAll('#yearstrip [data-year]').forEach(b=>b.onclick=()=>{calendarYear=+b.dataset.year;selectedDay=null;renderMonth()});
+function shiftCalendarMonth(delta){const next=new Date(calendarYear,current+delta,1);calendarYear=next.getFullYear();current=next.getMonth();selectedDay=null;renderMonth()}\ndocument.getElementById('prev').onclick=()=>shiftCalendarMonth(-1);document.getElementById('next').onclick=()=>shiftCalendarMonth(1);document.querySelectorAll('#yearstrip [data-year]').forEach(b=>b.onclick=()=>{calendarYear=+b.dataset.year;selectedDay=null;renderMonth()});
 document.querySelectorAll('.tab[data-tab]').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
 const treeVisuals={
 'Macieiras':['Tree_with_red_apples_in_Barkedal_4.jpg','Macieira','https://pt.wikipedia.org/wiki/Macieira'],
