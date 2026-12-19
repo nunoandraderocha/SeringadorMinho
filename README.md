@@ -4,6 +4,9 @@ Almanaque familiar e agrícola para o quintal em Ponte de Lima.
 
 ## Conteúdo
 - Calendário mensal interativo de 2026 e 2027
+- Calendário de pesca alargado, com espécies da bacia do Lima e estatutos de captura
+- Guia de bivalves do estuário do Lima, com classificação sanitária oficial
+- Guia dos rios Lima, Coura, Estorãos, Vez, Cabreiro e Ázere
 - Calendário extensível por ano, com seleção automática do ano seguinte
 - Pré-carregamento anual das marés do ano seguinte, em agosto, via GitHub Actions
 - Fases da Lua com horas de Portugal continental
