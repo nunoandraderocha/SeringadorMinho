@@ -419,7 +419,7 @@ function easterSunday(year){
 }
 function holidaysOn(year,month,day){
  const fixed=[[0,1,'Ano Novo'],[3,25,'Dia da Liberdade'],[4,1,'Dia do Trabalhador'],[5,10,'Dia de Portugal'],[5,24,'Feriado municipal de Guimarães — Batalha de São Mamede'],[7,15,'Assunção de Nossa Senhora'],[9,5,'Implantação da República'],[10,1,'Todos os Santos'],[11,1,'Restauração da Independência'],[11,8,'Imaculada Conceição'],[11,25,'Natal'],[2,4,'Dia do Foral — feriado municipal de Ponte de Lima']];
- const matches=fixed.filter(x=>x[0]===month&&x[1]===day).map(x=>({name:x[2],type:x[2].includes('Foral')?'municipal':'nacional'}));
+ const matches=fixed.filter(x=>x[0]===month&&x[1]===day).map(x=>({name:x[2],type:x[2].includes('municipal')||x[2].includes('Foral')?'municipal':'nacional'}));
  const easter=easterSunday(year), goodFriday=new Date(easter);goodFriday.setDate(easter.getDate()-2);
  const corpus=new Date(easter);corpus.setDate(easter.getDate()+60);
  [[goodFriday,'Sexta-feira Santa'],[corpus,'Corpo de Deus']].forEach(x=>{if(x[0].getMonth()===month&&x[0].getDate()===day)matches.push({name:x[1],type:'nacional'})});
@@ -485,7 +485,7 @@ async function updateTides(){
  try{
   const year=Number(new Intl.DateTimeFormat('en',{timeZone:'Europe/Lisbon',year:'numeric'}).format(new Date()));
   let response=await fetch('data/mares-'+year+'.json',{cache:'no-store'});
-  if(!response.ok)response=await fetch('data/mares-'+new Intl.DateTimeFormat('en',{timeZone:'Europe/Lisbon',year:'numeric'}).format(new Date())+'.json',{cache:'no-store'}).then(r=>r.ok?r:fetch('data/mares.json',{cache:'no-store'}));
+  if(!response.ok)response=await fetch('data/mares.json',{cache:'no-store'});
   if(!response.ok)throw new Error('JSON de marés indisponível');
   const tides=await response.json();
   if(!Array.isArray(tides.events)||!tides.events.length)throw new Error('Sem eventos de maré guardados');
@@ -516,7 +516,7 @@ async function updateFooterDataTimestamp(){
  try{
   const [weatherResponse,tideResponse]=await Promise.all([
    fetch('data/meteorologia.json',{cache:'no-store'}),
-   fetch('data/mares.json',{cache:'no-store'})
+   (async()=>{const year=new Intl.DateTimeFormat('en',{timeZone:'Europe/Lisbon',year:'numeric'}).format(new Date());const r=await fetch('data/mares-'+year+'.json',{cache:'no-store'});return r.ok?r:fetch('data/mares.json',{cache:'no-store'});})()
   ]);
   const weather=weatherResponse.ok?await weatherResponse.json():null;
   const tides=tideResponse.ok?await tideResponse.json():null;
