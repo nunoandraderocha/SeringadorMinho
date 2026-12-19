@@ -176,7 +176,7 @@ body{overflow-x:hidden}
 <div class="panel"><h3>Trabalhos do quintal</h3><ul class="tasklist" id="tasks"></ul></div>
 </div>
 <div class="panel" style="margin-top:18px"><h3>O mês à moda dos antigos almanaques</h3><div id="monthlywisdom" class="monthlywisdom"></div><p class="muted" style="font-size:10px;margin:12px 0 0">Conselhos sazonais adaptados ao Alto Minho. A tradição lunar é apresentada como referência cultural, não como regra científica: clima, solo e estado das plantas têm prioridade.</p></div>
-<div class="panel" style="margin-top:18px"><h3>Festas, feiras e romarias do Alto Minho</h3><p class="muted" style="font-size:13px;line-height:1.5">As datas assinaladas são referências anuais ou datas habituais. Os programas e alguns dias de festa mudam de ano para ano; confirma sempre a edição junto da organização.</p><a class="romaria-link" href="https://www.cm-pontedelima.pt/" target="_blank" rel="noopener">Agenda do Município de Ponte de Lima ↗</a><a class="romaria-link" href="https://www.visitepontedelima.pt/pt/" target="_blank" rel="noopener">Visite Ponte de Lima · festas e romarias ↗</a><a class="romaria-link" href="https://altominho.pt/pt/viver/santuarios-e-romarias/" target="_blank" rel="noopener">Romarias do Alto Minho ↗</a></div>
+<div class="panel" style="margin-top:18px"><h3>Festas, feiras e romarias do Alto Minho</h3><p class="muted" style="font-size:13px;line-height:1.5">As datas assinaladas são referências anuais ou datas habituais. Os programas e alguns dias de festa mudam de ano para ano; confirma sempre a edição junto da organização.</p><a class="romaria-link" href="https://www.cm-pontedelima.pt/" target="_blank" rel="noopener">Agenda do Município de Ponte de Lima ↗</a><a class="romaria-link" href="https://www.visitepontedelima.pt/pt/turismo/feiras-novas/" target="_blank" rel="noopener">Calendário de festas · Visite Ponte de Lima ↗</a><a class="romaria-link" href="https://altominho.pt/pt/viver/santuarios-e-romarias/" target="_blank" rel="noopener">Romarias do Alto Minho ↗</a></div>
 </section>
 
 <section id="pesca" class="section">
@@ -537,7 +537,7 @@ function renderFishingCalendar(){
   const trout=i>=2&&i<=6;
   const cyprinids=(i<=2)||(i>=5);
   const cell=(label,open)=>'<td class="'+(open?'open':'closed')+'">'+label+'</td>';
-  const cyLabel=i===2?'1–15':i===5?'15–30':(cyprinids?'Aberta':'Defeso');
+  const cyLabel=i===2?'1–15 aberta · resto defeso':i===5?'1–14 defeso · 15–fim aberta':(cyprinids?'Aberta':'Defeso');
   return '<tr><th>'+month+'</th>'+cell(trout?'Aberta':'Defeso',trout)+cell(cyLabel,cyprinids)+cell(cyLabel,cyprinids)+cell(cyLabel,cyprinids)+'</tr>';
  }).join('');
  tbody.innerHTML=rows;
