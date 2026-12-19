@@ -166,7 +166,7 @@ body{overflow-x:hidden}
 <p class="weather-note">Fonte: <a href="https://api.ipma.pt/" target="_blank" rel="noopener">API pública do IPMA</a>. A previsão diária é descarregada diretamente pelo navegador em cada visita. A API não disponibiliza Ponte de Lima como localidade própria; os valores apresentados usam Viana do Castelo como referência próxima. Consulta também os <a href="https://www.ipma.pt/pt/otempo/prev-sam/?p=VCT" target="_blank" rel="noopener">avisos meteorológicos de Viana do Castelo</a>.</p>
 </section>
 <section id="almanaque" class="section">
-<div class="monthstrip" id="yearstrip"><button class="monthbtn" data-year="2026">2026</button><button class="monthbtn active" data-year="2027">2027</button></div><div class="monthstrip" id="monthstrip"></div>
+<div class="monthstrip" id="yearstrip" aria-label="Escolher ano"></div><div class="monthstrip" id="monthstrip"></div>
 <div class="grid">
 <div class="panel"><div class="monthhead"><h2 id="monthtitle">Janeiro 2027</h2><div class="arrows"><button id="prev" aria-label="Mês anterior">‹</button><button id="next" aria-label="Mês seguinte">›</button></div></div><div class="calendar" id="calendar"></div><div class="key"><span><i class="dot"></i>Dia com apontamentos</span><span><i class="dot" style="background:#a44c3f"></i>Romaria minhota</span><span>Contorno dourado: hoje</span></div></div>
 <div class="panel"><h2>O que marca o mês</h2><div id="agenda" class="agenda"></div></div>
@@ -361,14 +361,15 @@ const traditions=[['6 jan','Dia de Reis'],['3 fev','São Brás'],['19 mar','São
 let current=0, selectedDay=null, calendarYear=2027;
 const pad=n=>String(n).padStart(2,'0');
 function eventsFor(m,d){
- if(calendarYear===2027)return [...(data[m].events||[]).filter(e=>parseInt(e[0])===d),...regionalFestivalEvents(calendarYear,m,d)];
+ const base=calendarYear===2027?(data[m].events||[]).filter(e=>parseInt(e[0])===d):[];
  const bd=birthdays.filter(b=>{const p=b[0].split(' '),mi=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'].indexOf(p[1]);return mi===m&&+p[0]===d}).map(b=>[String(d),'Aniversário de '+b[1],'Família']);
  const hm=holidaysOn(calendarYear,m,d).map(h=>[String(d),h.name,h.type==='municipal'?'Feriado municipal':'Feriado nacional']);
  const fixed=[['6 jan','Dia de Reis'],['3 fev','São Brás'],['19 mar','São José'],['13 jun','Santo António'],['24 jun','São João'],['29 jun','São Pedro'],['11 nov','São Martinho']];
  const tr=fixed.filter(t=>{const p=t[0].split(' '),mi=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'].indexOf(p[1]);return mi===m&&+p[0]===d}).map(t=>[String(d),t[1],'Tradição']);
  const corpus=new Date(easterSunday(calendarYear));corpus.setDate(corpus.getDate()+60);const vaca=new Date(corpus);vaca.setDate(corpus.getDate()-1);
  if(vaca.getMonth()===m&&vaca.getDate()===d)tr.push([String(d),'Vaca das Cordas · Ponte de Lima','Tradição limiana']);
- return [...bd,...hm,...tr,...regionalFestivalEvents(calendarYear,m,d)];
+ const all=[...base,...bd,...hm,...tr,...regionalFestivalEvents(calendarYear,m,d)];
+ return all.filter((event,index)=>all.findIndex(other=>other[1]===event[1]&&other[2]===event[2])===index);
 }
 
 function nthWeekdayOfMonth(year,month,weekday,nth){const first=new Date(year,month,1).getDay();return 1+((weekday-first+7)%7)+(nth-1)*7;}
@@ -385,7 +386,9 @@ function regionalFestivalEvents(year,month,day){
  add(date(4,19),'Santa Cruz e Andores Floridos','Alvarães · Viana do Castelo','datas habituais; confirmar');
  add(date(6,nthWeekdayOfMonth(year,6,0,1)),'Senhor do Socorro','Labruja · Ponte de Lima','primeiro domingo de julho');
  add(date(6,15),'Santa Justa','São Pedro d’Arcos · Ponte de Lima','data tradicional; confirmar');
+ add(date(5,24),'Batalha de São Mamede · feriado municipal','Guimarães','Dia Um de Portugal');
  add(date(6,24),'São João','Minho','festas populares');
+ add(date(8,20),'Nossa Senhora das Dores','Ponte de Lima','celebração religiosa tradicional; não é o atual feriado municipal');
  add(date(6,25),'São Cristóvão, Senhora da Cabeça e São Silvestre','Freixo · Ponte de Lima','24–25 de julho');
  add(date(6,29),'Nossa Senhora da Boa Morte','Correlhã · Ponte de Lima','data tradicional; confirmar');
  add(date(6,nthWeekdayOfMonth(year,6,0,4)),'Senhor do Cruzeiro e das Necessidades','Lanheses · Viana do Castelo','quarto fim de semana de julho; confirmar');
@@ -415,7 +418,7 @@ function easterSunday(year){
  return new Date(year,month-1,day);
 }
 function holidaysOn(year,month,day){
- const fixed=[[0,1,'Ano Novo'],[3,25,'Dia da Liberdade'],[4,1,'Dia do Trabalhador'],[5,10,'Dia de Portugal'],[7,15,'Assunção de Nossa Senhora'],[9,5,'Implantação da República'],[10,1,'Todos os Santos'],[11,1,'Restauração da Independência'],[11,8,'Imaculada Conceição'],[11,25,'Natal'],[2,4,'Dia do Foral — feriado municipal de Ponte de Lima']];
+ const fixed=[[0,1,'Ano Novo'],[3,25,'Dia da Liberdade'],[4,1,'Dia do Trabalhador'],[5,10,'Dia de Portugal'],[5,24,'Feriado municipal de Guimarães — Batalha de São Mamede'],[7,15,'Assunção de Nossa Senhora'],[9,5,'Implantação da República'],[10,1,'Todos os Santos'],[11,1,'Restauração da Independência'],[11,8,'Imaculada Conceição'],[11,25,'Natal'],[2,4,'Dia do Foral — feriado municipal de Ponte de Lima']];
  const matches=fixed.filter(x=>x[0]===month&&x[1]===day).map(x=>({name:x[2],type:x[2].includes('Foral')?'municipal':'nacional'}));
  const easter=easterSunday(year), goodFriday=new Date(easter);goodFriday.setDate(easter.getDate()-2);
  const corpus=new Date(easter);corpus.setDate(easter.getDate()+60);
@@ -480,7 +483,9 @@ async function updateTides(){
  const container=document.getElementById('tideTableContainer');
  if(!container)return;
  try{
-  const response=await fetch('data/mares.json',{cache:'no-store'});
+  const year=Number(new Intl.DateTimeFormat('en',{timeZone:'Europe/Lisbon',year:'numeric'}).format(new Date()));
+  let response=await fetch('data/mares-'+year+'.json',{cache:'no-store'});
+  if(!response.ok)response=await fetch('data/mares-'+new Intl.DateTimeFormat('en',{timeZone:'Europe/Lisbon',year:'numeric'}).format(new Date())+'.json',{cache:'no-store'}).then(r=>r.ok?r:fetch('data/mares.json',{cache:'no-store'}));
   if(!response.ok)throw new Error('JSON de marés indisponível');
   const tides=await response.json();
   if(!Array.isArray(tides.events)||!tides.events.length)throw new Error('Sem eventos de maré guardados');
@@ -546,9 +551,9 @@ function renderFishingCalendar(){
 function switchTab(id){if(id==='pesca')renderFishingCalendar();document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id))}
 function renderToday(){
  const now=new Date(), y=now.getFullYear(),m=now.getMonth(),d=now.getDate(), dateText=new Intl.DateTimeFormat('pt-PT',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now);
- if(y===2026||y===2027){calendarYear=y;current=m;} document.getElementById('todaydate').textContent=dateText+' · Ponte de Lima';
- document.getElementById('todaytitle').textContent=((y===2026||y===2027)?'O que fazer hoje no quintal?':'O quintal em '+months[m].toLowerCase()+' · cuidar e preparar');
- document.getElementById('todayintro').textContent=(y===2026||y===2027)?'O calendário de hoje, os cuidados da estação e os momentos da família.':'Consulta os trabalhos próprios desta altura do ano, adaptados ao calendário do quintal em Ponte de Lima.';
+ if(y>=2026){calendarYear=y;current=m;} document.getElementById('todaydate').textContent=dateText+' · Ponte de Lima';
+ document.getElementById('todaytitle').textContent=(y>=2026?'O que fazer hoje no quintal?':'O quintal em '+months[m].toLowerCase()+' · cuidar e preparar');
+ document.getElementById('todayintro').textContent=y>=2026?'O calendário de hoje, os cuidados da estação e os momentos da família.':'Consulta os trabalhos próprios desta altura do ano, adaptados ao calendário do quintal em Ponte de Lima.';
  const birthdayMatches=birthdays.filter(b=>{const parts=b[0].split(' ');const mm=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'].indexOf(parts[1]);return mm===m&&parseInt(parts[0])===d});
  const bd=document.getElementById('todaybirthday'), bh=document.getElementById('birthdayhint');
  if(birthdayMatches.length){bd.textContent=birthdayMatches.map(b=>b[1]).join(' e ');bh.textContent='Hoje é dia de festa na família!'}else{bd.textContent='Sem aniversários hoje';let future=birthdays.map(b=>{let p=b[0].split(' '),mm=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'].indexOf(p[1]),dt=new Date(y,mm,+p[0]);if(dt<new Date(y,m,d))dt.setFullYear(y+1);return {name:b[1],date:dt}}).sort((a,b)=>a.date-b.date)[0];bh.textContent=future?'Próximo: '+future.name+' · '+new Intl.DateTimeFormat('pt-PT',{day:'numeric',month:'long'}).format(future.date):''}
@@ -563,7 +568,8 @@ function renderToday(){
  const crop=m<2?['Preparar estacas de batata-doce','Planear um canteiro quente e bem drenado para a variedade Beauregard na primavera.']:m<4?['Semear ervilhas de variedades antigas','Experimentar uma linha de ervilhas de trepar; pertencem às Fabaceae e são boas numa rotação antes de culturas exigentes.']:m<6?['Plantar batata-doce Beauregard','Usar ramas enraizadas após o solo aquecer; plantar em camalhão soalheiro.']:m<8?['Testar feijão-de-trepador','Escolher uma variedade tradicional e instalar rede/estacas; colher tenro regularmente.']:m<10?['Experimentar nabiças ou grelos de variedade local','Semear em pequenas linhas no outono; pertencem às Brassicaceae, como as couves.']:['Preparar o canteiro de batata-doce do próximo ano','Registar produção e guardar notas; não guardar raízes para semente sem confirmar sanidade e variedade.'];
  document.getElementById('todaycrop').innerHTML='<div class="culturekicker">Ideia sazonal</div><div class="cropname">'+crop[0]+'</div><p class="cropdetails">'+crop[1]+'</p>';
 }
-function renderMonth(){document.getElementById('monthtitle').textContent=months[current]+' '+calendarYear;document.querySelectorAll('#yearstrip [data-year]').forEach(b=>b.classList.toggle('active',+b.dataset.year===calendarYear));document.getElementById('monthstrip').innerHTML=months.map((m,i)=>'<button class="monthbtn '+(i===current?'active':'')+'" data-month="'+i+'">'+m.slice(0,3)+'</button>').join('');
+function renderYearStrip(){const yearNow=new Date().getFullYear();const firstYear=Math.min(2026,yearNow);const lastYear=Math.max(2027,yearNow+1);const strip=document.getElementById('yearstrip');strip.innerHTML=Array.from({length:lastYear-firstYear+1},(_,i)=>firstYear+i).map(y=>'<button class="monthbtn '+(y===calendarYear?'active':'')+'" data-year="'+y+'">'+y+'</button>').join('');strip.querySelectorAll('[data-year]').forEach(b=>b.onclick=()=>{calendarYear=Number(b.dataset.year);selectedDay=null;renderMonth()});}
+function renderMonth(){document.getElementById('monthtitle').textContent=months[current]+' '+calendarYear;renderYearStrip();document.getElementById('monthstrip').innerHTML=months.map((m,i)=>'<button class="monthbtn '+(i===current?'active':'')+'" data-month="'+i+'">'+m.slice(0,3)+'</button>').join('');
 document.querySelectorAll('#monthstrip .monthbtn').forEach(b=>b.onclick=()=>{current=+b.dataset.month;selectedDay=null;renderMonth()});
 const first=new Date(calendarYear,current,1).getDay(), offset=(first+6)%7, count=new Date(calendarYear,current+1,0).getDate(), marks=monthMarks(current);let cells='';
 ['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].forEach(x=>cells+='<div class="dow">'+x+'</div>');
@@ -579,7 +585,7 @@ renderAgenda(selectedDay);
 function renderAgenda(day){let ev=Array.from({length:new Date(calendarYear,current+1,0).getDate()},(_,i)=>calendarEventsFor(current,i+1)).flat().map(e=>({date:e[0],name:e[1],type:e[2]}));if(day){const found=ev.filter(e=>+e.date===day);document.querySelector('#agenda').innerHTML='<div style="font-size:12px;color:var(--muted);margin-bottom:5px">Apontamentos para '+day+' de '+months[current].toLowerCase()+'</div>'+(found.length?found.map(e=>'<div class="event"><div class="date">'+e.date+'</div><div><b>'+e.name+'</b><p>'+e.type+'</p></div></div>').join(''):'<p class="muted" style="font-size:13px">Sem apontamentos específicos. Consulta os trabalhos do mês.</p>')+'<button class="tab" style="margin-top:10px" onclick="selectedDay=null;renderMonth()">Ver mês completo</button>';return}
 document.querySelector('#agenda').innerHTML=ev.map(e=>'<div class="event"><div class="date">'+e.date+'</div><div><b>'+e.name+'</b><p>'+e.type+'</p></div></div>').join('')||'<p class="muted">Sem datas especiais registadas.</p>'}
 function shiftCalendarMonth(delta){const next=new Date(calendarYear,current+delta,1);calendarYear=next.getFullYear();current=next.getMonth();selectedDay=null;renderMonth()}
-document.getElementById('prev').onclick=()=>shiftCalendarMonth(-1);document.getElementById('next').onclick=()=>shiftCalendarMonth(1);document.querySelectorAll('#yearstrip [data-year]').forEach(b=>b.onclick=()=>{const year=Number(b.dataset.year);if(year===2026||year===2027){calendarYear=year;selectedDay=null;renderMonth()}});
+document.getElementById('prev').onclick=()=>shiftCalendarMonth(-1);document.getElementById('next').onclick=()=>shiftCalendarMonth(1);
 document.querySelectorAll('.tab[data-tab]').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
 const treeVisuals={
 'Macieiras':['Tree_with_red_apples_in_Barkedal_4.jpg','Macieira','https://pt.wikipedia.org/wiki/Macieira'],
@@ -601,7 +607,7 @@ const treeVisuals={
 };
 document.getElementById('trees').innerHTML=trees.map(t=>{const v=treeVisuals[t[0]],file=v[0].replace(/_/g,' '),commons='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(file).replace(/%20/g,'_');return '<article class="tree"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(file)+'?width=700" alt="'+v[1]+' — fotografia de referência"><div class="tree-copy"><div class="season">'+t[1]+'</div><h3>'+t[0]+'</h3><p>'+t[2]+'</p><a href="'+v[2]+'" target="_blank" rel="noopener">Wikipédia · '+v[1]+' ↗</a><small>Fotografia: <a href="'+commons+'" target="_blank" rel="noopener">Wikimedia Commons · autor e licença</a></small></div></article>'}).join('');
 document.getElementById('birthdays').innerHTML=birthdays.map(b=>'<div class="birthday"><span>'+b[1]+'</span><b>'+b[0]+'</b></div>').join('');
-document.getElementById('holidays').innerHTML=holidays.map(h=>'<div class="event"><div class="date">'+h[0]+'</div><div><b>'+h[1]+'</b><p>'+(h[1].includes('Foral')?'Feriado municipal':'Feriado nacional')+'</p></div></div>').join('');
+document.getElementById('holidays').innerHTML=holidays.map(h=>'<div class="event"><div class="date">'+h[0]+'</div><div><b>'+h[1]+'</b><p>'+(h[1].includes('Foral')?'Feriado municipal de Ponte de Lima':h[1].includes('Guimarães')?'Feriado municipal de Guimarães':'Feriado nacional')+'</p></div></div>').join('');
 document.getElementById('traditions').innerHTML=traditions.map(t=>'<div class="event"><div class="date">'+t[0]+'</div><div><b>'+t[1]+'</b><p>Calendário tradicional</p></div></div>').join('');
 
 function renderWeatherWeek(){
