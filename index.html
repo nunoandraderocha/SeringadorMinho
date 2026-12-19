@@ -103,12 +103,28 @@ body{overflow-x:hidden}
 
  
 .forecast-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:22px 0 10px}.forecast-heading h3{margin:0}.forecast-heading span{font-size:11px;color:var(--muted)}.forecast-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}.forecast-day{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 12px;text-align:center;min-width:0}.forecast-date{font-size:12px;font-weight:700;text-transform:capitalize}.forecast-icon{font-size:27px;margin:8px 0}.forecast-description{font-size:12px;min-height:32px}.forecast-temps{margin-top:8px;font-size:17px}.forecast-temps span{color:var(--muted);font-size:14px}.forecast-rain{font-size:11px;color:var(--muted);margin-top:6px}
+
+/* Pesca e romarias */
+.fish-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.fish-card{display:grid;grid-template-columns:150px 1fr;gap:14px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.fish-card img{width:100%;height:100%;min-height:150px;object-fit:cover;background:#e6eee8}
+.fish-copy{padding:13px 13px 13px 0}.fish-copy h3{margin:0 0 5px;font:700 18px 'Playfair Display',serif;color:var(--green)}
+.fish-copy p{font-size:12px;line-height:1.45;margin:4px 0;color:var(--muted)}
+.season-open{color:#24613e;font-weight:700}.season-closed{color:#a44c3f;font-weight:700}
+.fishing-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px}
+.fishing-table th,.fishing-table td{padding:9px 7px;border-bottom:1px solid var(--line);text-align:left}
+.fishing-table th{color:var(--green);background:#f4f6ef}
+.fishing-table .open{color:#24613e;font-weight:700}.fishing-table .closed{color:#a44c3f}
+.romaria-link{display:inline-flex;gap:8px;align-items:center;margin:8px 8px 0 0;padding:9px 12px;border-radius:9px;background:#f4ead8;color:#76501e;text-decoration:none;font-size:12px;font-weight:700}
+.day.romaria:after{background:#a44c3f;width:8px;height:8px;box-shadow:0 0 0 2px #fff}
+@media(max-width:700px){.fish-grid{grid-template-columns:1fr}.fish-card{grid-template-columns:112px 1fr}.fish-card img{min-height:140px}.fishing-table{font-size:10px}.fishing-table th,.fishing-table td{padding:7px 4px}}
+
 </style>
 </head>
 <body>
 <header class="hero"><div class="eyebrow">Seringador do Minho</div><h1 id="hero-date">15 de dezembro de 2026</h1><div class="hero-intro"><p id="hero-sow"><strong>Semear</strong> — a preparar as tarefas do dia…</p><p id="hero-plant"><strong>Plantar</strong> — a preparar as tarefas do dia…</p><p id="hero-care"><strong>Cuidar</strong> — a preparar as tarefas do dia…</p></div><div class="hero-meta"><span class="pill" id="hero-weather">☁ Meteorologia · a consultar</span><span class="pill" id="hero-season">🍂 Estação · inverno</span><span class="pill" id="hero-moon">☾ Lua · a calcular</span></div></header>
 <main class="wrap">
-<div class="topbar"><div class="tabs"><button class="tab active" data-tab="hoje">Hoje</button><button class="tab" data-tab="almanaque">Calendário</button><button class="tab" data-tab="pomar">O pomar</button><button class="tab" data-tab="familia">Família & tradições</button><button class="tab" data-tab="culturas">Culturas & enxertias</button><button class="tab" data-tab="meteorologia">Meteorologia</button></div><button class="action" onclick="window.print()">Imprimir / Guardar PDF</button></div>
+<div class="topbar"><div class="tabs"><button class="tab active" data-tab="hoje">Hoje</button><button class="tab" data-tab="almanaque">Calendário</button><button class="tab" data-tab="pomar">O pomar</button><button class="tab" data-tab="familia">Família & tradições</button><button class="tab" data-tab="culturas">Culturas & enxertias</button><button class="tab" data-tab="meteorologia">Meteorologia</button><button class="tab" data-tab="pesca">Pesca</button></div><button class="action" onclick="window.print()">Imprimir / Guardar PDF</button></div>
 <section id="hoje" class="section active">
 <div class="panel dailyhero">
  <div class="dailycopy"><div class="dailydate" id="todaydate">Hoje · Ponte de Lima</div><h2 id="todaytitle">O que pede o quintal hoje?</h2><p id="todayintro">O ritmo do dia, as tarefas da estação e os pequenos acontecimentos da família.</p><div id="todaytasks"></div></div>
@@ -152,7 +168,7 @@ body{overflow-x:hidden}
 <section id="almanaque" class="section">
 <div class="monthstrip" id="yearstrip"><button class="monthbtn" data-year="2026">2026</button><button class="monthbtn active" data-year="2027">2027</button></div><div class="monthstrip" id="monthstrip"></div>
 <div class="grid">
-<div class="panel"><div class="monthhead"><h2 id="monthtitle">Janeiro 2027</h2><div class="arrows"><button id="prev" aria-label="Mês anterior">‹</button><button id="next" aria-label="Mês seguinte">›</button></div></div><div class="calendar" id="calendar"></div><div class="key"><span><i class="dot"></i>Dia com apontamentos</span><span>Contorno dourado: hoje</span></div></div>
+<div class="panel"><div class="monthhead"><h2 id="monthtitle">Janeiro 2027</h2><div class="arrows"><button id="prev" aria-label="Mês anterior">‹</button><button id="next" aria-label="Mês seguinte">›</button></div></div><div class="calendar" id="calendar"></div><div class="key"><span><i class="dot"></i>Dia com apontamentos</span><span><i class="dot" style="background:#a44c3f"></i>Romaria minhota</span><span>Contorno dourado: hoje</span></div></div>
 <div class="panel"><h2>O que marca o mês</h2><div id="agenda" class="agenda"></div></div>
 </div>
 <div class="two">
@@ -160,7 +176,61 @@ body{overflow-x:hidden}
 <div class="panel"><h3>Trabalhos do quintal</h3><ul class="tasklist" id="tasks"></ul></div>
 </div>
 <div class="panel" style="margin-top:18px"><h3>O mês à moda dos antigos almanaques</h3><div id="monthlywisdom" class="monthlywisdom"></div><p class="muted" style="font-size:10px;margin:12px 0 0">Conselhos sazonais adaptados ao Alto Minho. A tradição lunar é apresentada como referência cultural, não como regra científica: clima, solo e estado das plantas têm prioridade.</p></div>
+<div class="panel" style="margin-top:18px"><h3>Festas, feiras e romarias do Alto Minho</h3><p class="muted" style="font-size:13px;line-height:1.5">As datas assinaladas são referências anuais ou datas habituais. Os programas e alguns dias de festa mudam de ano para ano; confirma sempre a edição junto da organização.</p><a class="romaria-link" href="https://www.cm-pontedelima.pt/" target="_blank" rel="noopener">Agenda do Município de Ponte de Lima ↗</a><a class="romaria-link" href="https://www.visitepontedelima.pt/pt/" target="_blank" rel="noopener">Visite Ponte de Lima · festas e romarias ↗</a><a class="romaria-link" href="https://altominho.pt/pt/viver/santuarios-e-romarias/" target="_blank" rel="noopener">Romarias do Alto Minho ↗</a></div>
 </section>
+
+<section id="pesca" class="section">
+ <div class="weather-intro">
+  <div class="culturekicker">Rio Lima e afluentes · Alto Minho</div>
+  <h2>Calendário de pesca de água doce</h2>
+  <p>Espécies registadas na bacia do Lima, épocas de pesca lúdica e informação prática para consultar antes de sair. As regras variam entre o troço livre e as zonas de pesca concessionadas.</p>
+ </div>
+ <div class="panel">
+  <h3>Épocas gerais de pesca lúdica</h3>
+  <p class="cropdetails">Referência legal nacional para águas interiores. Em troços classificados como águas de salmonídeos podem aplicar-se restrições adicionais, incluindo a interdição de pescar outras espécies fora da época da truta.</p>
+  <div style="overflow-x:auto">
+   <table class="fishing-table">
+    <thead><tr><th>Espécie</th><th>Época geral</th><th>Dimensão mínima</th><th>Nota</th></tr></thead>
+    <tbody>
+     <tr><td>Truta-de-rio / truta-fário</td><td>1 mar. – 31 jul.</td><td>20 cm</td><td>Em alguns troços há exceções.</td></tr>
+     <tr><td>Barbo-comum</td><td>1 jan. – 15 mar. e 15 jun. – 31 dez.</td><td>20 cm</td><td>Ver edital da concessão.</td></tr>
+     <tr><td>Boga-comum</td><td>1 jan. – 15 mar. e 15 jun. – 31 dez.</td><td>15 cm</td><td>Ver edital da concessão.</td></tr>
+     <tr><td>Escalo-do-norte</td><td>1 jan. – 15 mar. e 15 jun. – 31 dez.</td><td>12 cm</td><td>Ver edital da concessão.</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <p class="muted" style="font-size:11px;margin-top:10px">A época geral não substitui os editais de zonas de pesca lúdica, os períodos específicos para águas de salmonídeos, nem eventuais interdições temporárias.</p>
+ </div>
+ <div class="panel" style="margin-top:18px">
+  <h3>Calendário anual · espécies principais</h3>
+  <p class="cropdetails">Verde = época geralmente aberta; vermelho = defeso. Confirma sempre o edital do troço onde pretendes pescar.</p>
+  <div style="overflow-x:auto">
+   <table class="fishing-table" id="fishingCalendar">
+    <thead><tr><th>Mês</th><th>Truta</th><th>Barbo</th><th>Boga</th><th>Escalo</th></tr></thead>
+    <tbody></tbody>
+   </table>
+  </div>
+ </div>
+ <div class="panel" style="margin-top:18px">
+  <h3>Espécies da região · identifica antes de pescar</h3>
+  <div class="fish-grid">
+   <article class="fish-card"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Salmo_trutta_Ozeaneum_Stralsund_HBP_2010-07-02.jpg/640px-Salmo_trutta_Ozeaneum_Stralsund_HBP_2010-07-02.jpg" alt="Truta-de-rio"><div class="fish-copy"><h3>Truta-de-rio</h3><p><i>Salmo trutta</i></p><p>Peixe de águas frias e oxigenadas, presente no Lima e em afluentes.</p><p><b>Época geral:</b> 1 de março a 31 de julho · mínimo 20 cm.</p><p><a href="https://commons.wikimedia.org/wiki/File:Salmo_trutta_Ozeaneum_Stralsund_HBP_2010-07-02.jpg" target="_blank" rel="noopener">Fotografia / licença ↗</a></p></div></article>
+   <article class="fish-card"><img loading="lazy" src="https://www.arbcas.pt/helix/images/speasyimagegallery/albums/1/images/barbus-bocagei2.jpg" alt="Barbo-comum"><div class="fish-copy"><h3>Barbo-comum</h3><p><i>Luciobarbus bocagei</i></p><p>Espécie de fundo, frequente em rios de corrente moderada.</p><p><b>Época geral:</b> 1 jan. a 15 mar. e 15 jun. a 31 dez. · mínimo 20 cm.</p><p><a href="https://www.arbcas.pt/helix/ambiente/fauna/peixes" target="_blank" rel="noopener">Fotografia / fonte ↗</a></p></div></article>
+   <article class="fish-card"><img loading="lazy" src="https://pescaportugal.pt/__l5e/assets-v1/15f0f52e-f2b2-422e-aa3e-05c12cc48b38/boga.webp" alt="Boga-comum"><div class="fish-copy"><h3>Boga-comum</h3><p><i>Pseudochondrostoma polylepis</i></p><p>Peixe autóctone de cardume, associado a águas correntes.</p><p><b>Época geral:</b> 1 jan. a 15 mar. e 15 jun. a 31 dez. · mínimo 15 cm.</p><p><a href="https://pescaportugal.pt/especies" target="_blank" rel="noopener">Fotografia / fonte ↗</a></p></div></article>
+   <article class="fish-card"><img loading="lazy" src="https://www.fischlexikon.eu/images/fischlexikon/galerie/squalius-carolitertii-01.jpg" alt="Escalo-do-norte"><div class="fish-copy"><h3>Escalo-do-norte</h3><p><i>Squalius carolitertii</i></p><p>Peixe de rios e ribeiros do noroeste ibérico.</p><p><b>Época geral:</b> 1 jan. a 15 mar. e 15 jun. a 31 dez. · mínimo 12 cm.</p><p><a href="https://www.fischlexikon.eu/fischlexikon/fische-suchen.php?fisch_id=0000002655" target="_blank" rel="noopener">Fotografia / fonte ↗</a></p></div></article>
+  </div>
+  <p class="muted" style="font-size:11px;margin-top:14px">Na bacia do Lima também ocorrem panjorca, esgana-gata, enguia, lampreia-marinha, sável e salmão. A presença no rio não significa autorização para captura: a enguia, a truta-marisca e o salmão não são permitidos na pesca lúdica; lampreia e sável têm regimes próprios de pesca profissional e conservação. Devolve imediatamente espécies cuja captura lúdica não esteja autorizada.</p>
+ </div>
+ <div class="panel" style="margin-top:18px">
+  <h3>Regulamento local · Rio Estorãos (Ponte de Lima)</h3>
+  <p class="cropdetails">O edital ICNF da Zona de Pesca Lúdica n.º 071/2021, com aprovação publicada em 13 de fevereiro de 2026, define para o troço concessionado a época de 1 de março a 31 de julho. Truta: 1 mar. – 31 jul. (mín. 20 cm, máximo 4/dia); escalo, boga e barbo: 1–15 mar. e 15 jun. – 31 jul. (mínimos 12, 15 e 20 cm, respetivamente; máximo 8/dia para cada espécie).</p>
+  <p class="cropdetails">É obrigatória licença especial diária, além da licença geral. O edital identifica ainda uma zona de proteção onde a pesca é proibida e regras específicas de artes e iscos por lote. Consulta o documento antes de pescar.</p>
+  <a class="romaria-link" href="https://www.icnf.pt/api/file/doc/f9bdc28c05033f8a" target="_blank" rel="noopener">Consultar edital ICNF 2026 · Rio Estorãos ↗</a>
+  <a class="romaria-link" href="https://icnf.pt/pesca/pescaludicaedesportiva/calendarios" target="_blank" rel="noopener">Calendários oficiais de pesca · ICNF ↗</a>
+  <a class="romaria-link" href="https://diariodarepublica.pt/dr/legislacao-consolidada/portaria/2017-115146412" target="_blank" rel="noopener">Legislação · Portaria 360/2017 ↗</a>
+ </div>
+</section>
+
 <section id="pomar" class="section">
 <div class="panel"><h2>O pomar da família</h2><p class="muted" style="font-size:13px;line-height:1.6;margin-top:-5px">Notas orientativas para o clima húmido do Alto Minho. Ajustar sempre à variedade, à idade das árvores, à previsão de geadas e à evolução da estação.</p><p class="cropdetails">Cada árvore tem uma fotografia de referência e uma ligação para a Wikipédia. As imagens ilustram a espécie ou o fruto, não necessariamente a variedade existente no quintal.</p><div class="treegrid" id="trees"></div><div class="note"><b>Nota sobre “Maribel”:</b> variedade de ameixeira, conforme indicação do utilizador. Os cuidados seguem as recomendações gerais para ameixeiras; a época exata de maturação depende das condições locais.</div></div>
 </section>
@@ -291,14 +361,47 @@ const traditions=[['6 jan','Dia de Reis'],['3 fev','São Brás'],['19 mar','São
 let current=0, selectedDay=null, calendarYear=2027;
 const pad=n=>String(n).padStart(2,'0');
 function eventsFor(m,d){
- if(calendarYear===2027)return (data[m].events||[]).filter(e=>parseInt(e[0])===d);
+ if(calendarYear===2027)return [...(data[m].events||[]).filter(e=>parseInt(e[0])===d),...regionalFestivalEvents(calendarYear,m,d)];
  const bd=birthdays.filter(b=>{const p=b[0].split(' '),mi=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'].indexOf(p[1]);return mi===m&&+p[0]===d}).map(b=>[String(d),'Aniversário de '+b[1],'Família']);
  const hm=holidaysOn(calendarYear,m,d).map(h=>[String(d),h.name,h.type==='municipal'?'Feriado municipal':'Feriado nacional']);
  const fixed=[['6 jan','Dia de Reis'],['3 fev','São Brás'],['19 mar','São José'],['13 jun','Santo António'],['24 jun','São João'],['29 jun','São Pedro'],['11 nov','São Martinho']];
  const tr=fixed.filter(t=>{const p=t[0].split(' '),mi=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'].indexOf(p[1]);return mi===m&&+p[0]===d}).map(t=>[String(d),t[1],'Tradição']);
  const corpus=new Date(easterSunday(calendarYear));corpus.setDate(corpus.getDate()+60);const vaca=new Date(corpus);vaca.setDate(corpus.getDate()-1);
  if(vaca.getMonth()===m&&vaca.getDate()===d)tr.push([String(d),'Vaca das Cordas · Ponte de Lima','Tradição limiana']);
- return [...bd,...hm,...tr];
+ return [...bd,...hm,...tr,...regionalFestivalEvents(calendarYear,m,d)];
+}
+
+function nthWeekdayOfMonth(year,month,weekday,nth){const first=new Date(year,month,1).getDay();return 1+((weekday-first+7)%7)+(nth-1)*7;}
+function regionalFestivalEvents(year,month,day){
+ const out=[];
+ const add=(date,name,place,detail='')=>{if(date.getFullYear()===year&&date.getMonth()===month&&date.getDate()===day)out.push([String(day),name+' · '+place,'Romaria minhota'+(detail?' · '+detail:'')]);};
+ const range=(start,end,name,place,detail='')=>{for(let x=new Date(start);x<=end;x.setDate(x.getDate()+1))add(new Date(x),name,place,detail);};
+ const date=(m,d)=>new Date(year,m,d);
+ // Datas fixas ou padrões anuais documentados; os programas locais podem alterar os dias.
+ add(date(4,3),'Festa das Cruzes','Barcelos','início de maio; confirmar programa');
+ const easter=new Date(easterSunday(year));
+ const ascension=new Date(easter);ascension.setDate(ascension.getDate()+39);
+ add(ascension,'Nossa Senhora da Encarnação','Vila Mou · Viana do Castelo','festa em torno da Ascensão/Pentecostes; confirmar programa');
+ add(date(4,19),'Santa Cruz e Andores Floridos','Alvarães · Viana do Castelo','datas habituais; confirmar');
+ add(date(6,nthWeekdayOfMonth(year,6,0,1)),'Senhor do Socorro','Labruja · Ponte de Lima','primeiro domingo de julho');
+ add(date(6,15),'Santa Justa','São Pedro d’Arcos · Ponte de Lima','data tradicional; confirmar');
+ add(date(6,24),'São João','Minho','festas populares');
+ add(date(6,25),'São Cristóvão, Senhora da Cabeça e São Silvestre','Freixo · Ponte de Lima','24–25 de julho');
+ add(date(6,29),'Nossa Senhora da Boa Morte','Correlhã · Ponte de Lima','data tradicional; confirmar');
+ add(date(6,nthWeekdayOfMonth(year,6,0,4)),'Senhor do Cruzeiro e das Necessidades','Lanheses · Viana do Castelo','quarto fim de semana de julho; confirmar');
+ add(date(7,nthWeekdayOfMonth(year,7,0,1)),'Senhor da Saúde','Sá · Ponte de Lima','primeiro domingo de agosto');
+ add(date(7,5),'Nossa Senhora das Neves','Caminha','5 de agosto');
+ add(date(7,20),'Nossa Senhora da Agonia','Viana do Castelo','data central da romaria; programa variável');
+ add(date(7,28),'São João d’Arga','Caminha','28–29 de agosto');
+ add(date(7,29),'São João d’Arga','Caminha','28–29 de agosto');
+ add(date(8,7),'Nossa Senhora da Peneda','Gavieira · Arcos de Valdevez','romaria de 1 a 8 de setembro');
+ add(date(8,1+((5-new Date(year,8,1).getDay()+7)%7)),'Nossa Senhora dos Remédios','Fontão · Ponte de Lima','primeiro fim de semana de setembro; confirmar');
+ const secondSaturday= date(8,nthWeekdayOfMonth(year,8,6,2));
+ add(secondSaturday,'Nossa Senhora da Bonança','Vila Praia de Âncora · Caminha','segundo fim de semana de setembro');
+ const feiraStart=date(8,nthWeekdayOfMonth(year,8,5,2));
+ const feiraEnd=new Date(feiraStart);feiraEnd.setDate(feiraEnd.getDate()+3);
+ range(feiraStart,feiraEnd,'Feiras Novas','Ponte de Lima','segundo fim de semana de setembro; datas oficiais a confirmar');
+ return out;
 }
 function calendarEventsFor(m,d){
  const events=eventsFor(m,d);
@@ -424,7 +527,21 @@ function getMoonData(month){
  for(let k=n;k<n+10;k++){const t=epoch+k*quarter*86400000;if(t>=start&&t<end){const d=new Date(t), p=phases[((k%4)+4)%4];out.push([p[0],p[1],d.getUTCDate()+' · data aprox.']);}}
  return out;
 }
-function switchTab(id){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id))}
+
+function renderFishingCalendar(){
+ const months=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+ const tbody=document.querySelector('#fishingCalendar tbody');
+ if(!tbody)return;
+ const rows=months.map((month,i)=>{
+  const trout=i>=2&&i<=6;
+  const cyprinids=(i<=2)||(i>=5);
+  const cell=(open)=>'<td class="'+(open?'open':'closed')+'">'+(open?'Aberta':'Defeso')+'</td>';
+  return '<tr><th>'+month+'</th>'+cell(trout)+cell(cyprinids)+cell(cyprinids)+cell(cyprinids)+'</tr>';
+ }).join('');
+ tbody.innerHTML=rows;
+}
+
+function switchTab(id){if(id==='pesca')renderFishingCalendar();document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id))}
 function renderToday(){
  const now=new Date(), y=now.getFullYear(),m=now.getMonth(),d=now.getDate(), dateText=new Intl.DateTimeFormat('pt-PT',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now);
  if(y===2026||y===2027){calendarYear=y;current=m;} document.getElementById('todaydate').textContent=dateText+' · Ponte de Lima';
@@ -449,7 +566,7 @@ document.querySelectorAll('#monthstrip .monthbtn').forEach(b=>b.onclick=()=>{cur
 const first=new Date(calendarYear,current,1).getDay(), offset=(first+6)%7, count=new Date(calendarYear,current+1,0).getDate(), marks=monthMarks(current);let cells='';
 ['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].forEach(x=>cells+='<div class="dow">'+x+'</div>');
 for(let i=0;i<offset;i++)cells+='<div class="day blank"></div>';
-const now=new Date();for(let d=1;d<=count;d++){const ev=calendarEventsFor(current,d);const mark=marks.includes(d);const isToday=calendarYear===now.getFullYear()&&current===now.getMonth()&&d===now.getDate();cells+='<button class="day '+(isToday?'today ':'')+(mark?'marked ':'')+(selectedDay===d?'selected':'')+'" '+(isToday?'aria-current="date" ':'')+'data-day="'+d+'"><strong>'+d+'</strong>'+(ev.length?'<small>'+ev[0][1].split('—')[0].slice(0,17)+'</small>':'')+'</button>'}
+const now=new Date();for(let d=1;d<=count;d++){const ev=calendarEventsFor(current,d);const mark=marks.includes(d),isRomaria=ev.some(e=>String(e[2]).includes('Romaria minhota'));const isToday=calendarYear===now.getFullYear()&&current===now.getMonth()&&d===now.getDate();cells+='<button class="day '+(isToday?'today ':'')+(mark?'marked ':'')+(isRomaria?'romaria ':'')+(selectedDay===d?'selected':'')+'" '+(isToday?'aria-current="date" ':'')+'data-day="'+d+'"><strong>'+d+'</strong>'+(ev.length?'<small>'+ev[0][1].split('—')[0].slice(0,17)+'</small>':'')+'</button>'}
 document.getElementById('calendar').innerHTML=cells;
 document.querySelectorAll('.day[data-day]').forEach(b=>b.onclick=()=>{selectedDay=+b.dataset.day;renderMonth();renderAgenda(selectedDay)});
 document.getElementById('moons').innerHTML=getMoonData(current).map(m=>'<div class="moon"><div class="symbol">'+m[0]+'</div><b>'+m[1]+'</b><small>'+m[2]+'</small></div>').join('');
