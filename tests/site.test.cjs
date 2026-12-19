@@ -123,6 +123,30 @@ test('A página inclui um calendário de pesca com espécies, fotografias e font
   assert.ok(script.includes('function renderFishingCalendar()'));
 });
 
+test('O guia de pesca inclui espécies adicionais e espécies autorizadas todo o ano', () => {
+  for (const name of ['Panjorca','Esgana-gata','Sável','Savelha','Lampreia-marinha','Salmão-do-Atlântico','Enguia-europeia','Carpa','Tenca','Truta-arco-íris']) {
+    assert.ok(html.includes(name), 'Falta a espécie ' + name);
+  }
+  assert.ok(script.includes("cell('Aberta todo o ano',true)"));
+});
+
+test('O guia distingue bivalves do estuário do calendário de pesca interior', () => {
+  for (const name of ['Mexilhão','Berbigão','Amêijoa-boa','Amêijoa-macha','Ostra-portuguesa','Ostra-japonesa']) {
+    assert.ok(html.includes(name), 'Falta o bivalve ' + name);
+  }
+  assert.ok(html.includes('class="shellfish-grid"'));
+  assert.ok(html.includes('classificação sanitária'));
+  assert.ok(html.includes('DGAV'));
+});
+
+test('O guia descreve os rios Lima, Coura, Estorãos, Vez, Cabreiro e Ázere', () => {
+  for (const name of ['Rio Lima','Rio Coura','Rio Estorãos','Rio Vez','Rio Cabreiro','Rio Ázere']) {
+    assert.ok(html.includes('<h4>' + name + '</h4>'), 'Falta o rio ' + name);
+  }
+  assert.ok(html.includes('Trancoura'));
+  assert.ok(html.includes('Trancoso'));
+});
+
 test('As romarias regionais assinalam dias próprios no calendário principal', () => {
   assert.ok(script.includes('function regionalFestivalEvents(year,month,day)'));
   for (const name of ['Festa das Cruzes','Senhor do Socorro','São João d’Arga','Nossa Senhora das Neves','Nossa Senhora dos Remédios','Senhor do Cruzeiro e das Necessidades','Nossa Senhora da Encarnação','Feiras Novas']) {
