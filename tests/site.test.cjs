@@ -91,3 +91,9 @@ test('Os botões dos meses não substituem os controlos de seleção do ano', ()
   assert.ok(script.includes("document.querySelectorAll('#yearstrip [data-year]').forEach(b=>b.onclick"));
   assert.ok(!script.includes("document.querySelectorAll('.monthbtn').forEach"));
 });
+
+test('Os botões de ano têm valores numéricos válidos e o seletor só aceita 2026 e 2027', () => {
+  assert.match(html, /id="yearstrip"[\\s\\S]*data-year="2026"[\\s\\S]*data-year="2027"/);
+  assert.ok(script.includes("const year=Number(b.dataset.year)"));
+  assert.ok(script.includes("if(year===2026||year===2027)"));
+});
