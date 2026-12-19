@@ -97,7 +97,7 @@ test('O seletor de anos é gerado dinamicamente e inclui o ano seguinte', () => 
   assert.ok(html.includes('id="yearstrip"'));
   assert.ok(script.includes('function renderYearStrip()'));
   assert.ok(script.includes('const lastYear=Math.max(2027,yearNow+1)'));
-  assert.ok(script.includes('const year=Number(b.dataset.year)'));
+  assert.ok(script.includes('calendarYear=Number(b.dataset.year)'));
 });
 
 test('O calendário assinala São Brás, Nossa Senhora das Dores e a Batalha de São Mamede', () => {
