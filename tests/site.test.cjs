@@ -161,11 +161,16 @@ test('O guia de cogumelos inclui caracteres de identificação e alertas de conf
   assert.ok(html.includes('mushroom-risk'));
 });
 
-test('A segurança dos cogumelos está separada em abas próprias', () => {
-  for (const id of ['cogumelos-alertas','colheita-segura','intoxicacao']) {
-    assert.ok(html.includes('data-tab="'+id+'"'), 'Falta a aba '+id);
-    assert.ok(html.includes('<section id="'+id+'" class="section">'), 'Falta a secção '+id);
-  }
+test('A intoxicação está integrada na aba de cogumelos e a colheita segura mantém aba própria', () => {
+  assert.ok(html.includes('data-tab="cogumelos-alertas">Cogumelos</button>'));
+  assert.ok(html.includes('<section id="cogumelos-alertas" class="section">'));
+  assert.ok(html.includes('data-tab="colheita-segura"'));
+  assert.ok(html.includes('<section id="colheita-segura" class="section">'));
+  assert.ok(!html.includes('data-tab="intoxicacao"'), 'A intoxicação não deve ter uma aba independente');
+  const mushroomsStart = html.indexOf('<section id="cogumelos-alertas"');
+  const mushroomsEnd = html.indexOf('</section>', mushroomsStart);
+  assert.ok(html.indexOf('Suspeita de intoxicação por cogumelos', mushroomsStart) < mushroomsEnd,
+    'O painel de intoxicação deve estar dentro da secção de cogumelos');
   assert.equal((html.match(/<section id="pesca"/g)||[]).length,1,'A secção de pesca não deve ficar duplicada');
   assert.ok(html.includes('CIAV do INEM'));
   assert.ok(html.includes('Sinais de alerta — parar e não colher'));
