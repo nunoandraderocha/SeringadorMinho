@@ -113,7 +113,13 @@ body{overflow-x:hidden}
 .river-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:14px}
 .river-meta{font-size:10px!important;text-transform:uppercase;letter-spacing:.04em;font-weight:700;color:var(--green)!important}
 .river-card a{font-size:11px;font-weight:700;color:var(--green);text-decoration:none}
-@media(max-width:700px){.shellfish-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.river-grid{grid-template-columns:1fr}}
+.mushroom-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.mushroom-card{border:1px solid var(--line);border-radius:12px;padding:13px;background:#fff}
+.mushroom-card h4{margin:0 0 5px;color:var(--green);font:700 16px 'Playfair Display',serif}
+.mushroom-card p{font-size:12px;line-height:1.5;color:var(--muted);margin:5px 0}
+.mushroom-card a{font-size:11px;font-weight:700;color:var(--green);text-decoration:none}
+.mushroom-warning{margin-top:14px;padding:13px;border:1px solid #d6a35c;border-radius:10px;background:#fff8e9;color:#654719;font-size:12px;line-height:1.55}
+@media(max-width:700px){.shellfish-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.river-grid,.mushroom-grid{grid-template-columns:1fr}}
 
 .fish-card{display:grid;grid-template-columns:150px 1fr;gap:14px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
 .fish-card img{width:100%;height:100%;min-height:150px;object-fit:cover;background:#e6eee8}
@@ -276,6 +282,24 @@ body{overflow-x:hidden}
   <p class="muted" style="font-size:11px;margin-top:12px"><b>Sobre “Trancoura”:</b> não encontrei confirmação cartográfica de um rio com esta designação. Pode ser uma referência local ou uma gralha por “Trancoso”, que é um afluente do rio Minho, e não do Lima. Deixei essa entrada pendente para não inventar uma ligação hidrográfica.</p>
   <a class="romaria-link" href="https://www.altominho.pt/pt/sobre/recursos-naturais/" target="_blank" rel="noopener">Rede hidrográfica do Alto Minho ↗</a>
   <a class="romaria-link" href="https://icnf.pt/pesca/pescaludicaedesportiva/calendarios" target="_blank" rel="noopener">ICNF · épocas e exceções de pesca ↗</a>
+ </div>
+ <div class="panel" style="margin-top:18px">
+  <h3>Cogumelos silvestres e míscaros do Minho</h3>
+  <p class="cropdetails">Uma seleção de espécies com interesse gastronómico descritas no Guia do Colector de Cogumelos, coordenado pela DGADR e pelo ICNF e disponibilizado pelo Município de Ponte de Lima. Os habitats e épocas são indicações gerais: não confirmam a presença de cada espécie num terreno específico.</p>
+  <div class="mushroom-grid">
+   <article class="mushroom-card"><h4>Sancha / pinheira</h4><p><i>Lactarius deliciosus</i></p><p>Associada sobretudo a pinhais. Época habitual: outono e, em condições favoráveis, primavera. O guia descreve o látex alaranjado e a carne que pode esverdear.</p><a href="https://lagoas.cm-pontedelima.pt/cmpontedelima/uploads/writer_file/document/4267/guia_colector_cogumelos.pdf#page=59" target="_blank" rel="noopener">Ficha no guia municipal ↗</a></article>
+   <article class="mushroom-card"><h4>Boleto / tortulho</h4><p><i>Boletus edulis</i></p><p>Surge em associação com árvores, incluindo carvalhos e castanheiros, e também em alguns povoamentos de coníferas. O guia indica primavera e outono.</p><a href="https://lagoas.cm-pontedelima.pt/cmpontedelima/uploads/writer_file/document/4267/guia_colector_cogumelos.pdf#page=102" target="_blank" rel="noopener">Ficha no guia municipal ↗</a></article>
+   <article class="mushroom-card"><h4>Frade / púcara</h4><p><i>Macrolepiota procera</i></p><p>Espécie de prados, clareiras e orlas de bosque. O guia alerta para confusões com espécies tóxicas, incluindo <i>Chlorophyllum rachodes</i> e pequenas espécies de <i>Lepiota</i>.</p><a href="https://lagoas.cm-pontedelima.pt/cmpontedelima/uploads/writer_file/document/4267/guia_colector_cogumelos.pdf#page=66" target="_blank" rel="noopener">Ficha no guia municipal ↗</a></article>
+   <article class="mushroom-card"><h4>Cantarelo / rapazinho</h4><p><i>Cantharellus cibarius</i></p><p>Associado a bosques de folhosas e outros habitats florestais. Época habitual: primavera e outono, variando com a chuva e a temperatura.</p><a href="https://lagoas.cm-pontedelima.pt/cmpontedelima/uploads/writer_file/document/4267/guia_colector_cogumelos.pdf#page=88" target="_blank" rel="noopener">Ficha no guia municipal ↗</a></article>
+   <article class="mushroom-card"><h4>Língua-de-vaca</h4><p><i>Hydnum repandum</i></p><p>Encontra-se em bosques de folhosas ou coníferas. É uma espécie de outono, com pequenos agulhões sob o chapéu em vez de lâminas.</p><a href="https://lagoas.cm-pontedelima.pt/cmpontedelima/uploads/writer_file/document/4267/guia_colector_cogumelos.pdf#page=108" target="_blank" rel="noopener">Ficha no guia municipal ↗</a></article>
+   <article class="mushroom-card"><h4>Trombeta-negra</h4><p><i>Craterellus cornucopioides</i></p><p>Associada a bosques mistos e locais ricos em matéria orgânica. Cogumelo de outono, de aspeto escuro e em forma de funil.</p><a href="https://lagoas.cm-pontedelima.pt/cmpontedelima/uploads/writer_file/document/4267/guia_colector_cogumelos.pdf#page=88" target="_blank" rel="noopener">Ficha no guia municipal ↗</a></article>
+   <article class="mushroom-card"><h4>Morquela / pantorra</h4><p><i>Morchella esculenta</i></p><p>Espécie primaveril, associada a bosques pouco densos, solos húmidos e ricos em húmus, por vezes perto de linhas de água. Só é consumida após cozedura adequada.</p><a href="https://lagoas.cm-pontedelima.pt/cmpontedelima/uploads/writer_file/document/4267/guia_colector_cogumelos.pdf#page=120" target="_blank" rel="noopener">Ficha no guia municipal ↗</a></article>
+   <article class="mushroom-card"><h4>Pé-azul</h4><p><i>Lepista nuda</i></p><p>Espécie de outono e inverno, associada a matéria orgânica em bosques e jardins. Existem espécies semelhantes, pelo que a identificação deve ser confirmada por especialista.</p><a href="https://lagoas.cm-pontedelima.pt/cmpontedelima/uploads/writer_file/document/4267/guia_colector_cogumelos.pdf#page=62" target="_blank" rel="noopener">Ficha no guia municipal ↗</a></article>
+  </div>
+  <div class="mushroom-warning"><b>Atenção ao nome “míscaro”:</b> é um nome popular aplicado a espécies diferentes. O míscaro-amarelo (<i>Tricholoma equestre</i>) tem registos de intoxicação associados a rabdomiólise e não deve ser apresentado aqui como recomendação de consumo. Nunca identifiques um cogumelo apenas pela cor, pelo nome popular, por uma fotografia ou por uma aplicação.</div>
+  <p class="cropdetails">Regra essencial: não colher nem consumir qualquer exemplar sem identificação presencial e inequívoca por pessoa com formação micológica. Não misturar espécies desconhecidas. Em caso de suspeita de intoxicação, contactar o CIAV/112 e guardar exemplares para identificação.</p>
+  <a class="romaria-link" href="https://lagoas.cm-pontedelima.pt/cmpontedelima/uploads/writer_file/document/4267/guia_colector_cogumelos.pdf" target="_blank" rel="noopener">Guia do Colector de Cogumelos · Município de Ponte de Lima / DGADR / ICNF ↗</a>
+  <a class="romaria-link" href="https://www.asae.gov.pt/seguranca-alimentar/conselhos-praticos-para-os-consumidores/consumo-de-cogumelos-silvestres.aspx" target="_blank" rel="noopener">ASAE · segurança no consumo de cogumelos silvestres ↗</a>
  </div>
  <div class="panel" style="margin-top:18px">
   <h3>Regulamento local · Rio Estorãos (Ponte de Lima)</h3>
