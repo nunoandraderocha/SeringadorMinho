@@ -142,7 +142,7 @@ body{overflow-x:hidden}
 <body>
 <header class="hero"><div class="eyebrow">Seringador do Minho</div><h1 id="hero-date">15 de dezembro de 2026</h1><div class="hero-intro"><p id="hero-sow"><strong>Semear</strong> — a preparar as tarefas do dia…</p><p id="hero-plant"><strong>Plantar</strong> — a preparar as tarefas do dia…</p><p id="hero-care"><strong>Cuidar</strong> — a preparar as tarefas do dia…</p></div><div class="hero-meta"><span class="pill" id="hero-weather">☁ Meteorologia · a consultar</span><span class="pill" id="hero-season">🍂 Estação · inverno</span><span class="pill" id="hero-moon">☾ Lua · a calcular</span></div></header>
 <main class="wrap">
-<div class="topbar"><div class="tabs"><button class="tab active" data-tab="hoje">Hoje</button><button class="tab" data-tab="almanaque">Calendário</button><button class="tab" data-tab="pomar">O pomar</button><button class="tab" data-tab="familia">Família & tradições</button><button class="tab" data-tab="culturas">Culturas & enxertias</button><button class="tab" data-tab="meteorologia">Meteorologia</button><button class="tab" data-tab="pesca">Pesca</button><button class="tab" data-tab="cogumelos-alertas">Cogumelos</button><button class="tab" data-tab="colheita-segura">Colheita segura</button></div><button class="action" onclick="window.print()">Imprimir / Guardar PDF</button></div>
+<div class="topbar"><div class="tabs"><button class="tab active" data-tab="hoje">Hoje</button><button class="tab" data-tab="almanaque">Calendário</button><button class="tab" data-tab="pomar">O pomar</button><button class="tab" data-tab="familia">Família & tradições</button><button class="tab" data-tab="culturas">Culturas & enxertias</button><button class="tab" data-tab="meteorologia">Meteorologia</button><button class="tab" data-tab="pesca">Pesca</button><button class="tab" data-tab="cogumelos">Cogumelos</button></div><button class="action" onclick="window.print()">Imprimir / Guardar PDF</button></div>
 <section id="hoje" class="section active">
 <div class="panel dailyhero">
  <div class="dailycopy"><div class="dailydate" id="todaydate">Hoje · Ponte de Lima</div><h2 id="todaytitle">O que pede o quintal hoje?</h2><p id="todayintro">O ritmo do dia, as tarefas da estação e os pequenos acontecimentos da família.</p><div id="todaytasks"></div></div>
@@ -286,6 +286,19 @@ body{overflow-x:hidden}
   <a class="romaria-link" href="https://www.altominho.pt/pt/sobre/recursos-naturais/" target="_blank" rel="noopener">Rede hidrográfica do Alto Minho ↗</a>
   <a class="romaria-link" href="https://icnf.pt/pesca/pescaludicaedesportiva/calendarios" target="_blank" rel="noopener">ICNF · épocas e exceções de pesca ↗</a>
  </div>
+ 
+ </div>
+ <div class="panel" style="margin-top:18px">
+  <h3>Regulamento local · Rio Estorãos (Ponte de Lima)</h3>
+  <p class="cropdetails">O edital ICNF da Zona de Pesca Lúdica n.º 071/2021, com aprovação publicada em 13 de fevereiro de 2026, define para o troço concessionado a época de 1 de março a 31 de julho. Truta: 1 mar. – 31 jul. (mín. 20 cm, máximo 4/dia); escalo, boga e barbo: 1–15 mar. e 15 jun. – 31 jul. (mínimos 12, 15 e 20 cm, respetivamente; máximo 8/dia para cada espécie).</p>
+  <p class="cropdetails">É obrigatória licença especial diária, além da licença geral. O edital identifica ainda uma zona de proteção onde a pesca é proibida e regras específicas de artes e iscos por lote. Consulta o documento antes de pescar.</p>
+  <a class="romaria-link" href="https://www.icnf.pt/api/file/doc/f9bdc28c05033f8a" target="_blank" rel="noopener">Consultar edital ICNF 2026 · Rio Estorãos ↗</a>
+  <a class="romaria-link" href="https://icnf.pt/pesca/pescaludicaedesportiva/calendarios" target="_blank" rel="noopener">Calendários oficiais de pesca · ICNF ↗</a>
+  <a class="romaria-link" href="https://diariodarepublica.pt/dr/legislacao-consolidada/portaria/2017-115146412" target="_blank" rel="noopener">Legislação · Portaria 360/2017 ↗</a>
+ </div>
+</section>
+
+<section id="cogumelos" class="section">
  <div class="panel" style="margin-top:18px">
   <h3>Cogumelos silvestres e míscaros do Minho</h3>
   <p class="cropdetails">Uma seleção de espécies com interesse gastronómico descritas no Guia do Colector de Cogumelos, coordenado pela DGADR e pelo ICNF e disponibilizado pelo Município de Ponte de Lima. Os habitats e épocas são indicações gerais: não confirmam a presença de cada espécie num terreno específico.</p>
@@ -303,18 +316,6 @@ body{overflow-x:hidden}
    <article class="mushroom-card"><h4>Pé-azul</h4><p><i>Lepista nuda</i></p><p><b>O que observar:</b> tonalidade violeta/lilás no chapéu, nas lâminas e no pé, embora possa desvanecer com a idade; lâminas relativamente juntas e pé fibroso. Surge no outono e inverno, em locais ricos em matéria orgânica, bosques e jardins.</p><p class="mushroom-risk"><b>Confusões a excluir:</b> cogumelos violetas de outros géneros, incluindo <i>Cortinarius</i>, podem ser difíceis de separar e alguns são perigosos. A presença de uma cortina (teia fina entre chapéu e pé), resíduos ferruginosos ou qualquer combinação que não corresponda à ficha é motivo para rejeitar. Não identificar apenas pela cor violeta.</p><a href="https://lagoas.cm-pontedelima.pt/cmpontedelima/uploads/writer_file/document/4267/guia_colector_cogumelos.pdf#page=62" target="_blank" rel="noopener">Ficha e espécies confundíveis · guia municipal ↗</a></article>
   </div>
   </div>
- </div>
- <div class="panel" style="margin-top:18px">
-  <h3>Regulamento local · Rio Estorãos (Ponte de Lima)</h3>
-  <p class="cropdetails">O edital ICNF da Zona de Pesca Lúdica n.º 071/2021, com aprovação publicada em 13 de fevereiro de 2026, define para o troço concessionado a época de 1 de março a 31 de julho. Truta: 1 mar. – 31 jul. (mín. 20 cm, máximo 4/dia); escalo, boga e barbo: 1–15 mar. e 15 jun. – 31 jul. (mínimos 12, 15 e 20 cm, respetivamente; máximo 8/dia para cada espécie).</p>
-  <p class="cropdetails">É obrigatória licença especial diária, além da licença geral. O edital identifica ainda uma zona de proteção onde a pesca é proibida e regras específicas de artes e iscos por lote. Consulta o documento antes de pescar.</p>
-  <a class="romaria-link" href="https://www.icnf.pt/api/file/doc/f9bdc28c05033f8a" target="_blank" rel="noopener">Consultar edital ICNF 2026 · Rio Estorãos ↗</a>
-  <a class="romaria-link" href="https://icnf.pt/pesca/pescaludicaedesportiva/calendarios" target="_blank" rel="noopener">Calendários oficiais de pesca · ICNF ↗</a>
-  <a class="romaria-link" href="https://diariodarepublica.pt/dr/legislacao-consolidada/portaria/2017-115146412" target="_blank" rel="noopener">Legislação · Portaria 360/2017 ↗</a>
- </div>
-</section>
-
-<section id="cogumelos-alertas" class="section">
  <div class="panel">
   <div class="culturekicker">Guia micológico · prevenção</div><h2>Sinais de alerta na identificação</h2>
   <p class="cropdetails">Antes de colher, observa o exemplar inteiro e compara todos os caracteres com uma fonte técnica. Os sinais abaixo indicam quando deves parar; não constituem um teste para determinar se um cogumelo é venenoso.</p>
@@ -322,18 +323,6 @@ body{overflow-x:hidden}
   <div class="mushroom-warning"><b>Nome popular “míscaro”:</b> é ambíguo e pode designar espécies diferentes. O míscaro-amarelo (<i>Tricholoma equestre</i>) tem registos de intoxicação associados a rabdomiólise; não é recomendado como espécie para colher ou consumir.</div>
   <a class="romaria-link" href="https://lagoas.cm-pontedelima.pt/cmpontedelima/uploads/writer_file/document/4267/guia_colector_cogumelos.pdf" target="_blank" rel="noopener">Guia do Colector de Cogumelos · Município de Ponte de Lima / DGADR / ICNF ↗</a>
  </div>
-
- <div class="panel mushroom-emergency">
- <div class="panel">
-  <div class="culturekicker">Informação de emergência</div><h2>Suspeita de intoxicação por cogumelos</h2>
-  <div class="mushroom-warning"><b>Não esperes pelos sintomas:</b> algumas intoxicações só se manifestam várias horas depois e uma melhoria passageira não exclui envenenamento grave. Após ingestão suspeita, contacta imediatamente o CIAV do INEM (800 250 250) ou o 112 em caso de emergência. Não provoques o vómito nem recorras a tratamentos caseiros.</div>
-  <ul class="tasklist"><li>Guarda restos da refeição e exemplares crus que tenham sobrado, sem atrasar a assistência médica.</li><li>Anota, se possível, a hora da ingestão, quantidade aproximada e número de pessoas que comeram.</li><li>Não aguardes que todas as pessoas apresentem sintomas para pedir ajuda.</li></ul>
-  <p class="cropdetails">Esta informação não substitui aconselhamento médico. Em caso de dúvida, liga para o CIAV ou 112.</p>
-  <a class="romaria-link" href="https://www.asae.gov.pt/seguranca-alimentar/conselhos-praticos-para-os-consumidores/consumo-de-cogumelos-silvestres.aspx" target="_blank" rel="noopener">ASAE · consumo de cogumelos silvestres ↗</a>
- </div>
-</div>
-</section>
-<section id="colheita-segura" class="section">
  <div class="panel">
   <div class="culturekicker">Guia micológico · boas práticas</div><h2>Regras para uma colheita segura</h2>
   <p class="cropdetails">A identificação deve estar concluída antes da colheita para consumo. Se existir qualquer dúvida, deixa o cogumelo no local.</p>
@@ -342,9 +331,14 @@ body{overflow-x:hidden}
   <a class="romaria-link" href="https://lagoas.cm-pontedelima.pt/cmpontedelima/uploads/writer_file/document/4267/guia_colector_cogumelos.pdf" target="_blank" rel="noopener">Guia do Colector de Cogumelos · DGADR / ICNF ↗</a>
   <a class="romaria-link" href="https://www.asae.gov.pt/seguranca-alimentar/conselhos-praticos-para-os-consumidores/consumo-de-cogumelos-silvestres.aspx" target="_blank" rel="noopener">ASAE · segurança no consumo de cogumelos silvestres ↗</a>
  </div>
+ <div class="panel">
+  <div class="culturekicker">Informação de emergência</div><h2>Suspeita de intoxicação por cogumelos</h2>
+  <div class="mushroom-warning"><b>Não esperes pelos sintomas:</b> algumas intoxicações só se manifestam várias horas depois e uma melhoria passageira não exclui envenenamento grave. Após ingestão suspeita, contacta imediatamente o CIAV do INEM (800 250 250) ou o 112 em caso de emergência. Não provoques o vómito nem recorras a tratamentos caseiros.</div>
+  <ul class="tasklist"><li>Guarda restos da refeição e exemplares crus que tenham sobrado, sem atrasar a assistência médica.</li><li>Anota, se possível, a hora da ingestão, quantidade aproximada e número de pessoas que comeram.</li><li>Não aguardes que todas as pessoas apresentem sintomas para pedir ajuda.</li></ul>
+  <p class="cropdetails">Esta informação não substitui aconselhamento médico. Em caso de dúvida, liga para o CIAV ou 112.</p>
+  <a class="romaria-link" href="https://www.asae.gov.pt/seguranca-alimentar/conselhos-praticos-para-os-consumidores/consumo-de-cogumelos-silvestres.aspx" target="_blank" rel="noopener">ASAE · consumo de cogumelos silvestres ↗</a>
+ </div>
 </section>
-
-
 
 <section id="pomar" class="section">
 <div class="panel"><h2>O pomar da família</h2><p class="muted" style="font-size:13px;line-height:1.6;margin-top:-5px">Notas orientativas para o clima húmido do Alto Minho. Ajustar sempre à variedade, à idade das árvores, à previsão de geadas e à evolução da estação.</p><p class="cropdetails">Cada árvore tem uma fotografia de referência e uma ligação para a Wikipédia. As imagens ilustram a espécie ou o fruto, não necessariamente a variedade existente no quintal.</p><div class="treegrid" id="trees"></div><div class="note"><b>Nota sobre “Maribel”:</b> variedade de ameixeira, conforme indicação do utilizador. Os cuidados seguem as recomendações gerais para ameixeiras; a época exata de maturação depende das condições locais.</div></div>
