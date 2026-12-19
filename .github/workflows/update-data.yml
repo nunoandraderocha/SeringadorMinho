@@ -8,6 +8,7 @@ on:
   schedule:
     - cron: '15 6 * * *'
     - cron: '30 6 2 1 *'
+    - cron: '0 6 1 8 *'
   workflow_dispatch:
     inputs:
       refresh_tides:
@@ -40,6 +41,9 @@ jobs:
       - name: Atualizar tabela anual de marés FCUL
         if: hashFiles('data/mares.json') == '' || github.event.schedule == '30 6 2 1 *' || inputs.refresh_tides == true
         run: node scripts/update-tides.cjs
+      - name: Preparar marés do próximo ano (agosto)
+        if: github.event.schedule == '0 6 1 8 *'
+        run: node scripts/update-tides.cjs $(( $(date -u +%Y) + 1 )) --archive
       - name: Validar JSON e executar testes
         run: npm test
       - name: Publicar dados atualizados
