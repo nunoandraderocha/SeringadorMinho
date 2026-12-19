@@ -264,7 +264,7 @@ body{overflow-x:hidden}
 <div class="panel"><h2>Aniversários</h2><div id="birthdays"></div></div>
 <div class="panel"><h2>Festas e tradições</h2><div id="traditions" class="agenda"></div></div>
 </div>
-<div class="panel" style="margin-top:18px"><h3>Feriados nacionais e municipal</h3><div id="holidays" class="agenda"></div><p class="muted" style="font-size:11px;margin-top:12px">O feriado municipal de Ponte de Lima assinala o Dia do Foral, a 4 de março. As datas e programas das Feiras Novas devem ser confirmados junto do Município quando forem publicados.</p></div>
+<div class="panel" style="margin-top:18px"><h3>Feriados nacionais e municipal</h3><div id="holidays" class="agenda"></div><p class="muted" style="font-size:11px;margin-top:12px">O feriado municipal de Ponte de Lima assinala o Dia do Foral, a 4 de março. Desde 2025, o feriado municipal de Ponte de Lima é 4 de março (Dia do Foral). A celebração de Nossa Senhora das Dores, a 20 de setembro, mantém-se como data religiosa/tradicional, mas já não é o feriado municipal. Guimarães assinala o feriado municipal a 24 de junho, pela Batalha de São Mamede. As datas e programas das Feiras Novas devem ser confirmados junto do Município quando forem publicados.</p></div>
 </section>
 <p class="footer">Seringador do Minho · Edição familiar 2027 · Feito para acompanhar o quintal, mês a mês.</p>
 </main>
@@ -356,8 +356,8 @@ const trees=[
 ['Bananeira','Proteger do frio; cortar folhas danificadas e manter cobertura no pé.','Frutificação incerta em exterior no Alto Minho; depende do microclima.']
 ];
 const birthdays=[['14 jan','Sara'],['31 jan','Carlos (neto)'],['14 mar','Madalena'],['23 jun','Diana'],['11 ago','Carlos'],['26 dez','Luís (neto)']];
-const holidays=[['1 jan','Ano Novo'],['26 mar','Sexta-feira Santa'],['25 abr','Dia da Liberdade'],['1 mai','Dia do Trabalhador'],['27 mai','Corpo de Deus'],['10 jun','Dia de Portugal'],['15 ago','Assunção de Nossa Senhora'],['5 out','Implantação da República'],['1 nov','Todos os Santos'],['1 dez','Restauração da Independência'],['8 dez','Imaculada Conceição'],['25 dez','Natal'],['4 mar','Dia do Foral — feriado municipal de Ponte de Lima']];
-const traditions=[['6 jan','Dia de Reis'],['3 fev','São Brás'],['19 mar','São José'],['26 mai','Vaca das Cordas · Ponte de Lima'],['13 jun','Santo António'],['24 jun','São João'],['29 jun','São Pedro'],['11 nov','São Martinho'],['setembro','Feiras Novas · datas a confirmar']];
+const holidays=[['1 jan','Ano Novo'],['24 jun','Batalha de São Mamede — feriado municipal de Guimarães'], ['26 mar','Sexta-feira Santa'],['25 abr','Dia da Liberdade'],['1 mai','Dia do Trabalhador'],['27 mai','Corpo de Deus'],['10 jun','Dia de Portugal'],['15 ago','Assunção de Nossa Senhora'],['5 out','Implantação da República'],['1 nov','Todos os Santos'],['1 dez','Restauração da Independência'],['8 dez','Imaculada Conceição'],['25 dez','Natal'],['4 mar','Dia do Foral — feriado municipal de Ponte de Lima']];
+const traditions=[['6 jan','Dia de Reis'],['3 fev','São Brás'],['20 set','Nossa Senhora das Dores · Ponte de Lima'], ['19 mar','São José'],['26 mai','Vaca das Cordas · Ponte de Lima'],['13 jun','Santo António'],['24 jun','São João'],['29 jun','São Pedro'],['11 nov','São Martinho'],['setembro','Feiras Novas · datas a confirmar']];
 let current=0, selectedDay=null, calendarYear=2027;
 const pad=n=>String(n).padStart(2,'0');
 function eventsFor(m,d){
