@@ -204,3 +204,43 @@ test('As romarias regionais assinalam dias próprios no calendário principal', 
   assert.ok(html.includes('Agenda do Município de Ponte de Lima'));
   assert.ok(html.includes('altominho.pt/pt/viver/santuarios-e-romarias/'));
 });
+
+
+test('As imagens declaradas diretamente no HTML têm origem e texto alternativo', () => {
+  const imageTags = [...html.matchAll(/<img\\b[^>]*>/gi)].map(match => match[0]);
+  for (const tag of imageTags) {
+    const src = tag.match(/\\bsrc=["']([^"']+)["']/i);
+    const alt = tag.match(/\\balt=["']([^"']*)["']/i);
+    assert.ok(src && src[1].trim(), 'Cada imagem HTML deve ter src não vazio: ' + tag);
+    assert.ok(alt && alt[1].trim(), 'Cada imagem HTML deve ter alt descritivo: ' + tag);
+    assert.match(src[1], /^https:\\/\\//, 'As imagens HTML devem usar HTTPS: ' + src[1]);
+  }
+});
+
+test('As fotografias do pomar são geradas com URL HTTPS, alt, lazy loading e atribuição', () => {
+  assert.ok(script.includes("https://commons.wikimedia.org/wiki/Special:FilePath/"));
+  assert.ok(script.includes('loading="lazy"'));
+  assert.ok(script.includes('alt="\'+v[1]+\' — fotografia de referência"'));
+  assert.ok(script.includes('Wikimedia Commons · autor e licença'));
+  const visualBlock = script.slice(script.indexOf('const treeVisuals={'), script.indexOf("document.getElementById('trees').innerHTML"));
+  assert.ok(visualBlock.length > 0, 'Deve existir um catálogo de imagens do pomar');
+  const entries = [...visualBlock.matchAll(/'([^']+)':\\['([^']+)',\\s*'([^']+)',\\s*'([^']+)'\\]/g)];
+  assert.ok(entries.length >= 10, 'O catálogo deve conter imagens para as árvores do pomar');
+  for (const entry of entries) {
+    assert.ok(entry[2].trim(), 'Cada árvore deve ter um ficheiro de imagem');
+    assert.match(entry[4], /^https:\\/\\//, 'Cada árvore deve ter ligação de referência HTTPS');
+  }
+});
+
+test('Os cartões de cogumelos não apresentam imagens sem validação e remetem para fichas técnicas', () => {
+  const start = html.indexOf('<section id="cogumelos"');
+  const end = html.indexOf('<section id="pomar"', start);
+  const section = html.slice(start, end);
+  const cards = [...section.matchAll(/<article class="mushroom-card">([\\s\\S]*?)<\\/article>/g)].map(match => match[1]);
+  assert.equal(cards.length, 8, 'Devem existir oito fichas de cogumelos');
+  for (const card of cards) {
+    assert.ok(!/<img\\b/i.test(card), 'Não devem ser usadas fotografias sem identificação/validação micológica');
+    assert.match(card, /href="https:\\/\\/lagoas\\.cm-pontedelima\\.pt\\/[^"]+guia_colector_cogumelos\\.pdf#page=\\d+"/,
+      'Cada ficha deve ligar à página correspondente do guia municipal');
+  }
+});
