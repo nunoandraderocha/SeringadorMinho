@@ -150,6 +150,17 @@ test('A secção de cogumelos inclui espécies regionais, guia municipal e aviso
   assert.ok(html.includes('consumo-de-cogumelos-silvestres'));
 });
 
+test('O guia de cogumelos inclui caracteres de identificação e alertas de confusão por espécie', () => {
+  for (const clue of ['látex alaranjado','retículo','escamas castanhas','pregas grossas','dentes/agulhões','forma de funil','alvéolos e cristas','tonalidade violeta']) {
+    assert.ok(html.toLowerCase().includes(clue.toLowerCase()), 'Falta a característica: ' + clue);
+  }
+  for (const warning of ['Gyromitra','Cortinarius','volva','não são um teste universal','fotografia, numa aplicação','CIAV','rabdomiólise']) {
+    assert.ok(html.includes(warning), 'Falta o alerta: ' + warning);
+  }
+  assert.ok(html.includes('mushroom-guide-note'));
+  assert.ok(html.includes('mushroom-risk'));
+});
+
 test('O guia descreve os rios Lima, Coura, Estorãos, Vez, Cabreiro e Ázere', () => {
   for (const name of ['Rio Lima','Rio Coura','Rio Estorãos','Rio Vez','Rio Cabreiro','Rio Ázere']) {
     assert.ok(html.includes('<h4>' + name + '</h4>'), 'Falta o rio ' + name);
