@@ -219,7 +219,7 @@ body{overflow-x:hidden}
    <article class="fish-card"><img loading="lazy" src="https://pescaportugal.pt/__l5e/assets-v1/15f0f52e-f2b2-422e-aa3e-05c12cc48b38/boga.webp" alt="Boga-comum"><div class="fish-copy"><h3>Boga-comum</h3><p><i>Pseudochondrostoma polylepis</i></p><p>Peixe autóctone de cardume, associado a águas correntes.</p><p><b>Época geral:</b> 1 jan. a 15 mar. e 15 jun. a 31 dez. · mínimo 15 cm.</p><p><a href="https://pescaportugal.pt/especies" target="_blank" rel="noopener">Fotografia / fonte ↗</a></p></div></article>
    <article class="fish-card"><img loading="lazy" src="https://www.fischlexikon.eu/images/fischlexikon/galerie/squalius-carolitertii-01.jpg" alt="Escalo-do-norte"><div class="fish-copy"><h3>Escalo-do-norte</h3><p><i>Squalius carolitertii</i></p><p>Peixe de rios e ribeiros do noroeste ibérico.</p><p><b>Época geral:</b> 1 jan. a 15 mar. e 15 jun. a 31 dez. · mínimo 12 cm.</p><p><a href="https://www.fischlexikon.eu/fischlexikon/fische-suchen.php?fisch_id=0000002655" target="_blank" rel="noopener">Fotografia / fonte ↗</a></p></div></article>
   </div>
-  <p class="muted" style="font-size:11px;margin-top:14px">Na bacia do Lima também ocorrem panjorca, esgana-gata, enguia, lampreia-marinha, sável e salmão. A presença no rio não significa autorização para captura: a enguia, a truta-marisca e o salmão não são permitidos na pesca lúdica; lampreia e sável têm regimes próprios de pesca profissional e conservação. Devolve imediatamente espécies cuja captura lúdica não esteja autorizada.</p>
+  <p class="muted" style="font-size:11px;margin-top:14px">Na bacia do Lima também ocorrem panjorca, esgana-gata, enguia, lampreia-marinha, sável e salmão. A presença no rio não significa autorização para captura: enguia, truta-marisca, salmão, lampreia-marinha e sável não são espécies de captura lúdica autorizada; lampreia e sável têm regimes profissionais próprios. Devolve imediatamente espécies cuja captura lúdica não esteja autorizada.</p>
  </div>
  <div class="panel" style="margin-top:18px">
   <h3>Regulamento local · Rio Estorãos (Ponte de Lima)</h3>
@@ -396,6 +396,7 @@ function regionalFestivalEvents(year,month,day){
  add(date(7,29),'São João d’Arga','Caminha','28–29 de agosto');
  add(date(8,7),'Nossa Senhora da Peneda','Gavieira · Arcos de Valdevez','romaria de 1 a 8 de setembro');
  add(date(8,1+((5-new Date(year,8,1).getDay()+7)%7)),'Nossa Senhora dos Remédios','Fontão · Ponte de Lima','primeiro fim de semana de setembro; confirmar');
+ add(date(8,1+((6-new Date(year,8,1).getDay()+7)%7)),'Nossa Senhora dos Remédios','Fontão · Ponte de Lima','primeiro fim de semana de setembro; confirmar');
  const secondSaturday= date(8,nthWeekdayOfMonth(year,8,6,2));
  add(secondSaturday,'Nossa Senhora da Bonança','Vila Praia de Âncora · Caminha','segundo fim de semana de setembro');
  const feiraStart=date(8,nthWeekdayOfMonth(year,8,5,2));
@@ -535,8 +536,9 @@ function renderFishingCalendar(){
  const rows=months.map((month,i)=>{
   const trout=i>=2&&i<=6;
   const cyprinids=(i<=2)||(i>=5);
-  const cell=(open)=>'<td class="'+(open?'open':'closed')+'">'+(open?'Aberta':'Defeso')+'</td>';
-  return '<tr><th>'+month+'</th>'+cell(trout)+cell(cyprinids)+cell(cyprinids)+cell(cyprinids)+'</tr>';
+  const cell=(label,open)=>'<td class="'+(open?'open':'closed')+'">'+label+'</td>';
+  const cyLabel=i===2?'1–15':i===5?'15–30':(cyprinids?'Aberta':'Defeso');
+  return '<tr><th>'+month+'</th>'+cell(trout?'Aberta':'Defeso',trout)+cell(cyLabel,cyprinids)+cell(cyLabel,cyprinids)+cell(cyLabel,cyprinids)+'</tr>';
  }).join('');
  tbody.innerHTML=rows;
 }
