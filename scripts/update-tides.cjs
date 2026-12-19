@@ -77,10 +77,12 @@ async function main() {
     updatedAt: new Date().toISOString(),
     events
   };
-  const target = path.join(__dirname, '..', 'data', 'mares.json');
+  const archive = process.argv.includes('--archive');
+  const targetName = archive ? `mares-${year}.json` : 'mares.json';
+  const target = path.join(__dirname, '..', 'data', targetName);
   await fs.mkdir(path.dirname(target), { recursive: true });
   await fs.writeFile(target, JSON.stringify(output, null, 2) + '\n');
-  console.log(`Guardados ${events.length} eventos de maré para ${year}.`);
+  console.log(`Guardados ${events.length} eventos de maré para ${year} em ${targetName}.`);
 }
 
 module.exports = { parseTides };
