@@ -4,6 +4,8 @@ Almanaque familiar e agrícola para o quintal em Ponte de Lima.
 
 ## Conteúdo
 - Calendário mensal interativo de 2026 e 2027
+- Calendário extensível por ano, com seleção automática do ano seguinte
+- Pré-carregamento anual das marés do ano seguinte, em agosto, via GitHub Actions
 - Fases da Lua com horas de Portugal continental
 - Trabalhos sazonais no quintal e pomar
 - Notas para as árvores e plantas da família
@@ -13,7 +15,7 @@ Almanaque familiar e agrícola para o quintal em Ponte de Lima.
 - Impressão / guardar em PDF
 
 ## Publicação
-O site é estático e está preparado para GitHub Pages através do workflow em `.github/workflows/pages.yml`.
+O site é estático e está preparado para GitHub Pages através do workflow em `.github/workflows/pages.yml`. O workflow `.github/workflows/update-data.yml` atualiza a meteorologia diariamente e prepara, a 1 de agosto, o ficheiro anual de marés do ano seguinte (`data/mares-AAAA.json`), sem substituir os dados do ano em curso.
 
 URL prevista: https://nunoandraderocha.github.io/SeringadorMinho/
 
