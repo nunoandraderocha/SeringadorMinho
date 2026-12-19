@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'scripts/**'
+      - 'tests/**'
       - '.github/workflows/update-data.yml'
   schedule:
     - cron: '15 6 * * *'
