@@ -88,14 +88,26 @@ test('A navegação mensal atravessa corretamente a mudança de ano', () => {
 
 test('Os botões dos meses não substituem os controlos de seleção do ano', () => {
   assert.ok(script.includes("document.querySelectorAll('#monthstrip .monthbtn')"));
-  assert.ok(script.includes("document.querySelectorAll('#yearstrip [data-year]').forEach(b=>b.onclick"));
+  assert.ok(script.includes("strip.querySelectorAll('[data-year]').forEach"));
   assert.ok(!script.includes("document.querySelectorAll('.monthbtn').forEach"));
 });
 
-test('Os botões de ano têm valores numéricos válidos e o seletor só aceita 2026 e 2027', () => {
-  assert.ok(html.includes('data-year="2026"') && html.includes('data-year="2027"'));
-  assert.ok(script.includes("const year=Number(b.dataset.year)"));
-  assert.ok(script.includes("if(year===2026||year===2027)"));
+test('O seletor de anos é gerado dinamicamente e inclui o ano seguinte', () => {
+  assert.ok(html.includes('id="yearstrip"'));
+  assert.ok(script.includes('function renderYearStrip()'));
+  assert.ok(script.includes('const lastYear=Math.max(2027,yearNow+1)'));
+  assert.ok(script.includes('const year=Number(b.dataset.year)'));
+});
+
+test('O calendário assinala São Brás, Nossa Senhora das Dores e a Batalha de São Mamede', () => {
+  assert.ok(script.includes("['3 fev','São Brás']"));
+  assert.ok(script.includes("add(date(8,20),'Nossa Senhora das Dores','Ponte de Lima'"));
+  assert.ok(script.includes("add(date(5,24),'Batalha de São Mamede · feriado municipal','Guimarães'"));
+});
+
+test('O carregamento anual de marés prefere o ficheiro específico do ano', () => {
+  assert.ok(script.includes("fetch('data/mares-'+year+'.json'"));
+  assert.ok(script.includes("const archive = process.argv.includes('--archive')"));
 });
 
 test('A página inclui um calendário de pesca com espécies, fotografias e fontes oficiais', () => {
