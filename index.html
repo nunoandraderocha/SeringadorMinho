@@ -106,6 +106,15 @@ body{overflow-x:hidden}
 
 /* Pesca e romarias */
 .fish-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.shellfish-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.shellfish-card,.river-card{border:1px solid var(--line);border-radius:12px;padding:13px;background:#fff}
+.shellfish-card h4,.river-card h4{margin:0 0 5px;color:var(--green);font:700 16px 'Playfair Display',serif}
+.shellfish-card p,.river-card p{font-size:12px;line-height:1.5;color:var(--muted);margin:5px 0}
+.river-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:14px}
+.river-meta{font-size:10px!important;text-transform:uppercase;letter-spacing:.04em;font-weight:700;color:var(--green)!important}
+.river-card a{font-size:11px;font-weight:700;color:var(--green);text-decoration:none}
+@media(max-width:700px){.shellfish-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.river-grid{grid-template-columns:1fr}}
+
 .fish-card{display:grid;grid-template-columns:150px 1fr;gap:14px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
 .fish-card img{width:100%;height:100%;min-height:150px;object-fit:cover;background:#e6eee8}
 .fish-copy{padding:13px 13px 13px 0}.fish-copy h3{margin:0 0 5px;font:700 18px 'Playfair Display',serif;color:var(--green)}
@@ -206,7 +215,7 @@ body{overflow-x:hidden}
   <p class="cropdetails">Verde = época geralmente aberta; vermelho = defeso. Confirma sempre o edital do troço onde pretendes pescar.</p>
   <div style="overflow-x:auto">
    <table class="fishing-table" id="fishingCalendar">
-    <thead><tr><th>Mês</th><th>Truta</th><th>Barbo</th><th>Boga</th><th>Escalo</th></tr></thead>
+    <thead><tr><th>Mês</th><th>Truta-de-rio*</th><th>Barbo</th><th>Boga</th><th>Escalo</th><th>Carpa</th><th>Tenca</th><th>Truta-arco-íris</th></tr></thead>
     <tbody></tbody>
    </table>
   </div>
@@ -219,7 +228,52 @@ body{overflow-x:hidden}
    <article class="fish-card"><img loading="lazy" src="https://pescaportugal.pt/__l5e/assets-v1/15f0f52e-f2b2-422e-aa3e-05c12cc48b38/boga.webp" alt="Boga-comum"><div class="fish-copy"><h3>Boga-comum</h3><p><i>Pseudochondrostoma polylepis</i></p><p>Peixe autóctone de cardume, associado a águas correntes.</p><p><b>Época geral:</b> 1 jan. a 15 mar. e 15 jun. a 31 dez. · mínimo 15 cm.</p><p><a href="https://pescaportugal.pt/especies" target="_blank" rel="noopener">Fotografia / fonte ↗</a></p></div></article>
    <article class="fish-card"><img loading="lazy" src="https://www.fischlexikon.eu/images/fischlexikon/galerie/squalius-carolitertii-01.jpg" alt="Escalo-do-norte"><div class="fish-copy"><h3>Escalo-do-norte</h3><p><i>Squalius carolitertii</i></p><p>Peixe de rios e ribeiros do noroeste ibérico.</p><p><b>Época geral:</b> 1 jan. a 15 mar. e 15 jun. a 31 dez. · mínimo 12 cm.</p><p><a href="https://www.fischlexikon.eu/fischlexikon/fische-suchen.php?fisch_id=0000002655" target="_blank" rel="noopener">Fotografia / fonte ↗</a></p></div></article>
   </div>
-  <p class="muted" style="font-size:11px;margin-top:14px">Na bacia do Lima também ocorrem panjorca, esgana-gata, enguia, lampreia-marinha, sável e salmão. A presença no rio não significa autorização para captura: enguia, truta-marisca, salmão, lampreia-marinha e sável não são espécies de captura lúdica autorizada; lampreia e sável têm regimes profissionais próprios. Devolve imediatamente espécies cuja captura lúdica não esteja autorizada.</p>
+  <p class="muted" style="font-size:11px;margin-top:14px">Na bacia do Lima e nos seus afluentes há registos de outras espécies, mas a presença varia de rio para rio e não significa autorização para captura. Consulta a tabela de espécies e o ICNF antes de qualquer saída.</p>
+  <h3 style="margin-top:22px">Outros peixes da bacia do Lima</h3>
+  <div style="overflow-x:auto"><table class="fishing-table"><thead><tr><th>Espécie</th><th>Nome científico</th><th>Interesse / estatuto</th></tr></thead><tbody>
+   <tr><td>Panjorca</td><td><i>Achondrostoma arcasii</i></td><td>Peixe autóctone de pequenos cursos de água; importante para conservação. Não assumir captura autorizada.</td></tr>
+   <tr><td>Esgana-gata</td><td><i>Gasterosteus aculeatus</i></td><td>Pequeno peixe observado na área das Lagoas de Bertiandos e rio Estorãos.</td></tr>
+   <tr><td>Muge / tainha</td><td><i>Chelon</i> spp. / Mugilidae</td><td>Associado sobretudo aos troços estuarinos e de água salobra.</td></tr>
+   <tr><td>Sável</td><td><i>Alosa alosa</i></td><td>Migrador anádromo; espécie com estatuto de conservação. Não é pesca lúdica autorizada.</td></tr>
+   <tr><td>Savelha</td><td><i>Alosa fallax</i></td><td>Migrador anádromo, utiliza o estuário e os rios como corredor.</td></tr>
+   <tr><td>Lampreia-marinha</td><td><i>Petromyzon marinus</i></td><td>Migradora; tem regime próprio e não é espécie de pesca lúdica.</td></tr>
+   <tr><td>Salmão-do-Atlântico</td><td><i>Salmo salar</i></td><td>Migrador raro e prioritário para conservação; captura lúdica proibida.</td></tr>
+   <tr><td>Enguia-europeia</td><td><i>Anguilla anguilla</i></td><td>Migradora catádroma e ameaçada; captura lúdica proibida.</td></tr>
+   <tr><td>Bordalo e ruivaco</td><td><i>Squalius</i> / <i>Achondrostoma</i> spp.</td><td>Pequenos ciprinídeos; algumas espécies têm devolução obrigatória segundo o ICNF.</td></tr>
+  </tbody></table></div>
+  <p class="muted" style="font-size:11px;margin-top:10px">A lista reúne registos da bacia e não afirma que todas estas espécies ocorram em todos os troços. O ICNF determina quais podem ser pescadas, quais devem ser devolvidas e quais têm captura proibida.</p>
+ </div>
+ <div class="panel" style="margin-top:18px">
+  <h3>Bivalves do estuário do Lima</h3>
+  <p class="cropdetails">Os bivalves não fazem parte do calendário de pesca em águas interiores. São moluscos do estuário, sujeitos a classificação sanitária, licenciamento e interdições temporárias próprias.</p>
+  <div class="shellfish-grid">
+   <article class="shellfish-card"><h4>Mexilhão</h4><p><i>Mytilus</i> spp.</p><p>Registado em bancos naturais no estuário do Lima. Vive fixo a substratos duros, pontões e rocha.</p></article>
+   <article class="shellfish-card"><h4>Berbigão</h4><p><i>Cerastoderma edule</i></p><p>Bivalve de fundos arenosos e lodosos; consta da classificação oficial do estuário.</p></article>
+   <article class="shellfish-card"><h4>Amêijoa-boa</h4><p><i>Ruditapes decussatus</i></p><p>Espécie identificada na zona de produção estuarina do Lima.</p></article>
+   <article class="shellfish-card"><h4>Amêijoa-macha</h4><p><i>Venerupis corrugata</i></p><p>Também incluída na classificação oficial para o estuário do Lima.</p></article>
+   <article class="shellfish-card"><h4>Ostra-portuguesa</h4><p><i>Ostrea edulis</i></p><p>Espécie nativa referida na classificação da zona estuarina.</p></article>
+   <article class="shellfish-card"><h4>Ostra-japonesa / gigante</h4><p><i>Magallana gigas</i> (sin. <i>Crassostrea gigas</i>)</p><p>Espécie não nativa incluída na classificação oficial; não confundir ocorrência com origem autóctone.</p></article>
+   <article class="shellfish-card"><h4>Amêijoa-relógio</h4><p><i>Dosinia exoleta</i></p><p>Referida como ocorrência ocasional em listagens anteriores do estuário.</p></article>
+   <article class="shellfish-card"><h4>Amêijoa-branca</h4><p><i>Spisula solida</i></p><p>Também assinalada como ocorrência ocasional em listagens de espécies.</p></article>
+  </div>
+  <p class="muted" style="font-size:11px;margin-top:12px"><b>Segurança alimentar:</b> a classificação da zona de produção não significa que a apanha esteja sempre aberta nem que os bivalves possam ser consumidos diretamente. As zonas podem ser encerradas por biotoxinas marinhas ou contaminação. Confirma sempre o estado atualizado junto da DGAV antes de apanhar ou consumir.</p>
+  <a class="romaria-link" href="https://diariodarepublica.pt/dr/detalhe/deliberacao/617-a-2026-1126675667" target="_blank" rel="noopener">Classificação oficial das zonas de produção · 2026 ↗</a>
+  <a class="romaria-link" href="https://www.ipma.pt/pt/pescas/bivalves/" target="_blank" rel="noopener">IPMA · informação sobre bivalves ↗</a>
+ </div>
+ <div class="panel" style="margin-top:18px">
+  <h3>Rios e ribeiros do Alto Minho</h3>
+  <p class="cropdetails">Um guia rápido para distinguir os grandes rios da região, os afluentes da bacia do Lima e os seus habitats. A presença de uma espécie num rio não significa que esteja presente em todos os troços ou que a pesca seja permitida.</p>
+  <div class="river-grid">
+   <article class="river-card"><h4>Rio Lima</h4><p class="river-meta">Rio principal · Galiza → Ponte de Lima → Viana do Castelo</p><p>Nasce na serra de São Mamede, na Galiza, percorre cerca de 108 km e entra em Portugal antes de atravessar o vale de Ponte da Barca e Ponte de Lima. A jusante, o vale abre-se, surgem ínsuas e sente-se progressivamente a influência das marés até ao estuário de Viana do Castelo.</p><p><b>Peixes:</b> boga, barbo, escalo, panjorca e espécies migradoras como sável, savelha, lampreia-marinha e, raramente, salmão. O estuário acolhe também peixes de água salobra.</p><a href="https://www.visitepontedelima.pt/pt/ponte-de-lima/rio-lima/" target="_blank" rel="noopener">Conhecer o rio Lima ↗</a></article>
+   <article class="river-card"><h4>Rio Coura</h4><p class="river-meta">Bacia do Minho · Paredes de Coura, Vila Nova de Cerveira e Caminha</p><p>Nasce na zona serrana de Paredes de Coura, entre a Boalhosa e o Corno de Bico, e percorre cerca de 47 km até desaguar no estuário do Minho, em Caminha. O vale combina cabeceiras de água fria, áreas agrícolas e troços de planície estuarina.</p><p><b>Nota:</b> pertence à bacia do Minho, não à do Lima. O seu estuário integra habitats de sapal, lodo e bancos de areia de grande importância para aves aquáticas.</p><a href="https://www.icnf.pt/api/file/doc/b577e81c8fc4a9cf" target="_blank" rel="noopener">ICNF · Estuários do Minho e Coura ↗</a></article>
+   <article class="river-card"><h4>Rio Estorãos</h4><p class="river-meta">Afluente da margem direita do Lima · Ponte de Lima</p><p>Nasce na serra do Formigoso, a cerca de 325 m de altitude, e percorre aproximadamente 14 km. Atravessa a paisagem das Lagoas de Bertiandos e São Pedro d’Arcos, onde alimenta habitats húmidos e galerias de amieiros, salgueiros e freixos.</p><p><b>Peixes referidos:</b> panjorca, esgana-gata e boga-comum; também é corredor para truta e espécies migradoras. Há troços com restrições e zonas de proteção onde a pesca é proibida.</p><a href="https://www.visitepontedelima.pt/pt/turismo/percurso-do-rio/" target="_blank" rel="noopener">Percurso do Rio Estorãos ↗</a></article>
+   <article class="river-card"><h4>Rio Vez</h4><p class="river-meta">Afluente principal da margem direita do Lima · Arcos de Valdevez</p><p>Nasce na serra da Peneda, atravessa vales encaixados e a paisagem de Sistelo, passa pela vila de Arcos de Valdevez e desagua no Lima. Tem cerca de 39 km e recebe afluentes importantes como os rios Ázere e Cabreiro.</p><p><b>Peixes:</b> truta, boga, barbo e escalo; a bacia é também relevante para migradores. O ICNF prevê uma época específica de truta no Vez, diferente da regra geral.</p><a href="https://www.altominho.pt/pt/visitar/o-que-ver/rio-vez/" target="_blank" rel="noopener">Alto Minho · Rio Vez ↗</a></article>
+   <article class="river-card"><h4>Rio Cabreiro</h4><p class="river-meta">Afluente da margem esquerda do Vez · Arcos de Valdevez</p><p>Curso de água de montanha com cerca de 13,8 km e uma bacia de aproximadamente 34,8 km². Desagua no Vez e conserva uma paisagem rural marcada por pontes antigas, açudes e troços de corrente rápida.</p><p><b>Habitat:</b> águas frias e oxigenadas, adequadas a espécies de corrente, embora a ocorrência e o estatuto de pesca devam ser confirmados por troço.</p><a href="https://www.cmav.pt/" target="_blank" rel="noopener">Município de Arcos de Valdevez ↗</a></article>
+   <article class="river-card"><h4>Rio Ázere</h4><p class="river-meta">Afluente da margem esquerda do Vez · Arcos de Valdevez</p><p>Com cerca de 13 km de extensão e uma bacia de aproximadamente 52 km², junta-se ao Vez na zona de Arcos de Valdevez. A sua bacia serrana e os pequenos afluentes contribuem para a diversidade de habitats fluviais do vale.</p><p><b>Habitat:</b> troços de água corrente e zonas de abrigo; integra a rede de linhas de água importantes para a conectividade ecológica do Vez.</p><a href="https://www.cmav.pt/" target="_blank" rel="noopener">Município de Arcos de Valdevez ↗</a></article>
+  </div>
+  <p class="muted" style="font-size:11px;margin-top:12px"><b>Sobre “Trancoura”:</b> não encontrei confirmação cartográfica de um rio com esta designação. Pode ser uma referência local ou uma gralha por “Trancoso”, que é um afluente do rio Minho, e não do Lima. Deixei essa entrada pendente para não inventar uma ligação hidrográfica.</p>
+  <a class="romaria-link" href="https://www.altominho.pt/pt/sobre/recursos-naturais/" target="_blank" rel="noopener">Rede hidrográfica do Alto Minho ↗</a>
+  <a class="romaria-link" href="https://icnf.pt/pesca/pescaludicaedesportiva/calendarios" target="_blank" rel="noopener">ICNF · épocas e exceções de pesca ↗</a>
  </div>
  <div class="panel" style="margin-top:18px">
   <h3>Regulamento local · Rio Estorãos (Ponte de Lima)</h3>
@@ -543,7 +597,7 @@ function renderFishingCalendar(){
   const cyprinids=(i<=2)||(i>=5);
   const cell=(label,open)=>'<td class="'+(open?'open':'closed')+'">'+label+'</td>';
   const cyLabel=i===2?'1–15 aberta · resto defeso':i===5?'1–14 defeso · 15–fim aberta':(cyprinids?'Aberta':'Defeso');
-  return '<tr><th>'+month+'</th>'+cell(trout?'Aberta':'Defeso',trout)+cell(cyLabel,cyprinids)+cell(cyLabel,cyprinids)+cell(cyLabel,cyprinids)+'</tr>';
+  return '<tr><th>'+month+'</th>'+cell(trout?'Aberta':'Defeso',trout)+cell(cyLabel,cyprinids)+cell(cyLabel,cyprinids)+cell(cyLabel,cyprinids)+cell('Aberta todo o ano',true)+cell('Aberta todo o ano',true)+cell('Aberta todo o ano',true)+'</tr>';
  }).join('');
  tbody.innerHTML=rows;
 }
