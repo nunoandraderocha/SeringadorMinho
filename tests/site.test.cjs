@@ -97,3 +97,25 @@ test('Os botões de ano têm valores numéricos válidos e o seletor só aceita 
   assert.ok(script.includes("const year=Number(b.dataset.year)"));
   assert.ok(script.includes("if(year===2026||year===2027)"));
 });
+
+test('A página inclui um calendário de pesca com espécies, fotografias e fontes oficiais', () => {
+  assert.ok(html.includes('data-tab="pesca"'));
+  assert.ok(html.includes('id="pesca"'));
+  assert.ok(html.includes('id="fishingCalendar"'));
+  for (const species of ['Truta-de-rio','Barbo-comum','Boga-comum','Escalo-do-norte']) {
+    assert.ok(html.includes(species), 'Falta a espécie ' + species);
+  }
+  assert.ok(html.includes('f9bdc28c05033f8a'), 'Falta o edital ICNF do Rio Estorãos');
+  assert.ok(html.includes('icnf.pt/pesca/pescaludicaedesportiva/calendarios'));
+  assert.ok(script.includes('function renderFishingCalendar()'));
+});
+
+test('As romarias regionais assinalam dias próprios no calendário principal', () => {
+  assert.ok(script.includes('function regionalFestivalEvents(year,month,day)'));
+  for (const name of ['Festa das Cruzes','Senhor do Socorro','São João d’Arga','Nossa Senhora das Neves','Nossa Senhora dos Remédios','Senhor do Cruzeiro e das Necessidades','Nossa Senhora da Encarnação','Feiras Novas']) {
+    assert.ok(script.includes(name), 'Falta a romaria ' + name);
+  }
+  assert.ok(script.includes("isRomaria?'romaria '"));
+  assert.ok(html.includes('Agenda do Município de Ponte de Lima'));
+  assert.ok(html.includes('altominho.pt/pt/viver/santuarios-e-romarias/'));
+});
