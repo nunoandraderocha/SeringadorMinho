@@ -135,7 +135,7 @@ test('O guia distingue bivalves do estuário do calendário de pesca interior', 
     assert.ok(html.includes(name), 'Falta o bivalve ' + name);
   }
   assert.ok(html.includes('class="shellfish-grid"'));
-  assert.ok(html.includes('classificação sanitária'));
+  assert.ok(html.includes('classificação oficial'));
   assert.ok(html.includes('DGAV'));
 });
 
