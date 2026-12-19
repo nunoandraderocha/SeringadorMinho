@@ -161,20 +161,30 @@ test('O guia de cogumelos inclui caracteres de identificação e alertas de conf
   assert.ok(html.includes('mushroom-risk'));
 });
 
-test('A intoxicação está integrada na aba de cogumelos e a colheita segura mantém aba própria', () => {
-  assert.ok(html.includes('data-tab="cogumelos-alertas">Cogumelos</button>'));
-  assert.ok(html.includes('<section id="cogumelos-alertas" class="section">'));
-  assert.ok(html.includes('data-tab="colheita-segura"'));
-  assert.ok(html.includes('<section id="colheita-segura" class="section">'));
-  assert.ok(!html.includes('data-tab="intoxicacao"'), 'A intoxicação não deve ter uma aba independente');
-  const mushroomsStart = html.indexOf('<section id="cogumelos-alertas"');
-  const mushroomsEnd = html.indexOf('</section>', mushroomsStart);
-  assert.ok(html.indexOf('Suspeita de intoxicação por cogumelos', mushroomsStart) < mushroomsEnd,
-    'O painel de intoxicação deve estar dentro da secção de cogumelos');
+test('Todas as áreas de micologia estão reunidas numa única aba Cogumelos', () => {
+  assert.ok(html.includes('data-tab="cogumelos">Cogumelos</button>'));
+  assert.ok(html.includes('<section id="cogumelos" class="section">'));
+  assert.ok(!html.includes('data-tab="cogumelos-alertas"'));
+  assert.ok(!html.includes('data-tab="colheita-segura"'));
+  assert.ok(!html.includes('data-tab="intoxicacao"'));
+  const mushroomStart = html.indexOf('<section id="cogumelos"');
+  const mushroomEnd = html.indexOf('<section id="pomar"', mushroomStart);
+  const mushroomSection = html.slice(mushroomStart, mushroomEnd);
+  for (const content of [
+    'Cogumelos silvestres e míscaros do Minho',
+    'Sinais de alerta na identificação',
+    'Regras para uma colheita segura',
+    'Suspeita de intoxicação por cogumelos',
+    'CIAV do INEM',
+    'Tricholoma equestre'
+  ]) {
+    assert.ok(mushroomSection.includes(content), 'Falta na aba Cogumelos: ' + content);
+  }
+  const fishingStart = html.indexOf('<section id="pesca"');
+  const mushroomTabStart = html.indexOf('<section id="cogumelos"');
+  assert.ok(!html.slice(fishingStart, mushroomTabStart).includes('Cogumelos silvestres e míscaros'),
+    'As fichas de cogumelos não devem permanecer na aba Pesca');
   assert.equal((html.match(/<section id="pesca"/g)||[]).length,1,'A secção de pesca não deve ficar duplicada');
-  assert.ok(html.includes('CIAV do INEM'));
-  assert.ok(html.includes('Sinais de alerta — parar e não colher'));
-  assert.ok(html.includes('Regras para uma colheita segura'));
 });
 
 test('O guia descreve os rios Lima, Coura, Estorãos, Vez, Cabreiro e Ázere', () => {
