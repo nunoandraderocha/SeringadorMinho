@@ -139,6 +139,17 @@ test('O guia distingue bivalves do estuário do calendário de pesca interior', 
   assert.ok(html.includes('DGAV'));
 });
 
+test('A secção de cogumelos inclui espécies regionais, guia municipal e avisos de segurança', () => {
+  for (const name of ['Lactarius deliciosus','Boletus edulis','Macrolepiota procera','Cantharellus cibarius','Hydnum repandum','Craterellus cornucopioides','Morchella esculenta','Lepista nuda']) {
+    assert.ok(html.includes(name), 'Falta a espécie ' + name);
+  }
+  assert.ok(html.includes('mushroom-grid'));
+  assert.ok(html.includes('Tricholoma equestre'));
+  assert.ok(html.includes('rabdomiólise'));
+  assert.ok(html.includes('guia_colector_cogumelos.pdf'));
+  assert.ok(html.includes('consumo-de-cogumelos-silvestres'));
+});
+
 test('O guia descreve os rios Lima, Coura, Estorãos, Vez, Cabreiro e Ázere', () => {
   for (const name of ['Rio Lima','Rio Coura','Rio Estorãos','Rio Vez','Rio Cabreiro','Rio Ázere']) {
     assert.ok(html.includes('<h4>' + name + '</h4>'), 'Falta o rio ' + name);
