@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 
 const html = fs.readFileSync('index.html', 'utf8');
+const tideScript = fs.readFileSync('scripts/update-tides.cjs', 'utf8');
 const scriptStart = html.indexOf('<script>');
 const scriptEnd = html.lastIndexOf('</script>');
 assert.ok(scriptStart >= 0 && scriptEnd > scriptStart, 'A página deve conter o script principal');
@@ -107,7 +108,7 @@ test('O calendário assinala São Brás, Nossa Senhora das Dores e a Batalha de 
 
 test('O carregamento anual de marés prefere o ficheiro específico do ano', () => {
   assert.ok(script.includes("fetch('data/mares-'+year+'.json'"));
-  assert.ok(script.includes("const archive = process.argv.includes('--archive')"));
+  assert.ok(tideScript.includes("const archive = process.argv.includes('--archive')"));
 });
 
 test('A página inclui um calendário de pesca com espécies, fotografias e fontes oficiais', () => {
