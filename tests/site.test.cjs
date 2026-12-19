@@ -161,6 +161,17 @@ test('O guia de cogumelos inclui caracteres de identificação e alertas de conf
   assert.ok(html.includes('mushroom-risk'));
 });
 
+test('A segurança dos cogumelos está separada em abas próprias', () => {
+  for (const id of ['cogumelos-alertas','colheita-segura','intoxicacao']) {
+    assert.ok(html.includes('data-tab="'+id+'"'), 'Falta a aba '+id);
+    assert.ok(html.includes('<section id="'+id+'" class="section">'), 'Falta a secção '+id);
+  }
+  assert.equal((html.match(/<section id="pesca"/g)||[]).length,1,'A secção de pesca não deve ficar duplicada');
+  assert.ok(html.includes('CIAV do INEM'));
+  assert.ok(html.includes('Sinais de alerta — parar e não colher'));
+  assert.ok(html.includes('Regras para uma colheita segura'));
+});
+
 test('O guia descreve os rios Lima, Coura, Estorãos, Vez, Cabreiro e Ázere', () => {
   for (const name of ['Rio Lima','Rio Coura','Rio Estorãos','Rio Vez','Rio Cabreiro','Rio Ázere']) {
     assert.ok(html.includes('<h4>' + name + '</h4>'), 'Falta o rio ' + name);
