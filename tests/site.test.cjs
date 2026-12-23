@@ -207,13 +207,13 @@ test('As romarias regionais assinalam dias próprios no calendário principal', 
 
 
 test('As imagens declaradas diretamente no HTML têm origem e texto alternativo', () => {
-  const imageTags = [...html.matchAll(/<img\\b[^>]*>/gi)].map(match => match[0]);
+  const imageTags = [...html.matchAll(/<img\b[^>]*>/gi)].map(match => match[0]);
   for (const tag of imageTags) {
-    const src = tag.match(/\\bsrc=["']([^"']+)["']/i);
-    const alt = tag.match(/\\balt=["']([^"']*)["']/i);
+    const src = tag.match(/\bsrc=["']([^"']+)["']/i);
+    const alt = tag.match(/\balt=["']([^"']*)["']/i);
     assert.ok(src && src[1].trim(), 'Cada imagem HTML deve ter src não vazio: ' + tag);
     assert.ok(alt && alt[1].trim(), 'Cada imagem HTML deve ter alt descritivo: ' + tag);
-    assert.match(src[1], /^https:\\/\\//, 'As imagens HTML devem usar HTTPS: ' + src[1]);
+    assert.match(src[1], /^https:\/\//, 'As imagens HTML devem usar HTTPS: ' + src[1]);
   }
 });
 
@@ -228,7 +228,7 @@ test('As fotografias do pomar são geradas com URL HTTPS, alt, lazy loading e at
   assert.ok(entries.length >= 10, 'O catálogo deve conter imagens para as árvores do pomar');
   for (const entry of entries) {
     assert.ok(entry[2].trim(), 'Cada árvore deve ter um ficheiro de imagem');
-    assert.match(entry[4], /^https:\\/\\//, 'Cada árvore deve ter ligação de referência HTTPS');
+    assert.match(entry[4], /^https:\/\//, 'Cada árvore deve ter ligação de referência HTTPS');
   }
 });
 
