@@ -213,7 +213,7 @@ test('As imagens declaradas diretamente no HTML têm origem e texto alternativo'
     const alt = tag.match(/\balt=["']([^"']*)["']/i);
     assert.ok(src && src[1].trim(), 'Cada imagem HTML deve ter src não vazio: ' + tag);
     assert.ok(alt && alt[1].trim(), 'Cada imagem HTML deve ter alt descritivo: ' + tag);
-    assert.match(src[1], /^https:\/\//, 'As imagens HTML devem usar HTTPS: ' + src[1]);
+    assert.ok(src[1].startsWith('https://'), 'As imagens HTML devem usar HTTPS: ' + src[1]);
   }
 });
 
