@@ -250,7 +250,6 @@ test('Os números de telefone são ligações de chamada tel:', () => {
   const phoneNumbers = [...html.matchAll(/(?:800\s?250\s?250|112)/g)].map(match => match[0].replace(/\s/g, ''));
   assert.ok(phoneNumbers.includes('800250250'), 'Deve existir o contacto do CIAV');
   assert.ok(phoneNumbers.includes('112'), 'Deve existir o contacto de emergência');
-  for (const number of ['800250250','112']) {
   const phoneLinks = [...html.matchAll(/<a\b[^>]*href=["']tel:(800250250|112)["'][^>]*>\s*(800\s*250\s*250|112)\s*<\/a>/gi)];
   assert.ok(phoneLinks.some(match => match[1] === '800250250'), 'O CIAV deve estar dentro de uma âncora tel:');
   assert.ok(phoneLinks.some(match => match[1] === '112'), 'O 112 deve estar dentro de uma âncora tel:');
