@@ -224,7 +224,7 @@ test('As fotografias do pomar são geradas com URL HTTPS, alt, lazy loading e at
   assert.ok(script.includes('Wikimedia Commons · autor e licença'));
   const visualBlock = script.slice(script.indexOf('const treeVisuals={'), script.indexOf("document.getElementById('trees').innerHTML"));
   assert.ok(visualBlock.length > 0, 'Deve existir um catálogo de imagens do pomar');
-  const entries = [...visualBlock.matchAll(/'([^']+)':\\['([^']+)',\\s*'([^']+)',\\s*'([^']+)'\\]/g)];
+  const entries = [...visualBlock.matchAll(/'([^']+)':\['([^']+)',\s*'([^']+)',\s*'([^']+)'\]/g)];
   assert.ok(entries.length >= 10, 'O catálogo deve conter imagens para as árvores do pomar');
   for (const entry of entries) {
     assert.ok(entry[2].trim(), 'Cada árvore deve ter um ficheiro de imagem');
@@ -236,23 +236,22 @@ test('Os cartões de cogumelos não apresentam imagens sem validação e remetem
   const start = html.indexOf('<section id="cogumelos"');
   const end = html.indexOf('<section id="pomar"', start);
   const section = html.slice(start, end);
-  const cards = [...section.matchAll(/<article class="mushroom-card">([\\s\\S]*?)<\\/article>/g)].map(match => match[1]);
+  const cards = [...section.matchAll(/<article class="mushroom-card">([\s\S]*?)<\/article>/g)].map(match => match[1]);
   assert.equal(cards.length, 8, 'Devem existir oito fichas de cogumelos');
   for (const card of cards) {
-    assert.ok(!/<img\\b/i.test(card), 'Não devem ser usadas fotografias sem identificação/validação micológica');
-    assert.match(card, /href="https:\\/\\/lagoas\\.cm-pontedelima\\.pt\\/[^"]+guia_colector_cogumelos\\.pdf#page=\\d+"/,
+    assert.ok(!/<img\b/i.test(card), 'Não devem ser usadas fotografias sem identificação/validação micológica');
+    assert.match(card, /href="https:\/\/lagoas\.cm-pontedelima\.pt\/[^"]+guia_colector_cogumelos\.pdf#page=\d+"/,
       'Cada ficha deve ligar à página correspondente do guia municipal');
   }
 });
 
 
 test('Os números de telefone são ligações de chamada tel:', () => {
-  const phoneNumbers = [...html.matchAll(/(?:800\\s?250\\s?250|112)/g)].map(match => match[0].replace(/\\s/g, ''));
+  const phoneNumbers = [...html.matchAll(/(?:800\s?250\s?250|112)/g)].map(match => match[0].replace(/\s/g, ''));
   assert.ok(phoneNumbers.includes('800250250'), 'Deve existir o contacto do CIAV');
   assert.ok(phoneNumbers.includes('112'), 'Deve existir o contacto de emergência');
   for (const number of ['800250250','112']) {
-    assert.match(html, new RegExp('<a\\\\b[^>]*href=["\\']tel:' + number + '["\\'][^>]*>\\\\s*' +
-      (number === '800250250' ? '800\\\\s*250\\\\s*250' : '112') + '\\\\s*</a>', 'i'),
-      'O número ' + number + ' deve estar dentro de uma âncora tel:');
-  }
+  const phoneLinks = [...html.matchAll(/<a\b[^>]*href=["']tel:(800250250|112)["'][^>]*>\s*(800\s*250\s*250|112)\s*<\/a>/gi)];
+  assert.ok(phoneLinks.some(match => match[1] === '800250250'), 'O CIAV deve estar dentro de uma âncora tel:');
+  assert.ok(phoneLinks.some(match => match[1] === '112'), 'O 112 deve estar dentro de uma âncora tel:');
 });
