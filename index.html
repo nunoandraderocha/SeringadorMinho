@@ -16,6 +16,17 @@
 .dailycopy p{font-size:14px;line-height:1.6;color:var(--muted)}
 .dailyart{min-height:260px;background:#dfe9dc;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .dailyart svg{width:100%;height:100%;max-height:330px}
+.daily-carousel{position:relative;width:100%;height:100%;min-height:300px;overflow:hidden;background:#dfe9dc}
+.daily-carousel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;transition:opacity .55s ease}
+.daily-carousel img.is-changing{opacity:.15}
+.daily-carousel-shade{position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(18,35,25,.78));pointer-events:none}
+.daily-carousel-caption{position:absolute;left:20px;right:20px;bottom:52px;color:white;text-shadow:0 1px 5px #17251d}
+.daily-carousel-caption span{display:block;font:700 22px 'Playfair Display',serif}
+.daily-carousel-caption small{display:block;margin-top:5px;font-size:10px;opacity:.9}
+.daily-carousel-controls{position:absolute;right:14px;bottom:12px;display:flex;align-items:center;gap:9px;color:white;font-size:11px}
+.daily-carousel-controls button{width:30px;height:30px;border:1px solid rgba(255,255,255,.7);border-radius:50%;background:rgba(20,40,28,.45);color:white;font-size:21px;line-height:1;cursor:pointer}
+.daily-carousel-controls button:focus-visible{outline:2px solid white;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.daily-carousel img{transition:none}}
 .todayfacts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
 .fact{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:15px}
 .fact small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;margin-bottom:6px}
@@ -146,7 +157,14 @@ body{overflow-x:hidden}
 <section id="hoje" class="section active">
 <div class="panel dailyhero">
  <div class="dailycopy"><div class="dailydate" id="todaydate">Hoje · Ponte de Lima</div><h2 id="todaytitle">O que pede o quintal hoje?</h2><p id="todayintro">O ritmo do dia, as tarefas da estação e os pequenos acontecimentos da família.</p><div id="todaytasks"></div></div>
- <div class="dailyart" role="img" aria-label="Ilustração de um quintal minhoto com pomar, canteiros e batata-doce"><svg viewBox="0 0 620 360" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#c5d9c4"/><stop offset="1" stop-color="#edf0d9"/></linearGradient><linearGradient id="soil" x2="0" y2="1"><stop stop-color="#a9784b"/><stop offset="1" stop-color="#704b34"/></linearGradient></defs><rect width="620" height="360" fill="url(#sky)"/><circle cx="500" cy="65" r="34" fill="#e8bd68"/><path d="M0 205 Q130 120 255 198 T620 178 V360 H0Z" fill="#78956c"/><path d="M0 240 Q160 170 310 234 T620 220 V360 H0Z" fill="#557b56"/><path d="M0 290 Q160 260 310 286 T620 275 V360 H0Z" fill="url(#soil)"/><g fill="#315b45"><path d="M80 224 Q52 175 91 146 Q128 166 112 224Z"/><path d="M112 218 Q130 158 173 162 Q181 205 130 232Z"/><path d="M68 218 Q28 190 44 159 Q84 162 95 212Z"/><path d="M455 211 Q420 157 460 124 Q504 151 486 215Z"/><path d="M489 210 Q512 145 552 157 Q565 198 510 223Z"/><path d="M445 205 Q404 184 418 151 Q457 156 472 203Z"/></g><g fill="#8d6949"><rect x="101" y="207" width="12" height="65" rx="4"/><rect x="470" y="199" width="12" height="73" rx="4"/></g><g fill="#d17d55"><circle cx="80" cy="179" r="7"/><circle cx="145" cy="187" r="7"/><circle cx="465" cy="164" r="7"/><circle cx="523" cy="183" r="7"/></g><path d="M70 300 Q160 267 270 301 T545 297" stroke="#d7b17a" stroke-width="5" fill="none"/><g stroke="#4b7448" stroke-width="5" fill="none" stroke-linecap="round"><path d="M180 294 Q160 258 190 230 Q210 258 180 294"/><path d="M210 297 Q235 260 265 267 Q252 294 210 297"/><path d="M255 299 Q245 267 277 245 Q291 277 255 299"/><path d="M320 299 Q300 267 330 248 Q347 275 320 299"/><path d="M365 300 Q382 263 412 269 Q400 296 365 300"/></g><g fill="#4d874f"><ellipse cx="187" cy="251" rx="19" ry="9" transform="rotate(-45 187 251)"/><ellipse cx="248" cy="275" rx="20" ry="9" transform="rotate(-20 248 275)"/><ellipse cx="328" cy="263" rx="19" ry="9" transform="rotate(-35 328 263)"/><ellipse cx="397" cy="279" rx="20" ry="9" transform="rotate(-15 397 279)"/></g><g fill="#d8a05b"><path d="M225 319 Q245 292 264 319 Q252 339 225 319Z"/><path d="M342 322 Q361 292 382 321 Q365 342 342 322Z"/></g><path d="M0 345 Q160 320 310 345 T620 337" stroke="#d8c29c" stroke-width="3" fill="none"/></svg></div>
+ <div class="dailyart">
+  <div class="daily-carousel" id="dailyCarousel" aria-label="Fotografias de culturas agrícolas e de Ponte de Lima">
+   <img id="dailyCarouselImage" src="https://commons.wikimedia.org/wiki/Special:FilePath/20230227_161110_Ipomoea_batatas_%27Beauregard%27.jpg?width=1000" alt="Raízes de batata-doce Beauregard de polpa laranja" loading="eager">
+   <div class="daily-carousel-shade"></div>
+   <div class="daily-carousel-caption"><span id="dailyCarouselTitle">Batata-doce Beauregard</span><small id="dailyCarouselCredit">Fotografia de referência · Wikimedia Commons</small></div>
+   <div class="daily-carousel-controls"><button type="button" id="dailyCarouselPrev" aria-label="Fotografia anterior">‹</button><span id="dailyCarouselCount" aria-live="polite">1 / 9</span><button type="button" id="dailyCarouselNext" aria-label="Fotografia seguinte">›</button></div>
+  </div>
+ </div>
 </div>
 <div class="todayfacts">
  <div class="fact"><small>Hoje na família</small><b id="todaybirthday">Sem aniversários hoje</b><p id="birthdayhint">Próximo aniversário a caminho.</p></div>
@@ -729,6 +747,48 @@ function renderWeatherWeek(){
 }
 
 const tideMore=document.getElementById("tideMore");if(tideMore){tideMore.addEventListener("click",()=>{const box=document.getElementById("tideEmbed"),expanded=box.classList.toggle("expanded");tideMore.setAttribute("aria-expanded",String(expanded));tideMore.textContent=expanded?"Ver menos ↑":"Ver mais marés ↓";});}
+
+// Carrossel de culturas e paisagens de Ponte de Lima: muda automaticamente a cada 6 segundos.
+(function initDailyCarousel(){
+ const image=document.getElementById('dailyCarouselImage');
+ const title=document.getElementById('dailyCarouselTitle');
+ const credit=document.getElementById('dailyCarouselCredit');
+ const count=document.getElementById('dailyCarouselCount');
+ const root=document.getElementById('dailyCarousel');
+ if(!image||!root)return;
+ const slides=[
+  {src:"https://commons.wikimedia.org/wiki/Special:FilePath/20230227_161110_Ipomoea_batatas_%27Beauregard%27.jpg?width=1000",title:"Batata-doce Beauregard",alt:"Raízes de batata-doce Beauregard de polpa laranja",credit:"Foto: Prosperosity · Wikimedia Commons · CC BY-SA"},
+  {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Purple_Sweet_Potato.jpg?width=1000",title:"Batata-doce de polpa roxa",alt:"Batata-doce de polpa roxa",credit:"Foto: Earth100 · Wikimedia Commons · CC BY-SA 3.0"},
+  {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Plant_of_pea.jpg?width=1000",title:"Ervilhas",alt:"Planta de ervilha no solo",credit:"Foto: M M Talha · Wikimedia Commons · CC BY-SA 4.0"},
+  {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Phaseolus_vulgaris%2C_the_common_green_bean.JPG?width=1000",title:"Feijão-verde",alt:"Feijão-verde comum",credit:"Foto: David Adam Kess · Wikimedia Commons · CC BY-SA 4.0"},
+  {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Leek.jpg?width=1000",title:"Alho-francês",alt:"Plantas de alho-francês",credit:"Wikimedia Commons · fotografia de referência"},
+  {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Apple_Orchard.jpg?width=1000",title:"Pomar de macieiras",alt:"Macieiras num pomar",credit:"Foto: Boothsift · Wikimedia Commons · CC BY-SA 4.0"},
+  {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Ponte_de_Lima_Bridge.jpg?width=1000",title:"Ponte e rio Lima",alt:"Ponte histórica de Ponte de Lima sobre o rio Lima",credit:"Foto: Alejandro Piñero Amerio · Wikimedia Commons · CC BY-SA 4.0"},
+  {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Ponte_de_Lima-River_from_the_bridge.JPG?width=1000",title:"O rio Lima",alt:"Vista do rio Lima a partir da ponte em Ponte de Lima",credit:"Foto: Joseolgon · Wikimedia Commons"},
+  {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Aerial_Ponte_de_Lima.jpg?width=1000",title:"Ponte de Lima vista do ar",alt:"Vista aérea de Ponte de Lima",credit:"Foto: Joseolgon · Wikimedia Commons"}
+ ];
+ let current=0,timer=null,paused=false;
+ slides.slice(1).forEach(slide=>{const preload=new Image();preload.src=slide.src;});
+ function show(index){
+  current=(index+slides.length)%slides.length;
+  const slide=slides[current];
+  image.classList.add('is-changing');
+  const next=new Image();next.onload=()=>{image.src=slide.src;image.alt=slide.alt;image.classList.remove('is-changing');};
+  next.onerror=()=>{image.classList.remove('is-changing');};
+  next.src=slide.src;
+  title.textContent=slide.title;credit.textContent=slide.credit;count.textContent=(current+1)+' / '+slides.length;
+ }
+ function stop(){if(timer){clearInterval(timer);timer=null;}}
+ function start(){stop();if(!paused&&!document.hidden&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>show(current+1),6000);}
+ root.addEventListener('mouseenter',()=>{paused=true;stop();});
+ root.addEventListener('mouseleave',()=>{paused=false;start();});
+ root.addEventListener('focusin',()=>{paused=true;stop();});
+ root.addEventListener('focusout',event=>{if(!root.contains(event.relatedTarget)){paused=false;start();}});
+ document.addEventListener('visibilitychange',start);
+ document.getElementById('dailyCarouselPrev').addEventListener('click',()=>{show(current-1);start();});
+ document.getElementById('dailyCarouselNext').addEventListener('click',()=>{show(current+1);start();});
+ start();
+})();
 
 updateHeroDateSeasonMoon();
 updateHeroWeather();
