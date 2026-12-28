@@ -159,7 +159,7 @@ body{overflow-x:hidden}
  <div class="dailycopy"><div class="dailydate" id="todaydate">Hoje · Ponte de Lima</div><h2 id="todaytitle">O que pede o quintal hoje?</h2><p id="todayintro">O ritmo do dia, as tarefas da estação e os pequenos acontecimentos da família.</p><div id="todaytasks"></div></div>
  <div class="dailyart">
   <div class="daily-carousel" id="dailyCarousel" aria-label="Fotografias de culturas agrícolas e de Ponte de Lima">
-   <img id="dailyCarouselImage" src="https://commons.wikimedia.org/wiki/Special:FilePath/20230227_161110_Ipomoea_batatas_%27Beauregard%27.jpg?width=1000" alt="Raízes de batata-doce Beauregard de polpa laranja" loading="eager">
+   <img id="dailyCarouselImage" src="https://www.visitepontedelima.pt/fotos/editor2/ponte_de_lima/12_razoes_apaixonar_ptl_lagoas.jpg" alt="Passadiço de madeira sobre a lagoa de São Pedro d’Arcos" loading="eager">
    <div class="daily-carousel-shade"></div>
    <div class="daily-carousel-caption"><span id="dailyCarouselTitle">Batata-doce Beauregard</span><small id="dailyCarouselCredit">Fotografia de referência · Wikimedia Commons</small></div>
    <div class="daily-carousel-controls"><button type="button" id="dailyCarouselPrev" aria-label="Fotografia anterior">‹</button><span id="dailyCarouselCount" aria-live="polite">1 / 9</span><button type="button" id="dailyCarouselNext" aria-label="Fotografia seguinte">›</button></div>
@@ -748,7 +748,7 @@ function renderWeatherWeek(){
 
 const tideMore=document.getElementById("tideMore");if(tideMore){tideMore.addEventListener("click",()=>{const box=document.getElementById("tideEmbed"),expanded=box.classList.toggle("expanded");tideMore.setAttribute("aria-expanded",String(expanded));tideMore.textContent=expanded?"Ver menos ↑":"Ver mais marés ↓";});}
 
-// Carrossel de culturas e paisagens de Ponte de Lima: muda automaticamente a cada 6 segundos.
+// Carrossel de paisagens de São Pedro d'Arcos e Ponte de Lima: muda a cada 6 segundos.
 (function initDailyCarousel(){
  const image=document.getElementById('dailyCarouselImage');
  const title=document.getElementById('dailyCarouselTitle');
@@ -757,15 +757,15 @@ const tideMore=document.getElementById("tideMore");if(tideMore){tideMore.addEven
  const root=document.getElementById('dailyCarousel');
  if(!image||!root)return;
  const slides=[
-  {src:"https://commons.wikimedia.org/wiki/Special:FilePath/20230227_161110_Ipomoea_batatas_%27Beauregard%27.jpg?width=1000",title:"Batata-doce Beauregard",alt:"Raízes de batata-doce Beauregard de polpa laranja",credit:"Foto: Prosperosity · Wikimedia Commons · CC BY-SA"},
-  {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Purple_Sweet_Potato.jpg?width=1000",title:"Batata-doce de polpa roxa",alt:"Batata-doce de polpa roxa",credit:"Foto: Earth100 · Wikimedia Commons · CC BY-SA 3.0"},
-  {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Plant_of_pea.jpg?width=1000",title:"Ervilhas",alt:"Planta de ervilha no solo",credit:"Foto: M M Talha · Wikimedia Commons · CC BY-SA 4.0"},
-  {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Phaseolus_vulgaris%2C_the_common_green_bean.JPG?width=1000",title:"Feijão-verde",alt:"Feijão-verde comum",credit:"Foto: David Adam Kess · Wikimedia Commons · CC BY-SA 4.0"},
-  {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Leek.jpg?width=1000",title:"Alho-francês",alt:"Plantas de alho-francês",credit:"Wikimedia Commons · fotografia de referência"},
-  {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Apple_Orchard.jpg?width=1000",title:"Pomar de macieiras",alt:"Macieiras num pomar",credit:"Foto: Boothsift · Wikimedia Commons · CC BY-SA 4.0"},
-  {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Ponte_de_Lima_Bridge.jpg?width=1000",title:"Ponte e rio Lima",alt:"Ponte histórica de Ponte de Lima sobre o rio Lima",credit:"Foto: Alejandro Piñero Amerio · Wikimedia Commons · CC BY-SA 4.0"},
-  {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Ponte_de_Lima-River_from_the_bridge.JPG?width=1000",title:"O rio Lima",alt:"Vista do rio Lima a partir da ponte em Ponte de Lima",credit:"Foto: Joseolgon · Wikimedia Commons"},
-  {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Aerial_Ponte_de_Lima.jpg?width=1000",title:"Ponte de Lima vista do ar",alt:"Vista aérea de Ponte de Lima",credit:"Foto: Joseolgon · Wikimedia Commons"}
+  {src:"https://www.visitepontedelima.pt/fotos/editor2/ponte_de_lima/12_razoes_apaixonar_ptl_lagoas.jpg",title:"Passadiço sobre a lagoa",alt:"Passadiço de madeira sobre as águas tranquilas das Lagoas de Bertiandos e São Pedro d'Arcos",credit:"Fonte: Visite Ponte de Lima · Lagoas"},
+  {src:"https://www.visitepontedelima.pt/fotos/galerias/5_melhores_atracoes_selfies_ptl_lagoas_6349262895bbf7347b15eb.jpg",title:"A zona húmida das Lagoas",alt:"Lagoa de Bertiandos e São Pedro d'Arcos com vegetação aquática e árvores",credit:"Fonte: Visite Ponte de Lima · Lagoas"},
+  {src:"https://www.visitepontedelima.pt/fotos/galerias/percurso-das-tapadas_209849622058b6fa2f1c09e.jpg",title:"Percurso das Tapadas",alt:"Passadiço de madeira entre a vegetação das Lagoas",credit:"Fonte: Visite Ponte de Lima · Percurso das Tapadas"},
+  {src:"https://www.visitepontedelima.pt/fotos/galerias/percurso_lagoa_8_304681454566166a580b23.jpg",title:"Posto de observação da lagoa",alt:"Abrigo de observação de aves junto à lagoa de São Pedro d'Arcos",credit:"Fonte: Visite Ponte de Lima · Percurso da Lagoa"},
+  {src:"https://www.visitepontedelima.pt/fotos/galerias/percurso_tapada_2_9548836325660811906a62.jpg",title:"Espelho de água e vegetação",alt:"Águas tranquilas, vegetação ribeirinha e árvores na área protegida",credit:"Fonte: Visite Ponte de Lima · Percurso das Tapadas"},
+  {src:"https://portocanal.sapo.pt/uploads/noticias/noticia_00316408-580x464.jpg",title:"Vista aérea das Lagoas",alt:"Vista aérea da lagoa rodeada de vegetação nas Lagoas de Bertiandos e São Pedro d'Arcos",credit:"Fonte: Porto Canal"},
+  {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Ponte_de_Lima_Bridge.jpg?width=1000",title:"Ponte e rio Lima",alt:"Ponte histórica de Ponte de Lima sobre o rio Lima",credit:"Wikimedia Commons"},
+  {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Ponte_de_Lima-River_from_the_bridge.JPG?width=1000",title:"O rio Lima",alt:"Vista do rio Lima a partir da ponte em Ponte de Lima",credit:"Wikimedia Commons"},
+  {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Aerial_Ponte_de_Lima.jpg?width=1000",title:"Ponte de Lima vista do ar",alt:"Vista aérea de Ponte de Lima",credit:"Wikimedia Commons"}
  ];
  let current=0,timer=null,paused=false;
  slides.slice(1).forEach(slide=>{const preload=new Image();preload.src=slide.src;});
