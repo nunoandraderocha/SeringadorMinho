@@ -207,7 +207,8 @@ test('As romarias regionais assinalam dias próprios no calendário principal', 
 
 
 test('As imagens declaradas diretamente no HTML têm origem e texto alternativo', () => {
-  const imageTags = [...html.matchAll(/<img\b[^>]*>/gi)].map(match => match[0]);
+  const staticHtml = html.slice(0, scriptStart);
+  const imageTags = [...staticHtml.matchAll(/<img\b[^>]*>/gi)].map(match => match[0]);
   for (const tag of imageTags) {
     const src = tag.match(/\bsrc=["']([^"']+)["']/i);
     const alt = tag.match(/\balt=["']([^"']*)["']/i);
