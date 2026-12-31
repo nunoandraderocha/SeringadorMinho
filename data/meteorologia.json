@@ -2,35 +2,25 @@
   "location": "Viana do Castelo (referência próxima de Ponte de Lima)",
   "globalIdLocal": 1160900,
   "source": "IPMA",
-  "sourceUpdatedAt": "2026-12-30T15:31:02",
-  "updatedAt": "2026-12-30T15:44:34.666Z",
+  "sourceUpdatedAt": "2026-12-31T13:31:02",
+  "updatedAt": "2026-12-31T14:33:40.736Z",
   "days": [
-    {
-      "date": "2026-12-30",
-      "weatherType": 7,
-      "description": "Aguaceiros/chuva fracos",
-      "temperatureMin": 5.1,
-      "temperatureMax": 14,
-      "precipitationProbability": 100,
-      "windDirection": "NW",
-      "windSpeedClass": 1
-    },
     {
       "date": "2026-12-31",
       "weatherType": 7,
       "description": "Aguaceiros/chuva fracos",
-      "temperatureMin": 7.3,
-      "temperatureMax": 12,
-      "precipitationProbability": 98,
-      "windDirection": "N",
+      "temperatureMin": 7.8,
+      "temperatureMax": 12.5,
+      "precipitationProbability": 94,
+      "windDirection": "NW",
       "windSpeedClass": 1
     },
     {
       "date": "2027-01-01",
       "weatherType": 10,
       "description": "Chuva fraca ou chuvisco",
-      "temperatureMin": 8.8,
-      "temperatureMax": 13.9,
+      "temperatureMin": 9.9,
+      "temperatureMax": 14.1,
       "precipitationProbability": 100,
       "windDirection": "W",
       "windSpeedClass": 2
@@ -39,21 +29,31 @@
       "date": "2027-01-02",
       "weatherType": 9,
       "description": "Chuva/aguaceiros",
-      "temperatureMin": 10,
-      "temperatureMax": 15,
+      "temperatureMin": 8.6,
+      "temperatureMax": 15.5,
       "precipitationProbability": 100,
-      "windDirection": "NW",
+      "windDirection": "W",
       "windSpeedClass": 2
     },
     {
       "date": "2027-01-03",
-      "weatherType": 2,
-      "description": "Céu pouco nublado",
-      "temperatureMin": 5.8,
-      "temperatureMax": 12.5,
-      "precipitationProbability": 53,
-      "windDirection": "N",
-      "windSpeedClass": 1
+      "weatherType": 9,
+      "description": "Chuva/aguaceiros",
+      "temperatureMin": 4.9,
+      "temperatureMax": 15,
+      "precipitationProbability": 78,
+      "windDirection": "NW",
+      "windSpeedClass": 2
+    },
+    {
+      "date": "2027-01-04",
+      "weatherType": 9,
+      "description": "Chuva/aguaceiros",
+      "temperatureMin": 9.4,
+      "temperatureMax": 14.8,
+      "precipitationProbability": 61,
+      "windDirection": "NW",
+      "windSpeedClass": 2
     }
   ]
 }
