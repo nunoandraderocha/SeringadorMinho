@@ -79,7 +79,7 @@ body{background:#f7f5ef;color:var(--ink);font-family:'DM Sans',sans-serif}
 .weather-action{padding:12px 15px;border:1px solid #dcded2;margin:0}
 .weather-action.primary{background:var(--green);color:white;border-color:var(--green)}
 .weather-note{max-width:850px;padding:14px 0;border-top:1px solid var(--line)}
-.footer{padding:24px 0}
+.graft-today{margin-top:18px;border-top:3px solid var(--gold)}.graft-today h3{font:700 25px 'Playfair Display',serif;color:var(--deep);margin:7px 0 12px}.graft-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.graft-column{background:#f7f7f0;padding:14px;border-left:3px solid var(--green)}.graft-column.prepare{border-color:var(--gold)}.graft-column.later{border-color:#9b9e91}.graft-column h4{font-size:13px;color:var(--green);margin:0 0 8px}.graft-column ul{padding-left:17px;margin:0}.graft-column li{font-size:12px;line-height:1.55;margin:5px 0;color:var(--ink)}@media(max-width:700px){.graft-columns{grid-template-columns:1fr}}.footer{padding:24px 0}
 @media(max-width:700px){.hero{min-height:340px;padding-top:45px}.weather-grid{grid-template-columns:1fr}.topbar{position:relative}.tabs{gap:2px}.tab{padding:9px 8px;font-size:12px}}
 
 .wrap{width:100%;max-width:1180px;margin-left:auto;margin-right:auto;min-width:0}
@@ -175,6 +175,7 @@ body{overflow-x:hidden}
  <div class="panel"><h3>Três coisas para fazer hoje</h3><ul class="tasklist" id="todaychecklist"></ul></div>
  <div class="panel"><h3>Uma ideia nova para experimentar</h3><div id="todaycrop"></div><button class="tab" style="margin-top:10px" onclick="switchTab('culturas')">Explorar culturas e enxertias →</button></div>
 </div>
+<div class="panel graft-today" id="dailyGrafting" aria-live="polite"><div class="culturekicker">Pomar · agenda de enxertias</div><h3>O que enxertar ou preparar agora?</h3><div id="dailyGraftingContent"></div><p class="muted" style="font-size:11px;margin:12px 0 0">Calendário indicativo para o Alto Minho. A fase dos gomos, a atividade da casca, a compatibilidade e o estado do tempo prevalecem sobre o mês e a fase lunar.</p></div>
 </section>
 <section id="meteorologia" class="section">
 <div class="weather-intro">
@@ -521,6 +522,25 @@ function renderDailyWork(month,day){
  return ['Semear: '+work.sow,'Plantar: '+work.plant,'Cuidar: '+work.care];
 }
 
+function renderDailyGrafting(month){
+ const plans=[
+ [[],['Macieiras e pereiras: selecionar ramos sãos de um ano e recolher garfos dormentes para fenda/inglesa no fim do inverno.','Ameixeiras: identificar variedades e porta-enxertos compatíveis; preparar garfos dormentes.','Cerejeiras e diospireiros: planear material para a janela de fim do inverno/início da primavera.'],['Pessegueiros: reservar a borbulha para a primavera tardia/verão.','Citrinos: aguardar pelo crescimento ativo para borbulha.']],
+ [['Macieiras e pereiras: iniciar garfo (fenda/inglesa) apenas com garfos dormentes, porta-enxerto a iniciar atividade e tempo seco, sem geada.'],['Continuar a recolha/conservação de garfos de macieira e pereira; etiquetar variedade e origem.','Ameixeiras, cerejeiras e diospireiros: preparar garfos e confirmar compatibilidade.'],['Pessegueiros: borbulha em janela posterior.','Citrinos e kiwi: aguardar por condições mais amenas e atividade vegetativa.']],
+ [['Macieiras e pereiras: enxertia de garfo antes do abrolhamento.','Ameixeiras e diospireiros: avaliar garfo conforme espécie e porta-enxerto.'],['Cerejeiras: preparar garfos e escolher dia seco; confirmar compatibilidade.','Kiwi: planear enxertia de primavera e confirmar sexo das plantas.'],['Pessegueiros: privilegiar borbulha na época indicada.','Citrinos: esperar pela atividade vegetativa e casca a destacar.']],
+ [['Kiwi: janela possível para garfo em condições amenas.','Diospireiro e castanheiro: avaliar garfo/coroa conforme atividade do porta-enxerto.'],['Citrinos: preparar porta-enxertos para quando houver crescimento ativo.','Pessegueiros: selecionar plantas e variedades para borbulha.'],['Não forçar enxertias em dias frios, ventosos ou chuvosos nem usar garfos já rebentados.']],
+ [['Citrinos: enxertar apenas com crescimento ativo; borbulha quando a casca destaca.','Pessegueiros: preparar ou iniciar borbulha em olho vivo conforme estado da planta.'],['Preparar material para borbulha em T ou chip; manter plantas hidratadas sem encharcar.','Kiwi: acompanhar crescimento e evitar desidratação.'],['Macieiras e pereiras: planear borbulha de verão; janela principal de garfo está a terminar.']],
+ [['Pessegueiros: borbulha em olho vivo/dormente conforme técnica e estado da casca.','Macieiras, pereiras e ameixeiras: borbulha em T/chip quando há atividade vegetativa.','Citrinos: borbulha em T/chip com porta-enxerto ativo.'],['Recolher e identificar borbulhas de ramos saudáveis; evitar desidratação.','Regar árvores jovens em períodos secos, sem encharcar.'],['Enxertias de garfo de inverno: aguardar pelo próximo repouso vegetativo.']],
+ [['Continuar borbulha em macieiras, pereiras, pessegueiros, ameixeiras e citrinos, se houver atividade adequada.','Castanheiro: considerar borbulha/flauta conforme técnica local.'],['Preparar etiquetas, fita e ferramenta; confirmar compatibilidade.'],['Evitar ondas de calor e vento seco; suspender se houver desidratação.']],
+ [['Última janela possível para algumas borbulhas; confirmar atividade e casca destacável.'],['Acompanhar as borbulhas pegadas e retirar ataduras no momento adequado.','Planear e identificar garfos para o próximo inverno.'],['Garfo: aguardar pelo repouso vegetativo e fim do inverno.']],
+ [[],['Registar resultados das borbulhas e identificar árvores para reenxertia.','Planear variedades, porta-enxertos e encomendas de material.'],['Evitar enxertias de rotina; proteger árvores jovens.']],
+ [[],['Rever compatibilidades, etiquetas e ferramentas.','Figueiras e romãzeiras: considerar estacas lenhosas, geralmente mais simples.'],['Adiar cortes se houver chuva persistente, geada ou madeira encharcada.']],
+ [[],['Planear o próximo ciclo: escolher árvores-mãe, variedades e porta-enxertos.','Limpar, afiar e desinfetar ferramentas; preparar etiquetas e fita.'],['Não enxertar apenas por ser inverno: aguardar pela janela própria e tempo adequado.']],
+ [[],['Macieiras e pereiras: selecionar ramos de um ano; recolher garfos dormentes em tempo seco e conservar identificados no frio, sem congelar nem desidratar.','Ameixeiras: preparar garfos e confirmar compatibilidade.','Cerejeiras e diospireiros: planear material para fim do inverno/início da primavera.'],['Pessegueiros: deixar borbulha para primavera tardia/verão.','Citrinos e abacateiro: aguardar por tempo ameno e crescimento ativo.','Bananeira: não se enxerta habitualmente; multiplica-se por rebentos.']]
+ ];
+ const p=plans[month],list=a=>a.length?'<ul>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'<p class="muted" style="font-size:12px">Sem enxertias prioritárias nesta fase.</p>';
+ const el=document.getElementById('dailyGraftingContent');if(el)el.innerHTML='<div class="graft-columns"><div class="graft-column"><h4>Executar, se as condições permitirem</h4>'+list(p[0])+'</div><div class="graft-column prepare"><h4>Preparar agora</h4>'+list(p[1])+'</div><div class="graft-column later"><h4>Deixar para mais tarde</h4>'+list(p[2])+'</div></div>';
+}
+
 const monthNotes=[
 {horta:'Semear favas, ervilhas, alho e cebolas em solo trabalhável. Preparar canteiros sem calcar a terra encharcada.',pomar:'Plantar fruteiras de raiz nua em dias amenos. Podar macieiras e pereiras em repouso, evitando chuva persistente.',jardim:'Limpar folhas doentes e restos de cultura; aproveitar material saudável para compostagem.',extra:'Verificar drenagem, tutores e proteções contra geada.',ditado:'Janeiro geadeiro, não enche o celeiro.'},
 {horta:'Preparar batata de semente e canteiros para as primeiras sementeiras. Semear ervilhas, favas e espinafres se o solo permitir.',pomar:'Continuar a poda de inverno e plantar árvores de raiz nua. Observar gomos e sinais de abrolhamento.',jardim:'Podar roseiras e limpar plantas vivazes no fim do período mais frio.',extra:'Limpar ferramentas e afiar tesouras antes da época forte de trabalho.',ditado:'Em Fevereiro, chuva; em Agosto, uva.'},
@@ -761,7 +781,7 @@ function renderToday(){
  const ev=eventsFor(m,d);const tr=traditions.find(t=>{let p=t[0].split(' '),mm=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'].indexOf(p[1]);return mm===m&&parseInt(p[0])===d});
  document.getElementById('todaytradition').textContent=tr?tr[1]:(ev.length?ev[0][1]:'Dia de trabalho no quintal');
  document.getElementById('traditionhint').textContent=tr?'Data assinalada no calendário tradicional.':'Sem festa ou santo destacado para hoje.';
- const tasks=renderDailyWork(m,d);document.getElementById('todaytasks').innerHTML='<div class="tag">Trabalhos de '+dateText+'</div><p>'+tasks.join('</p><p>')+'</p>';
+ renderDailyGrafting(m);const tasks=renderDailyWork(m,d);document.getElementById('todaytasks').innerHTML='<div class="tag">Trabalhos de '+dateText+'</div><p>'+tasks.join('</p><p>')+'</p>';
  document.getElementById('todaychecklist').innerHTML=tasks.map(t=>'<li>'+t+'</li>').join('');
  const crop=m<2?['Preparar estacas de batata-doce','Planear um canteiro quente e bem drenado para a variedade Beauregard na primavera.']:m<4?['Semear ervilhas de variedades antigas','Experimentar uma linha de ervilhas de trepar; pertencem às Fabaceae e são boas numa rotação antes de culturas exigentes.']:m<6?['Plantar batata-doce Beauregard','Usar ramas enraizadas após o solo aquecer; plantar em camalhão soalheiro.']:m<8?['Testar feijão-de-trepador','Escolher uma variedade tradicional e instalar rede/estacas; colher tenro regularmente.']:m<10?['Experimentar nabiças ou grelos de variedade local','Semear em pequenas linhas no outono; pertencem às Brassicaceae, como as couves.']:['Preparar o canteiro de batata-doce do próximo ano','Registar produção e guardar notas; não guardar raízes para semente sem confirmar sanidade e variedade.'];
  document.getElementById('todaycrop').innerHTML='<div class="culturekicker">Ideia sazonal</div><div class="cropname">'+crop[0]+'</div><p class="cropdetails">'+crop[1]+'</p>';
