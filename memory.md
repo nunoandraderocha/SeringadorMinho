@@ -161,3 +161,10 @@ Tradições e datas:
 - A introdução foi reorganizada em três parágrafos orientadores: Semear, Plantar e Cuidar.
 - Os três indicadores do cabeçalho mostram previsão meteorológica diária de Ponte de Lima (Open-Meteo, via API pública), estação do ano e fase lunar corrente. Meteorologia fica com fallback explícito se a API estiver indisponível.
 - A fase lunar e a estação são calculadas no navegador para a data corrente; são indicadores de orientação e não efemérides astronómicas de precisão horária.
+
+
+## Enxertias e trabalhos por fase lunar (31-12-2026)
+- A secção “Culturas & enxertias” inclui agora um guia prático de enxertia de garfo (fenda, fenda inglesa e coroa) e de borbulha (em T e em chip), com preparação dos garfos, cuidados de execução e acompanhamento da pega.
+- Incluído calendário sazonal orientativo para o Alto Minho: recolha/conservação de garfos e enxertias de fenda no fim do inverno; coroa na primavera quando a casca destaca; borbulha em T/chip no verão. A época real depende da espécie, cultivar, porta-enxerto, clima e estado vegetativo.
+- Incluído guia das quatro fases lunares com tarefas tradicionalmente associadas: Lua nova (preparação e algumas sementeiras), crescente (culturas aéreas e transplantes), cheia (colheitas/observação da maturação), minguante (raízes, bolbos, podas e limpeza). A secção explicita que a influência lunar direta no crescimento vegetal não está comprovada de forma consistente e que o clima/solo/época agronómica prevalecem.
+- Referências editoriais: Revista Jardins, artigos sobre tipos e épocas de enxertia, enxertias de verão e jardinagem com as fases da Lua.
