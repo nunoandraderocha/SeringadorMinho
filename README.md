@@ -10,6 +10,8 @@ Almanaque familiar e agrícola para o quintal em Ponte de Lima.
 - Calendário extensível por ano, com seleção automática do ano seguinte
 - Pré-carregamento anual das marés do ano seguinte, em agosto, via GitHub Actions
 - Fases da Lua com horas de Portugal continental
+- Guia prático de enxertias: garfo, fenda, fenda inglesa, coroa e borbulha; épocas orientativas para o Alto Minho
+- Guia do que fazer em cada fase da Lua, distinguindo tradição popular de evidência científica
 - Trabalhos sazonais no quintal e pomar
 - Notas para as árvores e plantas da família
 - Aniversários, feriados nacionais e feriado municipal
