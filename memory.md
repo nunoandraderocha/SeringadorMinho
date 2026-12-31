@@ -168,3 +168,10 @@ Tradições e datas:
 - Incluído calendário sazonal orientativo para o Alto Minho: recolha/conservação de garfos e enxertias de fenda no fim do inverno; coroa na primavera quando a casca destaca; borbulha em T/chip no verão. A época real depende da espécie, cultivar, porta-enxerto, clima e estado vegetativo.
 - Incluído guia das quatro fases lunares com tarefas tradicionalmente associadas: Lua nova (preparação e algumas sementeiras), crescente (culturas aéreas e transplantes), cheia (colheitas/observação da maturação), minguante (raízes, bolbos, podas e limpeza). A secção explicita que a influência lunar direta no crescimento vegetal não está comprovada de forma consistente e que o clima/solo/época agronómica prevalecem.
 - Referências editoriais: Revista Jardins, artigos sobre tipos e épocas de enxertia, enxertias de verão e jardinagem com as fases da Lua.
+
+
+## Calendário de enxertia por espécie (31-12-2026)
+- A secção “Culturas & enxertias” deixou de apresentar apenas janelas genéricas e passou a incluir tabela específica para cada fruteira do pomar: macieira, pereira, cerejeira, pessegueiro, ameixeira/‘Maribel’, figueira, kiwi, dióspireiro, citrinos/kumquat, castanheiro, romãzeira, abacateiro e bananeira.
+- Distingue épocas e técnicas de garfo e borbulha por espécie, com condições fenológicas e alertas de compatibilidade. A bananeira não é habitualmente enxertada: propaga-se por rebentos. Figueira e romãzeira são muitas vezes mais simples por estaca.
+- Meses são janelas indicativas para o Alto Minho, não datas rígidas. Estado do porta-enxerto, variedade, altitude, microclima, tempo e técnica prevalecem. Em particular, pessegueiro recorre frequentemente à borbulha; macieira/pereira ao garfo no fim do inverno; citrinos à borbulha na estação de crescimento.
+- Fontes: Revista Jardins (guia geral de enxertia e borbulha em T/chip), Agrotec (prunóideas), RHS e University of Georgia Extension para princípios e variação por espécie/região.
