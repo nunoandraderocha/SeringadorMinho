@@ -2,25 +2,15 @@
   "location": "Viana do Castelo (referência próxima de Ponte de Lima)",
   "globalIdLocal": 1160900,
   "source": "IPMA",
-  "sourceUpdatedAt": "2027-01-01T14:31:02",
-  "updatedAt": "2027-01-01T14:58:28.757Z",
+  "sourceUpdatedAt": "2027-01-02T13:31:02",
+  "updatedAt": "2027-01-02T13:45:22.900Z",
   "days": [
-    {
-      "date": "2027-01-01",
-      "weatherType": 10,
-      "description": "Chuva fraca ou chuvisco",
-      "temperatureMin": 10.3,
-      "temperatureMax": 14.3,
-      "precipitationProbability": 100,
-      "windDirection": "W",
-      "windSpeedClass": 2
-    },
     {
       "date": "2027-01-02",
       "weatherType": 9,
       "description": "Chuva/aguaceiros",
-      "temperatureMin": 9.6,
-      "temperatureMax": 15.3,
+      "temperatureMin": 8.5,
+      "temperatureMax": 14.8,
       "precipitationProbability": 100,
       "windDirection": "W",
       "windSpeedClass": 2
@@ -29,7 +19,7 @@
       "date": "2027-01-03",
       "weatherType": 9,
       "description": "Chuva/aguaceiros",
-      "temperatureMin": 8.1,
+      "temperatureMin": 6.6,
       "temperatureMax": 15.3,
       "precipitationProbability": 100,
       "windDirection": "W",
@@ -37,22 +27,32 @@
     },
     {
       "date": "2027-01-04",
-      "weatherType": 10,
-      "description": "Chuva fraca ou chuvisco",
-      "temperatureMin": 10.1,
-      "temperatureMax": 15.1,
-      "precipitationProbability": 90,
-      "windDirection": "NW",
+      "weatherType": 1,
+      "description": "Céu limpo",
+      "temperatureMin": 6.2,
+      "temperatureMax": 14.6,
+      "precipitationProbability": 20,
+      "windDirection": "N",
       "windSpeedClass": 1
     },
     {
       "date": "2027-01-05",
-      "weatherType": 3,
-      "description": "Céu parcialmente nublado",
-      "temperatureMin": 7.5,
-      "temperatureMax": 16.1,
-      "precipitationProbability": 14,
-      "windDirection": "NW",
+      "weatherType": 2,
+      "description": "Céu pouco nublado",
+      "temperatureMin": 4.4,
+      "temperatureMax": 15.1,
+      "precipitationProbability": 0,
+      "windDirection": "E",
+      "windSpeedClass": 1
+    },
+    {
+      "date": "2027-01-06",
+      "weatherType": 2,
+      "description": "Céu pouco nublado",
+      "temperatureMin": 4.6,
+      "temperatureMax": 14.2,
+      "precipitationProbability": 0,
+      "windDirection": "NE",
       "windSpeedClass": 1
     }
   ]
